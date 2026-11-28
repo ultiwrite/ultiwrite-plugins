@@ -71,6 +71,9 @@ test('packing records exact source, refuses stale metadata claims and preserves 
     await writeFile(join(fixture, name, 'generated.txt'), 'not release source')
   }
   await writeFile(join(fixture, 'test-package.tgz'), 'not release source')
+  const publishedNode = 'release/automation/n8n-nodes-ultiwrite-0.0.0.tgz'
+  await mkdir(join(fixture, 'release/automation'), { recursive: true })
+  await writeFile(join(fixture, publishedNode), 'published archive fixture')
   const manifestPath = join(fixture, 'RELEASE_MANIFEST.json')
   const manifest = await readJson(manifestPath)
   manifest.future_release_metadata = { retained: true }
@@ -87,7 +90,9 @@ test('packing records exact source, refuses stale metadata claims and preserves 
   const hostVersion = (await readJson(join(fixture, 'hosts/matrix.json'))).packageVersion
   assert.equal(rebuilt.packages.hosts.version, hostVersion, 'the host bundle versions independently of released plugins')
   assert.equal(rebuilt.packages.hosts.zip, `release/ultiwrite-host-adapters-${hostVersion}.zip`)
-  assert.ok(!rebuilt.files.some(item => /^(node_modules|dist|coverage|\.cache)\//.test(item.path) || item.path.endsWith('.tgz')))
+  assert.ok(!rebuilt.files.some(item => /^(node_modules|dist|coverage|\.cache)\//.test(item.path)))
+  assert.ok(rebuilt.files.filter(item => item.path.endsWith('.tgz')).every(item => /^release\/automation\/n8n-nodes-ultiwrite-\d+\.\d+\.\d+\.tgz$/.test(item.path)))
+  assert.equal(rebuilt.files.find(item => item.path === publishedNode)?.sha256, await digest(join(fixture, publishedNode)))
   assert.ok(frozen.size >= 1, 'historical archive preservation must be exercised')
   for (const [name, hash] of frozen) assert.equal(await digest(join(fixture, 'release', name)), hash, name)
   assert.match((await pack('--check')).stdout, /checked 4 current archives/)

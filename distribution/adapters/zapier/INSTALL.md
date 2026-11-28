@@ -8,7 +8,7 @@ npm test
 npm run build:local
 ```
 
-The test uses the Zapier runtime with an intercepted Partner API. The build produces a versioned developer package. With authorized Zapier access, run `npm run validate` and `npm run build` to include its server checks. Link the existing integration before pushing a private version. The package contains no Zapier app ID or credentials.
+The test uses the Zapier runtime with an intercepted Partner API. The build produces `build/build.zip` from a separate production-only installation. With authorized Zapier access, run `npm run build` to include its server checks. Link the existing integration before pushing a private version. The package contains no Zapier app ID or credentials.
 
 ## Connect and use
 

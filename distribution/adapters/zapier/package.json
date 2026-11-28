@@ -1,6 +1,6 @@
 {
   "name": "ultiwrite-zapier",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Connect an approved Zapier account to Ultiwrite investigations and saved evidence-backed reports.",
   "type": "commonjs",
@@ -12,8 +12,8 @@
     "test": "node --test native.test.cjs",
     "validate": "zapier-platform validate",
     "validate:local": "zapier-platform validate --without-style",
-    "build": "zapier-platform build",
-    "build:local": "npm run validate:local && zapier-platform build --skip-dep-install --skip-validation"
+    "build": "npm run validate && node build-runtime.mjs",
+    "build:local": "npm run validate:local && node build-runtime.mjs"
   },
   "dependencies": {
     "zapier-platform-core": "19.3.0"
@@ -21,6 +21,10 @@
   "devDependencies": {
     "nock": "14.0.10",
     "zapier-platform-cli": "19.3.0"
+  },
+  "overrides": {
+    "simple-git": "4.0.2",
+    "tar": "7.5.24"
   },
   "license": "MIT"
 }

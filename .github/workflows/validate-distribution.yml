@@ -40,9 +40,14 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/build-distribution.mjs
-      - name: Resolve development dependencies for native validation
-        working-directory: dist/distribution/${{ matrix.package }}
+      - name: Resolve n8n development dependencies
+        if: matrix.package == 'n8n'
+        working-directory: dist/distribution/n8n
         run: npm install --ignore-scripts
+      - name: Install locked Zapier development dependencies
+        if: matrix.package == 'zapier'
+        working-directory: dist/distribution/zapier
+        run: npm ci --ignore-scripts
       - name: Native n8n lint and build
         if: matrix.package == 'n8n'
         working-directory: dist/distribution/n8n

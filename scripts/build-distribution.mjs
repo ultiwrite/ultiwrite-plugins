@@ -66,7 +66,7 @@ export async function buildDistribution(out=join(ROOT,'dist','distribution')) {
  // Native automation adapters.
  await source('distribution/adapters/zapier/index.cjs','zapier/index.js');
  await source('distribution/lib/partner-client.cjs','zapier/partner-client.cjs');
- for (const file of ['package.json','package-lock.json','INSTALL.md','native.test.cjs']) {
+ for (const file of ['package.json','package-lock.json','INSTALL.md','native.test.cjs','build-runtime.mjs']) {
    await source(`distribution/adapters/zapier/${file}`,`zapier/${file}`);
  }
  await put('zapier/.gitignore','node_modules/\nbuild/\n.env\n.env.*\n.zapierapprc\n');

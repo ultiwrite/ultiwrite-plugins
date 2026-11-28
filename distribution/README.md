@@ -8,6 +8,7 @@ The canonical message is **Asymmetric Diligence & Investigative Intelligence**: 
 
 - [n8n community node 0.1.2](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/automation/n8n-nodes-ultiwrite-0.1.2.tgz) · [Installation guide](adapters/n8n/INSTALL.md)
 - [Zapier developer build 0.1.2](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/automation/ultiwrite-zapier-developer-0.1.2.zip) · [Developer setup](adapters/zapier/INSTALL.md)
+- [WordPress plugin 0.1.1](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/automation/ultiwrite-wordpress-0.1.1.zip) · Upload the ZIP from the WordPress administrator plugins screen.
 - [SHA-256 checksums](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/automation/SHA256SUMS.txt)
 
 Use an approved Partner API account to run the first workflow in your host. The [Make scenario guide](adapters/make/READ_SAVED_FINDINGS.md) covers setting up a private custom app to follow one case and page through its released findings.

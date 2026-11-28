@@ -40,4 +40,26 @@ Schema reference: [Publishing remote servers](https://modelcontextprotocol.io/re
 
 ## Prepare domain ownership proof
 
-Run `node registry/prepare-domain.mjs /absolute/private/ultiwrite-registry` to create a private Ed25519 key and its public proof. The script requires a new directory outside this repository. Add the public TXT value from `dns-record.txt` to the apex DNS records or serve the generated `mcp-registry-auth` file at `/.well-known/mcp-registry-auth` on `dwsoffshorepartners.com`. Follow the official publisher CLI authentication workflow after the proof is reachable. Choose either this domain identity or the existing GitHub candidate in the root `server.json` for the listing.
+From the repository root, generate the proof files in a new operator-owned directory outside the checkout.
+
+```bash
+node registry/prepare-domain.mjs /absolute/private/ultiwrite-registry
+```
+
+Keep `publisher-key.pem` and `publisher-key.hex` private. Both represent the same Ed25519 key. The PEM is the portable PKCS#8 form and the hex file is the seed accepted by `mcp-publisher --private-key-file`.
+
+For DNS proof, publish only the public `Value` from `dns-record.txt` as a TXT record at the `dwsoffshorepartners.com` apex. After it resolves, authenticate with the official publisher.
+
+```bash
+mcp-publisher login dns --domain dwsoffshorepartners.com --algorithm ed25519 \
+  --private-key-file /absolute/private/ultiwrite-registry/publisher-key.hex
+```
+
+For HTTP proof, serve the generated public `mcp-registry-auth` file at `https://dwsoffshorepartners.com/.well-known/mcp-registry-auth` and use the same key file.
+
+```bash
+mcp-publisher login http --domain dwsoffshorepartners.com --algorithm ed25519 \
+  --private-key-file /absolute/private/ultiwrite-registry/publisher-key.hex
+```
+
+Reuse the selected permanent namespace when submitting an update. The domain-owned candidate is `com.dwsoffshorepartners/ultiwrite`.

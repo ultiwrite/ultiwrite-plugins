@@ -13,7 +13,9 @@ test('registry remote preserves original namespace and 100 character description
 test('Gemini uses httpUrl not SSE url and never bypasses consent',async()=>{const g=await json('gemini-cli/gemini-extension.json');assert.equal(g.mcpServers.ultiwrite.httpUrl,'https://dwsoffshorepartners.com/api/integrations/ultiwrite/mcp');assert.equal(g.mcpServers.ultiwrite.url,undefined);assert.equal(g.mcpServers.ultiwrite.trust,undefined);});
 test('Antigravity manifest points to included native config and skill',async()=>{assert.equal((await json('antigravity/plugin.json')).name,'ultiwrite');assert.ok((await text('antigravity/skills/ultiwrite/SKILL.md')).startsWith('---\nname: ultiwrite\n'));assert.ok((await json('antigravity/mcp_config.json')).mcpServers.ultiwrite.serverUrl);});
 test('Docker dynamic remote does not contain invented tools',async()=>{assert.deepEqual(await json('docker/servers/ultiwrite/tools.json'),[]);const s=await text('docker/servers/ultiwrite/server.yaml');assert.match(s,/type: remote/);assert.match(s,/tools: true/);assert.ok(!s.includes('image:'));});
-test('native n8n package has no runtime dependencies',async()=>{const p=await json('n8n/package.json');assert.equal(p.name,'n8n-nodes-ultiwrite');assert.equal(p.dependencies,undefined);assert.equal(p.license,'MIT');assert.equal(p.n8n.nodes.length,1);assert.equal(p.n8n.strict,true);
+test('native n8n package has no runtime dependencies',async()=>{const p=await json('n8n/package.json');assert.equal(p.name,'n8n-nodes-ultiwrite');assert.equal(p.version,'0.1.2');assert.equal(p.dependencies,undefined);assert.equal(p.license,'MIT');assert.equal(p.n8n.nodes.length,1);assert.equal(p.n8n.strict,true);
+  assert.ok(p.files.includes('INSTALL.md'));
+  assert.match(await text('n8n/INSTALL.md'), /List Releases Page/);
   assert.match(await text('n8n/eslint.config.mjs'), /@n8n\/node-cli\/eslint/);
   for (const asset of ['n8n/nodes/Ultiwrite/ultiwrite.svg','n8n/credentials/ultiwrite.svg']) {
     const encoded = (await text(asset)).match(/data:image\/png;base64,([A-Za-z0-9+/=]+)/)?.[1];

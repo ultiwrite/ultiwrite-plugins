@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 import { readFile } from 'node:fs/promises'
+import { Agent, get } from 'node:https'
 import { configureClient, configTargets, MCP_URL } from '../lib/config.mjs'
 import { configureCodex } from '../lib/codex.mjs'
 
 const metadata = JSON.parse(await readFile(new URL('../../package.json', import.meta.url), 'utf8'))
 const packageName = `${metadata.name}@${metadata.version}`
-const aliases = { claude: 'claude-code', 'vs-code': 'vscode', 'claude.ai': 'claude-desktop', 'grokbot': 'grok' }
+const aliases = { claude: 'claude-code', 'vs-code': 'vscode', 'claude.ai': 'claude-desktop', 'gemini-cli': 'gemini', 'grokbot': 'grok' }
 const hosted = new Set(['chatgpt', 'claude-desktop', 'grok'])
 const local = new Set([...configTargets.map(target => target.id), 'codex'])
 const booleanFlags = new Set(['--dry-run', '--force', '--json', '--offline', '--help', '--version'])
@@ -30,6 +31,11 @@ Clients:
   codex               Installed Codex CLI and IDE shared user configuration
   cline               Cline; requires --config with its MCP settings file
   windsurf            Legacy Windsurf; requires --config with its MCP settings file
+  gemini              Gemini CLI (alias: gemini-cli), user or project
+  kiro                Kiro, user or project
+  opencode            OpenCode; requires --config with its selected config file
+  zed                 Zed; requires --config with its settings file
+  antigravity         Antigravity; requires --config with its MCP config file
   chatgpt             Show hosted connection instructions
   claude-desktop      Show Ultiwrite's Claude directory connection
   grok                Show MCP setup instructions for compatible Grok hosts
@@ -48,6 +54,7 @@ Examples:
   ultiwrite install cursor
   ultiwrite install claude
   ultiwrite install vscode --scope project
+  ultiwrite install kiro --scope project
   ultiwrite install cursor --dry-run
   ultiwrite status cursor
   ultiwrite uninstall cursor
@@ -128,9 +135,32 @@ function hostedGuidance(client, action) {
   return {
     ...common,
     label: 'Grok MCP-compatible host',
-    url: 'https://github.com/dennis430/ultiwrite-plugins/tree/main/grokbot',
+    url: 'https://github.com/ultiwrite/ultiwrite-plugins/tree/main/grokbot',
     nextSteps: `If your Grok host supports remote MCP with OAuth, add ${MCP_URL} in that host’s MCP settings. Consumer Grok support is not assumed. For Grok running in Cursor, run ultiwrite install cursor.`,
   }
+}
+
+function readPublicDiscovery(url, agent) {
+  return new Promise((resolve, reject) => {
+    get(url, { agent, signal: AbortSignal.timeout(12000), headers: { accept: 'application/json' } }, response => {
+      const status = response.statusCode
+      if (status < 200 || status >= 300) {
+        response.resume()
+        resolve({ status })
+        return
+      }
+      let text = ''
+      response.setEncoding('utf8')
+      response.on('data', chunk => {
+        text += chunk
+        if (text.length > 64 * 1024) response.destroy(new Error('Discovery response is too large.'))
+      })
+      response.once('error', reject)
+      response.once('end', () => {
+        try { resolve({ status, body: JSON.parse(text) }) } catch (error) { reject(error) }
+      })
+    }).once('error', reject)
+  })
 }
 
 async function doctor(offline) {
@@ -146,19 +176,23 @@ async function doctor(offline) {
     ['resource', `${base}/.well-known/oauth-protected-resource`],
     ['authorization', `${base}/.well-known/oauth-authorization-server`],
   ]
+  let agent
+  try { agent = new Agent({ proxyEnv: process.env }) } catch {
+    throw new Error('Could not initialize public discovery. Check the environment proxy settings.')
+  }
   const responses = await Promise.all(endpoints.map(async ([name, url]) => {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(12000), redirect: 'error', headers: { accept: 'application/json' } })
-      if (!response.ok) { await response.body?.cancel(); return { name, ok: false, status: response.status } }
-      const body = await response.json()
+      const { status, body } = await readPublicDiscovery(url, agent)
+      if (status < 200 || status >= 300) return { name, ok: false, status }
       const ok = name === 'resource'
         ? body.resource === MCP_URL && body.authorization_servers?.includes(base) && expected.scopes.every(scope => body.scopes_supported?.includes(scope))
         : body.issuer === base && body.code_challenge_methods_supported?.includes('S256') && typeof body.authorization_endpoint === 'string' && typeof body.token_endpoint === 'string'
-      return { name, ok: Boolean(ok), status: response.status }
+      return { name, ok: Boolean(ok), status }
     } catch {
       return { name, ok: false, error: 'Public discovery could not be read. Check connectivity, proxy settings, and service availability.' }
     }
   }))
+  agent.destroy()
   const ok = responses.every(response => response.ok)
   return { ...expected, mode: 'online', checked: true, ok, checks: responses, nextSteps: ok
     ? 'Public OAuth discovery is reachable. Install a client, then sign in there to authorize your account.'

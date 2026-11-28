@@ -97,6 +97,14 @@ try {
   assert.ok(!Object.hasOwn(removed.mcpServers, 'ultiwrite'), 'Uninstall retained the Ultiwrite entry');
   assert.equal(removed.mcpServers.existing.url, 'https://example.com/mcp');
   assert.equal(removed.otherSetting, true);
+  const kiroPath = join(consumer, '.kiro', 'settings', 'mcp.json');
+  await cli('install', 'kiro', '--scope', 'project');
+  const kiro = JSON.parse(readFileSync(kiroPath, 'utf8'));
+  assert.equal(kiro.mcpServers.ultiwrite.url, 'https://mcp.dwsoffshorepartners.com/mcp');
+  assert.equal(kiro.mcpServers.ultiwrite.oauth.redirectUri, 'http://127.0.0.1:8080/callback');
+  await cli('status', 'kiro', '--scope', 'project');
+  await cli('uninstall', 'kiro', '--scope', 'project');
+  assert.deepEqual(JSON.parse(readFileSync(kiroPath, 'utf8')).mcpServers, {});
   await cli('doctor', '--offline');
   console.log(`Packed ${archive.name}@${archive.version}: ${paths.length} allowed files; isolated npm execution, install, dry-run, repeat install, status, removal, and offline doctor passed.`);
 } finally {

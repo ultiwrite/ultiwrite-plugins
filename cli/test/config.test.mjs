@@ -158,6 +158,41 @@ test('client-specific transport shapes are correct', async t => {
   }
 })
 
+test('directory host configurations install, report status, and remove cleanly', async t => {
+  const { root } = await fixture(t)
+  const clients = ['gemini', 'kiro', 'opencode', 'zed', 'antigravity']
+  for (const client of clients) {
+    const template = JSON.parse(await readFile(new URL(`../../hosts/configs/${client}.json`, import.meta.url), 'utf8'))
+    const key = Object.keys(template).find(name => name !== '$schema')
+    const configPath = path.join(root, `${client}.json`)
+    const params = { client, configPath }
+    const unrelated = { [key]: { other: { url: 'https://other.example/mcp' } }, keep: true }
+    await writeFile(configPath, JSON.stringify(unrelated))
+
+    assert.equal((await configureClient(params)).installed, true, client)
+    assert.deepEqual(JSON.parse(await readFile(configPath, 'utf8')), {
+      ...unrelated,
+      [key]: { ...unrelated[key], ...template[key] },
+    }, client)
+    assert.equal((await configureClient({ ...params, action: 'status' })).installed, true, client)
+    assert.equal((await configureClient(params)).changed, false, client)
+    assert.equal((await configureClient({ ...params, action: 'uninstall' })).installed, false, client)
+    assert.deepEqual(JSON.parse(await readFile(configPath, 'utf8')), unrelated, client)
+  }
+})
+
+test('Gemini recognizes its endpoint field and keeps existing OAuth choices when migrating', async t => {
+  const { file } = await fixture(t)
+  const options = { client: 'gemini', configPath: file }
+  const oauth = { enabled: true, scopes: ['ultiwrite:read'], redirectUri: 'http://127.0.0.1:6274/oauth/callback' }
+  await writeFile(file, JSON.stringify({ mcpServers: { ultiwrite: {
+    httpUrl: 'https://dwsoffshorepartners.com/api/integrations/ultiwrite/mcp', oauth, timeout: 12345,
+  } } }))
+  assert.equal((await configureClient({ ...options, action: 'status' })).installed, true)
+  assert.equal((await configureClient(options)).changed, true)
+  assert.deepEqual(JSON.parse(await readFile(file, 'utf8')).mcpServers.ultiwrite, { httpUrl: MCP_URL, oauth, timeout: 12345 })
+})
+
 test('symlink files and symlink ancestors are refused without touching their targets', { skip: process.platform === 'win32' }, async t => {
   const { root, file, options } = await fixture(t)
   const target = path.join(root, 'real.json')
@@ -192,6 +227,14 @@ test('resolves default, project, custom-profile, and platform-specific paths', (
   assert.equal(resolveConfigPath({ client: 'vscode', platform: 'win32', home: 'C:\\Users\\dennis', cwd: 'C:\\src', env: { APPDATA: 'D:\\Roaming' } }), 'D:\\Roaming\\Code\\User\\mcp.json')
   assert.equal(resolveConfigPath({ client: 'vscode', platform: 'win32', home: 'C:\\Users\\dennis', cwd: 'C:\\src', env: {} }), 'C:\\Users\\dennis\\AppData\\Roaming\\Code\\User\\mcp.json')
   assert.equal(resolveConfigPath({ ...base, client: 'vscode', configPath: './custom-profile/mcp.json' }), '/repo/custom-profile/mcp.json')
+  assert.equal(resolveConfigPath({ ...base, client: 'gemini' }), '/users/test/.gemini/settings.json')
+  assert.equal(resolveConfigPath({ ...base, client: 'gemini', scope: 'project' }), '/repo/.gemini/settings.json')
+  assert.equal(resolveConfigPath({ ...base, client: 'kiro' }), '/users/test/.kiro/settings/mcp.json')
+  assert.equal(resolveConfigPath({ ...base, client: 'kiro', scope: 'project' }), '/repo/.kiro/settings/mcp.json')
+  for (const client of ['opencode', 'zed', 'antigravity']) {
+    assert.equal(resolveConfigPath({ ...base, client, configPath: './selected.jsonc' }), '/repo/selected.jsonc')
+    assert.throws(() => resolveConfigPath({ ...base, client }), /requires --config/)
+  }
   assert.equal(resolveConfigPath({ ...base, client: 'cline', configPath: 'cline.json' }), '/repo/cline.json')
   assert.throws(() => resolveConfigPath({ ...base, client: 'cline' }), /requires --config/)
   assert.throws(() => resolveConfigPath({ ...base, client: 'windsurf' }), /requires --config/)

@@ -53,7 +53,15 @@ jobs:
       - name: Native Zapier structural validation and package build
         if: matrix.package == 'zapier'
         working-directory: dist/distribution/zapier
-        run: npm run build:local
+        run: |
+          npm test
+          npm run build:local
+      - uses: actions/upload-artifact@v4
+        if: matrix.package == 'zapier'
+        with:
+          name: Ultiwrite-Zapier-package
+          path: dist/distribution/zapier/build/build.zip
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:

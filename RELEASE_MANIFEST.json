@@ -770,7 +770,7 @@
     },
     {
       "path": "distribution/shared/profile.json",
-      "sha256": "0fa085eac394590cb92eda587e2f395994240703507dece4102a4c6771b0aad4"
+      "sha256": "3830ab1ce9ce8f5c6b61155b68bbc6c762caa4faea53319728f4eb69cbde9ff4"
     },
     {
       "path": "distribution/tests/adapters.test.cjs",

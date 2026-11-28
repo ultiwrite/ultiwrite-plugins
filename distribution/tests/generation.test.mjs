@@ -26,7 +26,7 @@ test('native n8n package has no runtime dependencies',async()=>{const p=await js
 test('Zapier action bundle includes the pinned native toolchain, shared contract and mock suite',async()=>{
   const p=await json('zapier/package.json');
   assert.equal(p.main,'index.js');
-  assert.equal(p.version,'0.1.2');
+  assert.equal(p.version,'0.1.3');
   assert.match(await text('zapier/index.js'), /module\.exports/);
   assert.equal(p.dependencies['zapier-platform-core'],'19.3.0');
   assert.equal(p.devDependencies['zapier-platform-cli'],p.dependencies['zapier-platform-core']);
@@ -35,6 +35,7 @@ test('Zapier action bundle includes the pinned native toolchain, shared contract
   assert.deepEqual(lock.packages[''].devDependencies,p.devDependencies);
   assert.ok((await text('zapier/partner-client.cjs')).includes('createClient'));
   assert.ok((await text('zapier/native.test.cjs')).includes('createAppTester'));
+  assert.ok((await text('zapier/build-runtime.mjs')).includes("'--omit=dev'"));
 });
 test('Make modules exclude long continuations and sanitize sensitive headers/links',async()=>{const b=await json('make/base.json');assert.ok(b.log.sanitize.includes('request.headers.authorization'));const dirs=await readdir(join(output,'make/modules'));assert.ok(dirs.length>=5);assert.ok(!dirs.some(x=>x.includes('continue')));assert.ok((await json('make/modules/createUploadLink/communication.json')).log.sanitize.includes('response.body.url'));});
 test('Microsoft not represented as ready without real tenant values',async()=>{const t=await json('microsoft/manifest.template.json');assert.ok(JSON.stringify(t).includes('REQUIRED_'));assert.ok((await text('microsoft/SUBMISSION.md')).includes('NOT_RUN'));});

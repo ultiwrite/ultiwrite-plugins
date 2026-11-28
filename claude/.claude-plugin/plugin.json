@@ -1,14 +1,14 @@
 {
   "name": "ultiwrite",
   "displayName": "Ultiwrite",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Ultiwrite turns ordinary documents into a wider commercial investigation. Connect financial, identity, document-integrity, operational and external-context evidence across acquisitions, financing, counterparties, property and portfolios, then read the reconciled findings, confidence and open questions.",
   "author": {
     "name": "DWS Offshore Fund",
     "url": "https://dwsoffshorepartners.com"
   },
   "homepage": "https://dwsoffshorepartners.com/docs/mcp",
-  "repository": "https://github.com/dennis430/ultiwrite-plugins",
+  "repository": "https://github.com/ultiwrite/ultiwrite-plugins",
   "license": "MIT",
   "keywords": [
     "asymmetric-diligence",

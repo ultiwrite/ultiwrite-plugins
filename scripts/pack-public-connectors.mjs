@@ -265,7 +265,7 @@ writeArtifact(join(outDir, 'INVENTORY.json'), JSON.stringify({
 }, null, 2) + '\n')
 const downloadTable = ['| Archive | SHA-256 |', '| --- | --- |', ...inventory.filter(item => !item.file.endsWith(HOSTS_ZIP)).slice(0, 3).map(item => {
   const name = item.file.split('/').pop()
-  return `| [\`${name}\`](https://github.com/dennis430/ultiwrite-plugins/raw/main/${item.file}) | \`${item.sha256}\` |`
+  return `| [\`${name}\`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/${item.file}) | \`${item.sha256}\` |`
 })].join('\n')
 const readmePath = join(root, 'README.md')
 const readme = readFileSync(readmePath, 'utf8')

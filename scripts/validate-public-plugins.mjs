@@ -10,6 +10,9 @@ const errors = []
 const fail = message => errors.push(message)
 const MCP_URL = 'https://mcp.dwsoffshorepartners.com/mcp'
 const CHATGPT_MCP_URL = 'https://mcp.dwsoffshorepartners.com/mcp'
+const CONNECTOR_VERSION = '0.12.0'
+const CONNECTOR_CONTACT = 'nick@ultiwrite.co'
+const CONNECTOR_REPOSITORY = 'https://github.com/ultiwrite/ultiwrite-plugins'
 // Claude uses the same server through its clean host, matching its directory connector listing.
 const CLAUDE_MCP_URL = 'https://mcp.dwsoffshorepartners.com/mcp'
 const privateHost = ['engine', 'dwsoffshorepartners', 'com'].join('.')
@@ -127,7 +130,7 @@ if (market) {
     if (!['name', 'owner', 'metadata', 'plugins'].includes(key)) fail(`marketplace.json has ${key}`)
   }
   if (market.name !== 'ultiwrite') fail('marketplace name')
-  if (market.owner?.name !== 'DWS Offshore Fund' || market.owner.email !== 'levi@dwsoffshorepartners.com') fail('marketplace owner')
+  if (market.owner?.name !== 'DWS Offshore Fund' || market.owner.email !== CONNECTOR_CONTACT) fail('marketplace owner')
   if (!Array.isArray(market.plugins) || market.plugins.length !== 1) fail('marketplace plugins')
   const entry = market.plugins?.[0]
   if (entry && (entry.name !== 'ultiwrite' || entry.source !== 'cursor')) fail('marketplace source must be cursor')
@@ -136,15 +139,19 @@ if (market) {
   }
 }
 
+const claudeMarketplace = readJson('.claude-plugin/marketplace.json')
+if (claudeMarketplace?.name !== 'ultiwrite' || claudeMarketplace?.owner?.name !== 'DWS Offshore Fund' || claudeMarketplace.owner.email !== CONNECTOR_CONTACT) fail('Claude marketplace identity')
+if (claudeMarketplace?.plugins?.length !== 1 || claudeMarketplace.plugins[0]?.name !== 'ultiwrite' || claudeMarketplace.plugins[0]?.source !== './claude') fail('Claude marketplace source')
+
 const plugin = readJson('cursor/.cursor-plugin/plugin.json')
 const pluginKeys = ['name', 'displayName', 'version', 'description', 'author', 'publisher', 'license', 'homepage', 'repository', 'logo', 'keywords', 'category', 'skills']
 if (plugin) {
   for (const key of Object.keys(plugin)) if (!pluginKeys.includes(key)) fail(`plugin.json has ${key}`)
-  if (plugin.name !== 'ultiwrite' || plugin.version !== '0.11.0' || plugin.license !== 'MIT') fail('plugin identity')
-  if (plugin.author?.url || plugin.author?.name !== 'DWS Offshore Fund' || plugin.author?.email !== 'levi@dwsoffshorepartners.com') fail('plugin author')
+  if (plugin.name !== 'ultiwrite' || plugin.version !== CONNECTOR_VERSION || plugin.license !== 'MIT') fail('plugin identity')
+  if (plugin.author?.url || plugin.author?.name !== 'DWS Offshore Fund' || plugin.author?.email !== CONNECTOR_CONTACT) fail('plugin author')
   if (plugin.logo !== 'assets/logo.png') fail('plugin logo path')
   if ('skills' in plugin) fail('Cursor must discover every skills/ workflow; do not override discovery with a single path')
-  if (plugin.repository !== 'https://github.com/dennis430/ultiwrite-plugins') fail('plugin repository')
+  if (plugin.repository !== CONNECTOR_REPOSITORY) fail('plugin repository')
 }
 pngSquareOpaque('cursor/assets/logo.png')
 pngSquareOpaque('grokbot/assets/logo.png')
@@ -181,7 +188,7 @@ if (!readFileSync(join(root, 'grokbot/TESTING.md'), 'utf8').includes('NOT_RUN'))
 const claude = readJson('claude/.mcp.json')
 if (claude?.mcpServers?.ultiwrite?.type !== 'http' || claude?.mcpServers?.ultiwrite?.url !== CLAUDE_MCP_URL || Object.keys(claude?.mcpServers?.ultiwrite ?? {}).length !== 2) fail('claude mcp')
 const claudeListing = readJson('claude/.claude-plugin/plugin.json')
-if (claudeListing?.name !== 'ultiwrite' || claudeListing?.displayName !== 'Ultiwrite' || claudeListing?.icon !== './assets/logo.png' || claudeListing?.version !== '0.11.0') fail('claude directory branding')
+if (claudeListing?.name !== 'ultiwrite' || claudeListing?.displayName !== 'Ultiwrite' || claudeListing?.icon !== './assets/logo.png' || claudeListing?.version !== CONNECTOR_VERSION) fail('claude directory branding')
 for (const field of ['documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl']) {
   if (typeof claudeListing?.[field] !== 'string' || !claudeListing[field].startsWith('https://dwsoffshorepartners.com/')) fail(`claude directory ${field}`)
 }
@@ -190,7 +197,7 @@ const openaiInterface = chatgptListing?.extensions?.['com.openai']?.interface
 if (chatgptListing?.name !== 'ultiwrite' || chatgptListing?.$schema !== 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json') fail('ChatGPT portable identity or schema')
 if (chatgptListing?.apps || chatgptListing?.extensions?.['com.openai']?.apps || files.includes('chatgpt/.app.json')) fail('public ChatGPT package must not include private app bindings')
 if (openaiInterface?.logoDark !== './assets/logo.png' || openaiInterface?.composerIconDark !== './assets/logo.png') fail('ChatGPT dark icons must use the canonical asset')
-if (openaiInterface?.displayName !== 'Ultiwrite' || openaiInterface?.logo !== './assets/logo.png' || openaiInterface?.composerIcon !== './assets/logo.png' || chatgptListing?.version !== '0.11.0') fail('ChatGPT directory branding')
+if (openaiInterface?.displayName !== 'Ultiwrite' || openaiInterface?.logo !== './assets/logo.png' || openaiInterface?.composerIcon !== './assets/logo.png' || chatgptListing?.version !== CONNECTOR_VERSION) fail('ChatGPT directory branding')
 pngSquareOpaque('claude/assets/logo.png')
 // Anthropic directory rules the CLI validator does not check (claude.com/docs/plugins/pre-submission-checklist).
 const claudeFiles = files.filter(rel => rel.startsWith('claude/'))

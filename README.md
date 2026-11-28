@@ -16,14 +16,14 @@ Use `claude-code`, `vscode`, or `codex` in place of `cursor`. Add `--dry-run` to
 
 | Directory | Version | Contents |
 | --- | --- | --- |
-| `chatgpt/` | 0.11.0 | Existing ChatGPT/Codex identity and six workflows, including typed case disposition |
-| `claude/` | 0.11.0 | Existing Claude identity, connection recovery and six workflows |
-| `cursor/` | 0.11.0 | Existing Cursor identity and six discoverable workflows |
+| `chatgpt/` | 0.12.0 | Existing ChatGPT/Codex identity and six workflows, including typed case disposition |
+| `claude/` | 0.12.0 | Existing Claude identity, connection recovery and six workflows |
+| `cursor/` | 0.12.0 | Existing Cursor identity and six discoverable workflows |
 | `grokbot/` | 0.9.0 | Separate Grok Bot submission dossier; distinct from Grok Build |
 | `client/` | 0.8.0 | Optional local OAuth/stdio adapter; npm publication outstanding |
 | `hosts/` | 0.13.0 | 55-surface compatibility matrix, 16 config examples, enterprise adoption/operations guides, directory review packets, hosted-client guide, API example and generated public tool catalog |
 
-Release 0.11.0 adds audited case disposition, guidance for separately identified customer requirement sets, and applicability reporting. The packages use the existing production MCP service. The release includes public source and download archives. Provider listing and authenticated host acceptance have their own review.
+Release 0.12.0 adds guidance for selecting a diligence purpose on direct evidence submissions and retrieving saved questionnaire answers with an editable download when entitled. The packages use the existing production MCP service. Provider listings and authenticated host acceptance have separate review.
 
 ## Connect
 
@@ -44,12 +44,12 @@ Download the versioned connector packages below. The host adapter bundle is `rel
 <!-- CURRENT_DOWNLOADS_START -->
 | Archive | SHA-256 |
 | --- | --- |
-| [`ultiwrite-chatgpt-plugin-0.11.0.zip`](https://github.com/dennis430/ultiwrite-plugins/raw/main/release/ultiwrite-chatgpt-plugin-0.11.0.zip) | `0c54d2f2fd0613289540b01627b82ef29af57d14f49b37ebde3f15db3dfd4377` |
-| [`ultiwrite-cursor-plugin-0.11.0.zip`](https://github.com/dennis430/ultiwrite-plugins/raw/main/release/ultiwrite-cursor-plugin-0.11.0.zip) | `99ec899527f597544c5b9309b7b40f98c1da6e80ab962cb4aa788f986708b2f5` |
-| [`Ultiwrite_Claude_Plugin_v0.11.0.zip`](https://github.com/dennis430/ultiwrite-plugins/raw/main/release/Ultiwrite_Claude_Plugin_v0.11.0.zip) | `68477d935ed33bc1476fe43d7449beceff302ca8f3ebf77d24716a1cbbd42299` |
+| [`ultiwrite-chatgpt-plugin-0.12.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/ultiwrite-chatgpt-plugin-0.12.0.zip) | `86b7ff62fc3ab01cd43885413863799acf651fbe12ad8cd43aa54f7c06d9097b` |
+| [`ultiwrite-cursor-plugin-0.12.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/ultiwrite-cursor-plugin-0.12.0.zip) | `23acd1662926d3ee9b69d748e2d709e74ac2fc26c1338e31a36e82a58f8a0e87` |
+| [`Ultiwrite_Claude_Plugin_v0.12.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/Ultiwrite_Claude_Plugin_v0.12.0.zip) | `fcbd72f842f8422e0906b220c9d751fdc9b3ba4a4f4fcc9c2ea81245445b1c22` |
 <!-- CURRENT_DOWNLOADS_END -->
 
-`release/INVENTORY.json`, `release/SHA256SUMS.txt` and `RELEASE_MANIFEST.json` record the hashes for these public repository packages. For an authenticated website download, use its accompanying checksum inventory.
+`release/INVENTORY.json`, `release/SHA256SUMS.txt` and `RELEASE_MANIFEST.json` record the hashes for these public repository packages. Website packages have their own [checksum inventory](https://dwsoffshorepartners.com/downloads/ultiwrite-current-plugins.json).
 
 ## Microsoft connector review
 

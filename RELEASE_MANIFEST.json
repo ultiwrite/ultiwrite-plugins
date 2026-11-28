@@ -1,11 +1,11 @@
 {
   "product": "Ultiwrite",
   "distribution": "plugin-only",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "publisher": "DWS Offshore Fund",
   "source_repository": "dennis430/merchant-risk-app",
-  "source_base_commit": "0bddcd2fc28e526663d782aea0fa759f899f4bbd",
-  "public_source_base_commit": "f663f092cc9f17f75ee205839e5fa6abed02f4e1",
+  "source_base_commit": "15fe3468546c392efe9dcc0c66c2d191c3debeaf",
+  "public_source_base_commit": "324b6747b03c9070a8af35bd5d4c7fa28790b798",
   "package_status": "PREPARED",
   "host_evaluation_status": "NOT_RUN",
   "directory_publication_status": "NOT_VERIFIED_BY_THIS_EXPORT",
@@ -24,17 +24,17 @@
       "status": "prepared; native host acceptance not run"
     },
     "chatgpt": {
-      "version": "0.11.0",
-      "zip": "release/ultiwrite-chatgpt-plugin-0.11.0.zip",
+      "version": "0.12.0",
+      "zip": "release/ultiwrite-chatgpt-plugin-0.12.0.zip",
       "mcp_url": "https://mcp.dwsoffshorepartners.com/mcp"
     },
     "cursor": {
-      "version": "0.11.0",
-      "zip": "release/ultiwrite-cursor-plugin-0.11.0.zip"
+      "version": "0.12.0",
+      "zip": "release/ultiwrite-cursor-plugin-0.12.0.zip"
     },
     "claude": {
-      "version": "0.11.0",
-      "zip": "release/Ultiwrite_Claude_Plugin_v0.11.0.zip",
+      "version": "0.12.0",
+      "zip": "release/Ultiwrite_Claude_Plugin_v0.12.0.zip",
       "mcp_url": "https://mcp.dwsoffshorepartners.com/mcp"
     },
     "grokbot": {
@@ -50,11 +50,11 @@
   "files": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "425732356906ac5691c36164efa4b40547e08071cec6bd98dc6f9be8eca3962e"
+      "sha256": "36dff3b38ced87c11a857562fd6bc10db8218782762854cb0219ef1d53a48a7c"
     },
     {
       "path": ".cursor-plugin/marketplace.json",
-      "sha256": "811e4b956bfde0c0ff9e3c7f9cd04e12fa858d85b6c46f01558bdf9e59949d79"
+      "sha256": "4914211bde5540cc3cc7c204353692cc92dfae05aabc6f3e71f03f581a676dad"
     },
     {
       "path": ".gitattributes",
@@ -106,7 +106,7 @@
     },
     {
       "path": "INSTALL.md",
-      "sha256": "a79b810925a0efb7728d225eb9c68a09fcdf1ed5899bd0914ebafadddd109478"
+      "sha256": "61c262fbe9d5ec0bf1853d345396a621cb7eb05807a4ceeef2401daa9f6befcf"
     },
     {
       "path": "LICENSE",
@@ -126,7 +126,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "56f047d7b414d5a04bbe41db939f1b7aeb253c6990123abae0fb9144f468d18d"
+      "sha256": "7d6ba0a8f09800d212cd8ec1c2afb7dc5d375901c24adaa4bb30064f76db57cf"
     },
     {
       "path": "VERIFY.cmd",
@@ -254,7 +254,7 @@
     },
     {
       "path": "chatgpt/README.md",
-      "sha256": "a4486e53ce7712fe38bcfbc8986dc156b35ccbc2b47190b401d3ab997ccf4295"
+      "sha256": "511cc4238fc786930e2622f1d49782f5f20adc6d7f6428193c1888f20a66a7c9"
     },
     {
       "path": "chatgpt/assets/logo.png",
@@ -266,7 +266,7 @@
     },
     {
       "path": "chatgpt/plugin.json",
-      "sha256": "a2da79f1726a765a95622fe4fd03040ea917256381ca8eadd8a7883efd328662"
+      "sha256": "139d13ffb7808ed33426767d8f22ecfb0f26ae709ba6a29c2fab876f376e3766"
     },
     {
       "path": "chatgpt/skills/case-disposition/SKILL.md",
@@ -286,7 +286,7 @@
     },
     {
       "path": "chatgpt/skills/follow-up/SKILL.md",
-      "sha256": "8d9a16673f69f1fbe553dfabb333ab58336741c4edaa90dd1ab6c8eb38909603"
+      "sha256": "0e4432ce868a582aa0b0978047612c460d45fe176119d21193ca03381ae93998"
     },
     {
       "path": "chatgpt/skills/follow-up/agents/openai.yaml",
@@ -294,7 +294,7 @@
     },
     {
       "path": "chatgpt/skills/read-report/SKILL.md",
-      "sha256": "37dfd8a7a75342b2cf70f42c9f2465fa33141407231dd5ab14b044651976668d"
+      "sha256": "9dca7e213496eca0d44ca33a06c184e750b95c1e926d772851950053a5b22fe8"
     },
     {
       "path": "chatgpt/skills/read-report/agents/openai.yaml",
@@ -302,7 +302,7 @@
     },
     {
       "path": "chatgpt/skills/submit-evidence/SKILL.md",
-      "sha256": "1e0238b5975b64442ab4917870af633767010f6c75eb223701d3477fb1ace62d"
+      "sha256": "6d853ca2ab4a68c80048ba1442c2e386857c6b54e9abfe402250afaa1c500879"
     },
     {
       "path": "chatgpt/skills/submit-evidence/agents/openai.yaml",
@@ -318,7 +318,7 @@
     },
     {
       "path": "claude/.claude-plugin/plugin.json",
-      "sha256": "28ded0bc2c9d7025e8e7d3e219cd9ccc96844210ae0e250e67e0c1aaaea7a485"
+      "sha256": "6128b58595134ebf79e5e2d0f46553e19ff890534ffbd2874942cb92e11841e0"
     },
     {
       "path": "claude/.mcp.json",
@@ -326,7 +326,7 @@
     },
     {
       "path": "claude/.muse-plugin/plugin.json",
-      "sha256": "b5ee9d2bc7e39ee8505791148750a90d8d5d094d44e0b10dbea53e47ec311208"
+      "sha256": "891258230e9f1d4573ea42965b40620e4d9179cb96d6b6e9a22fb495a69903b4"
     },
     {
       "path": "claude/LICENSE",
@@ -334,7 +334,7 @@
     },
     {
       "path": "claude/README.md",
-      "sha256": "99f0d7c32524275e95c8f0af2d56d35b8501791d3d4c51e654c7c0f7866cf274"
+      "sha256": "9b69bc3537c3ef520a0680c1ad3d4308695d1dc47f5bb05fb6ef00d38250fcd8"
     },
     {
       "path": "claude/assets/logo.png",
@@ -358,7 +358,7 @@
     },
     {
       "path": "claude/skills/follow-up/SKILL.md",
-      "sha256": "8d9a16673f69f1fbe553dfabb333ab58336741c4edaa90dd1ab6c8eb38909603"
+      "sha256": "0e4432ce868a582aa0b0978047612c460d45fe176119d21193ca03381ae93998"
     },
     {
       "path": "claude/skills/follow-up/agents/openai.yaml",
@@ -366,7 +366,7 @@
     },
     {
       "path": "claude/skills/read-report/SKILL.md",
-      "sha256": "a18511cb50f34198f968658cda1be2e3127f6b419e2d761992f88f8073f54c16"
+      "sha256": "1d6713ba89978fa8b5ca81d5ce788b3104d3aa4e1d6d4d2375962632750f5c84"
     },
     {
       "path": "claude/skills/read-report/agents/openai.yaml",
@@ -374,7 +374,7 @@
     },
     {
       "path": "claude/skills/submit-evidence/SKILL.md",
-      "sha256": "d74ff0331c4820f095c599af7c2480fe653367383b393e3aa70e682d866c0649"
+      "sha256": "d19faad2b37413333164cc96b60d1d7c02051238d51508a54c2bfbcde9bda387"
     },
     {
       "path": "claude/skills/submit-evidence/agents/openai.yaml",
@@ -482,7 +482,7 @@
     },
     {
       "path": "cursor/.cursor-plugin/plugin.json",
-      "sha256": "9d8358417a1626c7534dc1d3fbc88fa2cea45a2c44e64b4c0d1b314b9f5700e1"
+      "sha256": "928cf550820822aec7715b6c7b80b62aeca0bb3dd1916bb697e7ba7d745dec49"
     },
     {
       "path": "cursor/LICENSE",
@@ -490,7 +490,7 @@
     },
     {
       "path": "cursor/README.md",
-      "sha256": "8fbeda9832f4393ebdf97840c38648eb4420200d3dfecbe218912bb420a00a8b"
+      "sha256": "ac7a7e40e0e269bcdd204b9f87cf8bf998cff85f88027ef000ab66024698dcbd"
     },
     {
       "path": "cursor/assets/logo.png",
@@ -518,7 +518,7 @@
     },
     {
       "path": "cursor/skills/follow-up/SKILL.md",
-      "sha256": "8d9a16673f69f1fbe553dfabb333ab58336741c4edaa90dd1ab6c8eb38909603"
+      "sha256": "0e4432ce868a582aa0b0978047612c460d45fe176119d21193ca03381ae93998"
     },
     {
       "path": "cursor/skills/follow-up/agents/openai.yaml",
@@ -526,7 +526,7 @@
     },
     {
       "path": "cursor/skills/read-report/SKILL.md",
-      "sha256": "a18511cb50f34198f968658cda1be2e3127f6b419e2d761992f88f8073f54c16"
+      "sha256": "1d6713ba89978fa8b5ca81d5ce788b3104d3aa4e1d6d4d2375962632750f5c84"
     },
     {
       "path": "cursor/skills/read-report/agents/openai.yaml",
@@ -534,7 +534,7 @@
     },
     {
       "path": "cursor/skills/submit-evidence/SKILL.md",
-      "sha256": "d74ff0331c4820f095c599af7c2480fe653367383b393e3aa70e682d866c0649"
+      "sha256": "d19faad2b37413333164cc96b60d1d7c02051238d51508a54c2bfbcde9bda387"
     },
     {
       "path": "cursor/skills/submit-evidence/agents/openai.yaml",
@@ -1330,7 +1330,7 @@
     },
     {
       "path": "release/INVENTORY.json",
-      "sha256": "fff089474ea2157b8014bf4ba792d0a23e4b4f72afca1414f8a78e7cc39e0309"
+      "sha256": "5646b073970330f6c26a937773fc9ab6b3456777c40ff2399f1f553c4fd94e5c"
     },
     {
       "path": "release/MICROSOFT_SHA256SUMS.txt",
@@ -1378,7 +1378,7 @@
     },
     {
       "path": "release/SHA256SUMS.txt",
-      "sha256": "62840cb594dc49c44af34d0734e1680c78a8fd70b6d60d66ec1687d06e0dc37d"
+      "sha256": "859ad348eaf859ff6311c8a3dc292c33dca2064b768ac54b521275049071d028"
     },
     {
       "path": "release/Ultiwrite_Claude_Plugin_v0.10.0.zip",
@@ -1391,6 +1391,10 @@
     {
       "path": "release/Ultiwrite_Claude_Plugin_v0.11.0.zip",
       "sha256": "68477d935ed33bc1476fe43d7449beceff302ca8f3ebf77d24716a1cbbd42299"
+    },
+    {
+      "path": "release/Ultiwrite_Claude_Plugin_v0.12.0.zip",
+      "sha256": "fcbd72f842f8422e0906b220c9d751fdc9b3ba4a4f4fcc9c2ea81245445b1c22"
     },
     {
       "path": "release/Ultiwrite_Claude_Plugin_v0.8.0.zip",
@@ -1435,6 +1439,10 @@
     {
       "path": "release/ultiwrite-chatgpt-plugin-0.11.0.zip",
       "sha256": "0c54d2f2fd0613289540b01627b82ef29af57d14f49b37ebde3f15db3dfd4377"
+    },
+    {
+      "path": "release/ultiwrite-chatgpt-plugin-0.12.0.zip",
+      "sha256": "86b7ff62fc3ab01cd43885413863799acf651fbe12ad8cd43aa54f7c06d9097b"
     },
     {
       "path": "release/ultiwrite-chatgpt-plugin-0.7.1.zip",
@@ -1483,6 +1491,10 @@
     {
       "path": "release/ultiwrite-cursor-plugin-0.11.0.zip",
       "sha256": "99ec899527f597544c5b9309b7b40f98c1da6e80ab962cb4aa788f986708b2f5"
+    },
+    {
+      "path": "release/ultiwrite-cursor-plugin-0.12.0.zip",
+      "sha256": "23acd1662926d3ee9b69d748e2d709e74ac2fc26c1338e31a36e82a58f8a0e87"
     },
     {
       "path": "release/ultiwrite-cursor-plugin-0.7.1.zip",
@@ -1578,7 +1590,7 @@
     },
     {
       "path": "scripts/pack-public-connectors.mjs",
-      "sha256": "895014bfdfe93c2061387ae8e3c9f488f1666a08fd5e7ee6e0d2b7d8b63ed70b"
+      "sha256": "f388cc5f8c295c7a92a8f7438adf09a7f1ace51330a2e4f9afa8c2567b832b7b"
     },
     {
       "path": "scripts/prepare-distribution-assets.py",
@@ -1590,7 +1602,7 @@
     },
     {
       "path": "scripts/test/release.test.mjs",
-      "sha256": "aff656835956c988a723a73486793e93481ecfea18f9d0018e59dc9fe1fca017"
+      "sha256": "620ef49686509e50ca2bd43ce754211b74dc79b7e0ae62a638ab84f3e48070e4"
     },
     {
       "path": "scripts/validate-distribution.mjs",
@@ -1602,7 +1614,7 @@
     },
     {
       "path": "scripts/validate-public-plugins.mjs",
-      "sha256": "b2cb3f13ffb8632aa0fa1c384c7a6d22c124ac814504b6deecbece7f9231af49"
+      "sha256": "d474d85c25f942c34688b4b537813ba14cf7dbc602176b6073d0a60cc1951332"
     },
     {
       "path": "scripts/validate-public-source.mjs",

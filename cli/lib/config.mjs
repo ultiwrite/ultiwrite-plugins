@@ -8,31 +8,61 @@ import { applyEdits, modify, parse, parseTree, printParseErrorCode } from 'jsonc
 export const MCP_URL = 'https://mcp.dwsoffshorepartners.com/mcp'
 const LEGACY_URL = 'https://dwsoffshorepartners.com/api/integrations/ultiwrite/mcp'
 const OWN_URLS = new Set([MCP_URL, LEGACY_URL])
+const OAUTH_SCOPES = ['ultiwrite:read', 'ultiwrite:evidence']
 const CLIENTS = {
   cursor: {
-    label: 'Cursor', key: 'mcpServers', entry: { url: MCP_URL }, project: true,
+    label: 'Cursor', key: 'mcpServers', entry: { url: MCP_URL },
+    userPath: ['.cursor', 'mcp.json'], projectPath: ['.cursor', 'mcp.json'],
     nextSteps: 'Restart Cursor or refresh MCP settings, then connect Ultiwrite and approve access in your browser.',
   },
   'claude-code': {
-    label: 'Claude Code', key: 'mcpServers', entry: { type: 'http', url: MCP_URL }, project: true,
+    label: 'Claude Code', key: 'mcpServers', entry: { type: 'http', url: MCP_URL },
+    userPath: ['.claude.json'], projectPath: ['.mcp.json'],
     nextSteps: 'Restart Claude Code, open /mcp, and authenticate Ultiwrite. Project configurations may require approval.',
   },
   vscode: {
-    label: 'VS Code', key: 'servers', entry: { type: 'http', url: MCP_URL }, project: true,
+    label: 'VS Code', key: 'servers', entry: { type: 'http', url: MCP_URL }, projectPath: ['.vscode', 'mcp.json'],
     nextSteps: 'In VS Code, run MCP: List Servers, select Ultiwrite, and start it. Approve trust and sign in when prompted. The default user profile is used unless --config selects another file.',
   },
   windsurf: {
-    label: 'Windsurf (legacy configuration)', key: 'mcpServers', entry: { serverUrl: MCP_URL }, explicit: true,
+    label: 'Windsurf (legacy configuration)', key: 'mcpServers', endpoint: 'serverUrl', entry: { serverUrl: MCP_URL }, explicit: true,
     nextSteps: 'Refresh the MCP settings in your compatible Windsurf client and authenticate Ultiwrite. This writes the legacy serverUrl configuration to the file you selected.',
   },
   cline: {
     label: 'Cline', key: 'mcpServers', entry: { type: 'streamableHttp', url: MCP_URL, disabled: false, autoApprove: [] }, explicit: true,
     nextSteps: 'Refresh the MCP Servers view in Cline and authenticate Ultiwrite. Approve tool actions when requested.',
   },
+  gemini: {
+    label: 'Gemini CLI', key: 'mcpServers', endpoint: 'httpUrl',
+    userPath: ['.gemini', 'settings.json'], projectPath: ['.gemini', 'settings.json'],
+    entry: {
+      httpUrl: MCP_URL, timeout: 300000,
+      oauth: { enabled: true, redirectUri: 'http://127.0.0.1:6274/oauth/callback', scopes: OAUTH_SCOPES },
+    },
+    nextSteps: 'Restart Gemini CLI, then run /mcp auth ultiwrite and sign in to your Ultiwrite account.',
+  },
+  kiro: {
+    label: 'Kiro', key: 'mcpServers',
+    userPath: ['.kiro', 'settings', 'mcp.json'], projectPath: ['.kiro', 'settings', 'mcp.json'],
+    entry: { url: MCP_URL, oauth: { redirectUri: 'http://127.0.0.1:8080/callback', oauthScopes: OAUTH_SCOPES } },
+    nextSteps: 'Refresh Kiro’s MCP servers and authorize Ultiwrite when prompted.',
+  },
+  opencode: {
+    label: 'OpenCode', key: 'mcp', entry: { type: 'remote', url: MCP_URL, enabled: true, timeout: 300000 }, explicit: true,
+    nextSteps: 'Reload OpenCode, then run opencode mcp auth ultiwrite and authorize your Ultiwrite account.',
+  },
+  zed: {
+    label: 'Zed', key: 'context_servers', entry: { url: MCP_URL }, explicit: true,
+    nextSteps: 'Open Settings → AI → MCP Servers in Zed and authorize Ultiwrite.',
+  },
+  antigravity: {
+    label: 'Antigravity', key: 'mcpServers', endpoint: 'serverUrl', entry: { serverUrl: MCP_URL, timeoutSeconds: 300 }, explicit: true,
+    nextSteps: 'Reload the selected MCP configuration in Antigravity and authorize Ultiwrite in the MCP manager.',
+  },
 }
 
 export const configTargets = Object.freeze(Object.entries(CLIENTS).map(([id, info]) => Object.freeze({
-  id, label: info.label, project: Boolean(info.project), requiresConfig: Boolean(info.explicit),
+  id, label: info.label, project: Boolean(info.projectPath), requiresConfig: Boolean(info.explicit),
 })))
 
 function clientInfo(client) {
@@ -44,18 +74,14 @@ export function resolveConfigPath({ client, scope = 'user', configPath, cwd = pr
   const info = clientInfo(client)
   const paths = platform === 'win32' ? path.win32 : path.posix
   if (!['user', 'project'].includes(scope)) throw new Error('Scope must be user or project.')
-  if (scope === 'project' && !info.project) throw new Error(`${info.label} does not support --scope project in this installer.`)
+  if (scope === 'project' && !info.projectPath) throw new Error(`${info.label} does not support --scope project in this installer.`)
   if (configPath !== undefined) {
     if (typeof configPath !== 'string' || !configPath.trim()) throw new Error('--config requires a file path.')
     return paths.resolve(cwd, configPath)
   }
   if (info.explicit) throw new Error(`${info.label} requires --config with the MCP settings file selected in that client.`)
-  if (scope === 'project') {
-    const projectPaths = { cursor: ['.cursor', 'mcp.json'], 'claude-code': ['.mcp.json'], vscode: ['.vscode', 'mcp.json'] }
-    return paths.resolve(cwd, ...projectPaths[client])
-  }
-  if (client === 'cursor') return paths.resolve(home, '.cursor', 'mcp.json')
-  if (client === 'claude-code') return paths.resolve(home, '.claude.json')
+  if (scope === 'project') return paths.resolve(cwd, ...info.projectPath)
+  if (info.userPath) return paths.resolve(home, ...info.userPath)
   if (platform === 'darwin') return paths.resolve(home, 'Library', 'Application Support', 'Code', 'User', 'mcp.json')
   if (platform === 'win32') return paths.resolve(env.APPDATA || paths.join(home, 'AppData', 'Roaming'), 'Code', 'User', 'mcp.json')
   const configHome = env.XDG_CONFIG_HOME && paths.isAbsolute(env.XDG_CONFIG_HOME) ? env.XDG_CONFIG_HOME : paths.join(home, '.config')
@@ -91,10 +117,9 @@ function isObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
 }
 
-function isOwned(entry, info) {
+function isOwned(entry, endpoint) {
   if (!isObject(entry) || Object.hasOwn(entry, 'command')) return false
-  const field = Object.hasOwn(info.entry, 'serverUrl') ? 'serverUrl' : 'url'
-  return typeof entry[field] === 'string' && OWN_URLS.has(entry[field].replace(/\/$/, ''))
+  return typeof entry[endpoint] === 'string' && OWN_URLS.has(entry[endpoint].replace(/\/$/, ''))
 }
 
 function sameObject(a, b) {
@@ -190,7 +215,8 @@ export async function configureClient({ client, action = 'install', scope = 'use
   const servers = Object.hasOwn(value, info.key) ? value[info.key] : {}
   const hasEntry = Object.hasOwn(servers, 'ultiwrite')
   const existing = hasEntry ? servers.ultiwrite : undefined
-  const owned = hasEntry && isOwned(existing, info)
+  const endpoint = info.endpoint ?? 'url'
+  const owned = hasEntry && isOwned(existing, endpoint)
   const result = {
     client, label: info.label, path: file, action, scope, changed: false, installed: owned,
     conflict: hasEntry && !owned, dryRun, transport: 'streamable-http', nextSteps: info.nextSteps,
@@ -199,7 +225,14 @@ export async function configureClient({ client, action = 'install', scope = 'use
   if (hasEntry && !owned && !force) throw new Error('An unrelated entry already uses the name ultiwrite. Review it first; use --force only if you intend to replace or remove that entry. No configuration was changed.')
   if (action === 'uninstall' && !hasEntry) return result
   // Keep existing approval choices and additional options when updating our own endpoint.
-  const desired = action === 'install' ? { ...info.entry, ...(owned ? existing : {}), ...Object.fromEntries(Object.entries(info.entry).filter(([key]) => key === 'url' || key === 'serverUrl' || key === 'type')) } : undefined
+  const desired = action === 'install'
+    ? {
+        ...info.entry,
+        ...(owned ? existing : {}),
+        [endpoint]: info.entry[endpoint],
+        ...(Object.hasOwn(info.entry, 'type') ? { type: info.entry.type } : {}),
+      }
+    : undefined
   if (action === 'install' && owned && sameObject(existing, desired)) return result
   const indent = text.match(/\n([\t ]+)"/)?.[1]
   const eol = text.includes('\r\n') ? '\r\n' : '\n'

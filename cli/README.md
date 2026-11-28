@@ -2,7 +2,7 @@
 
 `@ultiwrite/cli` installs Ultiwrite's hosted MCP connection in supported AI clients. It uses `https://mcp.dwsoffshorepartners.com/mcp`. Analysis, account authorization, and reporting run on the existing Ultiwrite service.
 
-Requires **Node.js 22+**. The package version is **0.1.0**, and npm publication is pending. The separate `client/` directory contains the existing `ultiwrite-mcp` local upload/stdio wrapper; this installer does not publish or replace it.
+Requires **Node.js 22+**. Version **0.2.0** is available through the GitHub source command. npm registry publication is pending. The separate `client/` directory contains the `ultiwrite-mcp` local upload and stdio adapter.
 
 ## Run before npm publication
 
@@ -13,6 +13,14 @@ npx --yes github:ultiwrite/ultiwrite-plugins#main install cursor
 ```
 
 The branch command uses the branch's current commit. To pin an approved version, replace the text after `#` with that commit's full SHA. A GitHub install requires network access to GitHub and npm for the declared dependency.
+
+You can also use GitHub's public HTTPS source archive. This command works without a Git executable or GitHub SSH access:
+
+```sh
+npx --yes --package=https://codeload.github.com/ultiwrite/ultiwrite-plugins/tar.gz/refs/heads/main -- ultiwrite install cursor
+```
+
+To pin the archive, replace `refs/heads/main` with the full commit SHA.
 
 From a checkout:
 
@@ -59,6 +67,11 @@ Run `npm install --global @ultiwrite/cli@latest` to update a global CLI installa
 | `codex` | Uses the installed `codex mcp` CLI | User scope; Codex owns its TOML file and account flow |
 | `cline` | Adds Streamable HTTP configuration | Requires `--config` with the actual Cline MCP settings file |
 | `windsurf` | Adds legacy Windsurf `serverUrl` configuration | Requires `--config`; intended for the legacy Windsurf/Cascade format |
+| `gemini`, `gemini-cli` | Adds native HTTP MCP with the supported loopback OAuth callback | User: `~/.gemini/settings.json`; project: `.gemini/settings.json` |
+| `kiro` | Adds native remote MCP with the supported loopback OAuth callback | User: `~/.kiro/settings/mcp.json`; project: `.kiro/settings/mcp.json` |
+| `opencode` | Adds a remote server under `mcp` | Requires `--config` with the settings file OpenCode uses for your profile or project |
+| `zed` | Adds a remote server under `context_servers` | Requires `--config` with the settings file selected in Zed |
+| `antigravity` | Adds native `serverUrl` configuration | Requires `--config` with your user or workspace MCP file |
 | `chatgpt` | Prints hosted connection instructions | Managed through ChatGPT's own app/plugin interface |
 | `claude-desktop` | Prints hosted connection instructions | Managed through the Claude account; includes the Ultiwrite directory link |
 | `grok` | Prints available hosted setup guidance | Managed through the host; no consumer installation is claimed |
@@ -83,6 +96,9 @@ ultiwrite install cursor --dry-run
 ultiwrite install cursor
 ultiwrite install claude-code --scope project
 ultiwrite install vscode --config "/path/to/profile/mcp.json"
+ultiwrite install kiro --scope project
+ultiwrite install gemini --scope project
+ultiwrite install opencode --config "./opencode.jsonc"
 ultiwrite install cline --config "/path/to/cline_mcp_settings.json"
 ultiwrite install windsurf --config "/path/to/legacy/mcp_config.json"
 ultiwrite status cursor
@@ -96,8 +112,8 @@ ultiwrite --version
 | Option | Meaning |
 | --- | --- |
 | `--scope user` | Default: configure the current user's client |
-| `--scope project` | Configure the current project for Cursor, Claude Code, or VS Code |
-| `--config PATH` | Select the JSON file explicitly; required for Cline and legacy Windsurf; unsupported for Codex |
+| `--scope project` | Configure the current project for Cursor, Claude Code, VS Code, Gemini CLI, or Kiro |
+| `--config PATH` | Select the active JSON or JSONC file. Required for OpenCode, Zed, Antigravity, Cline, and legacy Windsurf. Codex uses its native CLI. |
 | `--dry-run` | Show the planned install or removal without writing configuration |
 | `--force` | Explicitly allow replacement/removal of a conflicting entry in a JSON configuration; native Codex conflicts must be resolved through Codex |
 | `--json` | Emit structured command output |
@@ -107,9 +123,11 @@ JSON configuration edits preserve unrelated servers, comments, and settings. Cha
 
 `status` checks installed configuration. `doctor` checks the public connection metadata; neither proves a user is signed in or that an analysis ran. `doctor --offline` shows the expected connection settings and performs no service requests. Successful installation means the connection configuration was added.
 
+On current Node.js 22 and 24 patch releases, online `doctor` uses the standard environment HTTPS proxy and `NO_PROXY` settings.
+
 ## Finish connecting and reconnect
 
-Restart or refresh the client's MCP connections if the new server does not appear. Select Ultiwrite, complete its browser sign-in, then ask the assistant to confirm the connected account. For Claude Code use `/mcp`; for Codex run `codex mcp login ultiwrite`.
+Restart or refresh the client's MCP connections if the new server does not appear. Select Ultiwrite, complete its browser sign-in, then ask the assistant to confirm the connected account. For Claude Code use `/mcp`. For Codex run `codex mcp login ultiwrite`, for Gemini CLI run `/mcp auth ultiwrite`, and for OpenCode run `opencode mcp auth ultiwrite`.
 
 If authorization was dismissed, reconnect in that client's MCP/account settings. For a different account, start its authorization flow again and choose the intended identity. Website sign-in alone does not prove the MCP client finished authorization. Local CLI settings do not install the hosted ChatGPT or Claude account connector.
 

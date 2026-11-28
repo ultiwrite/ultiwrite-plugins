@@ -70,7 +70,7 @@
     },
     {
       "path": ".github/workflows/validate-distribution.yml",
-      "sha256": "1e58ef17ae267898aa419415432b023e34b4d5dcedd018082ac55b4c0c8f93f9"
+      "sha256": "d640d7b7bc954f0539431398712b674029752cc57b4bb55dd9ffb0ccb44df358"
     },
     {
       "path": ".github/workflows/validate-emdash.yml",
@@ -554,7 +554,7 @@
     },
     {
       "path": "distribution/README.md",
-      "sha256": "9e6f07e6f05e7e1cc2f0766bb0c241efe0387fd54b293db03081a308f6ebc435"
+      "sha256": "bb70776f6e6d99063af7fc24526ca885f34d97f6c4ff1477c51321c76a3416dd"
     },
     {
       "path": "distribution/VALIDATION.json",
@@ -593,8 +593,12 @@
       "sha256": "63790c63edc0adcf9bd2a16bc53f9ba2d21a0ce14408086881f9c1225b941ad8"
     },
     {
+      "path": "distribution/adapters/n8n/INSTALL.md",
+      "sha256": "ea4451767aecd154266a74f88c88ceed618bffeadec826e858d5738ed6b90d48"
+    },
+    {
       "path": "distribution/adapters/n8n/Ultiwrite.node.ts",
-      "sha256": "4eaa323032b29efb717c4e1c962f1141d070c3ce6fe69481509b3fab38beb2a5"
+      "sha256": "40fbc2f8bfb8866ed919899cc8e64cb7d7d66ba0615f2eabe5e2ab360cb58da0"
     },
     {
       "path": "distribution/adapters/n8n/UltiwriteApi.credentials.ts",
@@ -605,8 +609,24 @@
       "sha256": "3a682fbb75e74887a778ab5a8668632d485f9cb0e7ef8fa781ad483b3d1d5898"
     },
     {
+      "path": "distribution/adapters/zapier/INSTALL.md",
+      "sha256": "080f271ce88ca26dbaf3d98f9948dd792053faa25e74f8c82bc69793db24cd91"
+    },
+    {
       "path": "distribution/adapters/zapier/index.cjs",
-      "sha256": "0aa9cfcfd27ccd27ceb1d4e006e45f53c5b6413b430faef45e5e2a836c33c9cb"
+      "sha256": "088ad68f51506a820ac21167e767cf6c4829e82408a57a61757c23a6abf646c0"
+    },
+    {
+      "path": "distribution/adapters/zapier/native.test.cjs",
+      "sha256": "2da8c5b3a09e14d245d18f11c10e180d334c8e28991b93beceb556a9c8a96888"
+    },
+    {
+      "path": "distribution/adapters/zapier/package-lock.json",
+      "sha256": "5c9706929b8979fd406e26c0079ad649b26f4891f2272ac19cfb48c2f9a207ce"
+    },
+    {
+      "path": "distribution/adapters/zapier/package.json",
+      "sha256": "70da2f112f8f54b6771164b376c59515dc8e3d66126858e48e14a1f2afec047d"
     },
     {
       "path": "distribution/assets/logo.png",
@@ -638,7 +658,7 @@
     },
     {
       "path": "distribution/catalog.json",
-      "sha256": "c02babbcbff9d52519c074e84be3d94162658fbc82359211d39724c5bbfc9a99"
+      "sha256": "ec501da8d05f6e2584460e1a2145e8f7692f394a4481c4d61d8baf48225a68d6"
     },
     {
       "path": "distribution/google/README.md",
@@ -678,7 +698,7 @@
     },
     {
       "path": "distribution/lib/partner-client.cjs",
-      "sha256": "155e31133189ae6a0122b9741d906331031574e093498a141630c80e06d22f23"
+      "sha256": "91a1b98afdbe25e76b3d6490d08c5690d341ce2ed194bd4098b22b526701aa6a"
     },
     {
       "path": "distribution/meta/README.md",
@@ -774,7 +794,7 @@
     },
     {
       "path": "distribution/tests/adapters.test.cjs",
-      "sha256": "c94b0257458b71ea35462a7798e7580bb064f93ae9c61ed46bbb2c61b686412b"
+      "sha256": "201592ab4eacce42663f2b9746f59f2c95c1963d2b97f82073cf232388333c1a"
     },
     {
       "path": "distribution/tests/certification.test.mjs",
@@ -782,15 +802,15 @@
     },
     {
       "path": "distribution/tests/client.test.cjs",
-      "sha256": "131e6a5da45664a2f72f53850dbf896386f392d8cc90ddffdbb9cf13465e1b3e"
+      "sha256": "2e65256323709fb8b1f481e12ec1c5bf3f9e67f82e81ac169dc80f791dd161c6"
     },
     {
       "path": "distribution/tests/generation.test.mjs",
-      "sha256": "06290a527d5d2debeefb03f37024e5552ec665c9d9a144f1cfb5869e042cc369"
+      "sha256": "becf13654277101043612b8b160120af5794247496bd03c5ca21bb0b4e160ee2"
     },
     {
       "path": "distribution/tests/n8n.test.mjs",
-      "sha256": "6d44707b1c2f2ac8c1bc7f2d919ecfe7b74ce18f35382d98260788e86495f092"
+      "sha256": "3cd81509407ce45f8010a2de0d024ea86806c28ea39ac45a2f57289eea82a302"
     },
     {
       "path": "distribution/tests/wordpress.php",
@@ -862,11 +882,11 @@
     },
     {
       "path": "emdash/package-lock.json",
-      "sha256": "c0a215adbec134e8d204ba69c64336253e71bb24a2cd1c32a76f75bfa7fbb123"
+      "sha256": "c20f79c4471d1d8449652e6069e1a5191ca110381624c783d5b5f8627a2875d0"
     },
     {
       "path": "emdash/package.json",
-      "sha256": "beb8eb7d83a62b6bc9aa887a6a39d54f2f9baf342c1ef04bd8b8dc8fa8d937a4"
+      "sha256": "4c82389180ef814265a3da625147ddf84a5835552e7f029f0cd6f63bb87cb19d"
     },
     {
       "path": "emdash/scripts/check-node.mjs",
@@ -1294,7 +1314,7 @@
     },
     {
       "path": "registry/README.md",
-      "sha256": "b8dc2b3bc05198b5dfe7d10cc855d7649e019c8d40aa6e588c58bc1387845401"
+      "sha256": "21ae201c1ad84b29e16e9a6aaf1e4522c71af96fc36d688599a0dd9de45d3c94"
     },
     {
       "path": "registry/package-lock.json",
@@ -1306,7 +1326,7 @@
     },
     {
       "path": "registry/prepare-domain.mjs",
-      "sha256": "0851e65a2a186e08c9251c3cb0b04cfe198482d02541a7f0fc8948ea6582f035"
+      "sha256": "fe834527cd872c6c15d65f087389d6cb37fae82f2bb4781fab8a5ddb2494c033"
     },
     {
       "path": "registry/server.json",
@@ -1570,7 +1590,7 @@
     },
     {
       "path": "scripts/build-distribution.mjs",
-      "sha256": "5aa55f0f1bd57e0659d997562bc238a5620a22f6a4eb6b2e201aabe570cb3e38"
+      "sha256": "b970747ddf802fcea291451ced343cfc840caa8a6fff314d2dbbd18c5df06f88"
     },
     {
       "path": "scripts/build-microsoft-distribution.mjs",
@@ -1601,6 +1621,10 @@
       "sha256": "bb779eeaf6a8633a7febdb7e09cdf5f9fd9055ac2a2e4d90cae8b32d7ae4b6bc"
     },
     {
+      "path": "scripts/test/registry-domain.test.mjs",
+      "sha256": "65ef22b79fb6371e043a75e9a1d0e9f180e6c2d449fe86f0730dd22a067a50e4"
+    },
+    {
       "path": "scripts/test/release.test.mjs",
       "sha256": "620ef49686509e50ca2bd43ce754211b74dc79b7e0ae62a638ab84f3e48070e4"
     },
@@ -1623,6 +1647,10 @@
     {
       "path": "scripts/verify-distribution.mjs",
       "sha256": "7cfa80543d24db179bcc3185a506d31e9c096e12e448a3a4632cd76bcc1365f1"
+    },
+    {
+      "path": "scripts/verify-n8n-package.mjs",
+      "sha256": "96c5dcab19a16df98aecbad94a434e6a51d4bfb3a041210789170e337c2ff241"
     },
     {
       "path": "scripts/verify-npm-package.mjs",

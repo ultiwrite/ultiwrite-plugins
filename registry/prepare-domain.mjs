@@ -30,12 +30,15 @@ if (existsSync(target)) {
   console.error('Output already exists. Refusing to overwrite ownership material.')
   process.exit(2)
 }
-mkdirSync(target, { recursive: true, mode: 0o700 })
+mkdirSync(dirname(target), { recursive: true, mode: 0o700 })
+mkdirSync(target, { mode: 0o700 })
 const { privateKey, publicKey } = generateKeyPairSync('ed25519')
 const jwk = publicKey.export({ format: 'jwk' })
+const privateSeed = Buffer.from(privateKey.export({ format: 'jwk' }).d, 'base64url')
 const proof = `v=MCPv1; k=ed25519; p=${Buffer.from(jwk.x, 'base64url').toString('base64')}`
-writeFileSync(join(target, 'publisher-key.pem'), privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600, flag: 'wx' })
 writeFileSync(join(target, '.gitignore'), '*\n', { mode: 0o600, flag: 'wx' })
+writeFileSync(join(target, 'publisher-key.pem'), privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600, flag: 'wx' })
+writeFileSync(join(target, 'publisher-key.hex'), `${privateSeed.toString('hex')}\n`, { mode: 0o600, flag: 'wx' })
 writeFileSync(join(target, 'dns-record.txt'), `Host: @\nType: TXT\nValue: ${proof}\n`, { flag: 'wx' })
 writeFileSync(join(target, 'mcp-registry-auth'), `${proof}\n`, { flag: 'wx' })
-console.log(`Created private ownership material in ${target}. Add the public value in dns-record.txt to the domain's apex TXT records. No network changes were made.`)
+console.log(`Created private ownership material in ${target}. Use the hex key file for publisher login and the public DNS or HTTP file for domain proof.`)

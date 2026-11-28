@@ -3,6 +3,17 @@
 const BASE = 'https://dwsoffshorepartners.com/api/v1';
 const ORIGIN = 'https://dwsoffshorepartners.com';
 const ID = /^[A-Za-z0-9_-]{1,80}$/;
+// REST report continuations bind all collection offsets to one saved snapshot.
+const FINDINGS_COLLECTIONS = Object.freeze([
+  ['cursor','nextCursor','findingsOffset'],
+  ['sectionCursor','nextSectionCursor','sectionOffset'],
+  ['evidenceCursor','nextEvidenceCursor','evidenceOffset'],
+  ['limitationCursor','nextLimitationCursor','limitationOffset'],
+  ['chronologyCursor','nextChronologyCursor','chronologyOffset'],
+  ['actionCursor','nextActionCursor','actionOffset'],
+  ['metricCursor','nextMetricCursor','metricOffset'],
+  ['extensionCursor','nextExtensionCursor','extensionOffset'],
+].map(Object.freeze));
 const OPERATIONS = Object.freeze({
   account:{method:'GET',path:'/me',fields:[]},
   usage:{method:'GET',path:'/usage',fields:[]},
@@ -10,7 +21,7 @@ const OPERATIONS = Object.freeze({
   listCases:{method:'GET',path:'/cases',fields:['cursor','limit']},
   getCase:{method:'GET',path:'/cases/{caseId}',fields:['caseId']},
   getBrief:{method:'GET',path:'/cases/{caseId}/brief',fields:['caseId']},
-  getFindings:{method:'GET',path:'/cases/{caseId}/findings',fields:['caseId','cursor','snapshot','pageToken','limit']},
+  getFindings:{method:'GET',path:'/cases/{caseId}/findings',fields:['caseId','snapshot','pageToken','limit',...FINDINGS_COLLECTIONS.map(([cursor])=>cursor)]},
   getExport:{method:'GET',path:'/reports/{reportId}/export',fields:['reportId']},
   createUploadLink:{method:'POST',path:'/upload-links',fields:['documentForensics']},
   continueCase:{method:'POST',path:'/cases/{caseId}/continue',fields:['caseId']},
@@ -33,10 +44,17 @@ function route(operation, params={}) {
   }
   if(operation==='getFindings') {
     if(params.limit!==undefined) {if(!Number.isInteger(params.limit)||params.limit<1||params.limit>12) throw new TypeError('Invalid limit.');qs.set('limit',String(params.limit));}
-    if(params.cursor!==undefined) {if(!/^\d{1,9}$/.test(String(params.cursor))) throw new TypeError('Invalid cursor.');qs.set('cursor',String(params.cursor));}
+    let hasNonzeroCursor=false;
+    for(const [cursor] of FINDINGS_COLLECTIONS) {
+      const value=params[cursor];
+      if(value===undefined) continue;
+      if((typeof value!=='number'&&typeof value!=='string')||!/^\d{1,9}$/.test(String(value))) throw new TypeError('Invalid '+cursor+'.');
+      qs.set(cursor,String(value));
+      hasNonzeroCursor ||= Number(value)>0;
+    }
     if(params.snapshot!==undefined) {if(!/^[a-f0-9]{64}$/.test(params.snapshot)) throw new TypeError('Invalid snapshot.');qs.set('snapshot',params.snapshot);}
     if(params.pageToken!==undefined) {if(!/^[A-Za-z0-9_-]{8,2000}\.[A-Za-z0-9_-]{20,200}$/.test(params.pageToken)) throw new TypeError('Invalid page token.');qs.set('pageToken',params.pageToken);}
-    if(Number(params.cursor||0)>0 && (!params.snapshot||!params.pageToken)) throw new TypeError('Nonzero cursors require the returned snapshot and page token.');
+    if(hasNonzeroCursor && (!params.snapshot||!params.pageToken)) throw new TypeError('Nonzero cursors require the returned snapshot and page token.');
   }
   if(qs.size) path+='?'+qs.toString();
   let body;
@@ -77,4 +95,4 @@ function createClient(token,fetcher=globalThis.fetch) {
     } finally {clearTimeout(timer);}
   }};
 }
-module.exports={BASE,ORIGIN,OPERATIONS,identifier,route,safeWebsite,apiError,createClient};
+module.exports={BASE,ORIGIN,FINDINGS_COLLECTIONS,OPERATIONS,identifier,route,safeWebsite,apiError,createClient};

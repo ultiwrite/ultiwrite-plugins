@@ -554,7 +554,7 @@
     },
     {
       "path": "distribution/README.md",
-      "sha256": "7d84133d27917015e00fa588ac996642ac613044f5051b38e21969d415a591dc"
+      "sha256": "b5363b0c40e18e505bd33cd818a0ec7ad5abe91b9ea2cbbaaf1dee6eafb9f73e"
     },
     {
       "path": "distribution/VALIDATION.json",
@@ -1462,7 +1462,7 @@
     },
     {
       "path": "release/automation/SHA256SUMS.txt",
-      "sha256": "d80977c7c32b0eb8f0dad9640ce6007e956fc049f7ba1dc61c76f57d98edd170"
+      "sha256": "1854bea8b61f47cb5e1947340d8a38ba2f745049deceb398342f28c3ef529636"
     },
     {
       "path": "release/automation/n8n-nodes-ultiwrite-0.1.2.tgz",
@@ -1471,10 +1471,6 @@
     {
       "path": "release/automation/ultiwrite-wordpress-0.1.1.zip",
       "sha256": "651d2b8541d33253cbdbe887d8f93a04d94e23c4549872fce0fe4394e7a341d5"
-    },
-    {
-      "path": "release/automation/ultiwrite-zapier-developer-0.1.2.zip",
-      "sha256": "b51f0262d71cdb60b2a76d7354a77227dac47446b72967e97d621b0654795446"
     },
     {
       "path": "release/ultiwrite-chatgpt-plugin-0.10.0.zip",

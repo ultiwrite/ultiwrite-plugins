@@ -9,6 +9,16 @@ for (const id of ['../me','a/b','%2fme','a?x=1','https://evil.test', '', 'x'.rep
 test('case identifier valid',()=>assert.equal(route('getCase',{caseId:'ev_123'}).path,'/cases/ev_123'));
 test('pagination preserves explicit cursor',()=>assert.match(route('listCases',{cursor:'ev_next',limit:20}).path,/cursor=ev_next/));
 test('pagination rejects out of bounds',()=>assert.throws(()=>route('listCases',{limit:21}),/limit/i));
+test('findings continuation preserves all eight independently bound offsets',()=>{
+  const args={caseId:'case_fixture',cursor:4,sectionCursor:2,evidenceCursor:6,limitationCursor:0,chronologyCursor:1,
+    actionCursor:3,metricCursor:8,extensionCursor:3,snapshot:'a'.repeat(64),pageToken:'token_fixture.'+'b'.repeat(43),limit:5};
+  const path=route('getFindings',args).path;
+  assert.equal(path.split('?')[0],'/cases/case_fixture/findings');
+  const query=new URLSearchParams(path.split('?')[1]);
+  for(const [key,value] of Object.entries(args)) if(key!=='caseId') assert.equal(query.get(key),String(value));
+  assert.throws(()=>route('getFindings',{caseId:args.caseId,extensionCursor:3}),/snapshot and page token/i);
+  assert.throws(()=>route('getFindings',{...args,metricCursor:-1}),/metricCursor/);
+});
 test('upload has explicit forensics choice',()=>assert.deepEqual(route('createUploadLink',{documentForensics:false}).body,{documentForensics:false}));
 test('reject forged tenant argument',()=>assert.throws(()=>route('getCase',{caseId:'ev_123',organizationId:'other'}),/parameter/i));
 for(const url of ['https://evil.test/r','http://dwsoffshorepartners.com/r','https://dwsoffshorepartners.com.evil.test/r','https://u:p@dwsoffshorepartners.com/r','//evil.test/r']){

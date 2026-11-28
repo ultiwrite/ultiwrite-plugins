@@ -1,11 +1,45 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.join(__dirname,'..');
-function zapier(){const mod={exports:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'adapters/zapier/index.cjs'),'utf8'),{module:mod,exports:mod.exports,require:n=>n==='zapier-platform-core'?{version:'19.0.0'}:require('../lib/partner-client.cjs')});return mod.exports;}
+function zapier(fetch) {
+  const mod={exports:{}};
+  const modules={
+    'zapier-platform-core':{version:'19.3.0'},
+    './package.json':require('../adapters/zapier/package.json'),
+    './partner-client.cjs':require('../lib/partner-client.cjs'),
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(root,'adapters/zapier/index.cjs'),'utf8'),{module:mod,exports:mod.exports,fetch,require:name=>modules[name]});
+  return mod.exports;
+}
+const zapierHost={errors:{Error,ExpiredAuthError:Error,ThrottledError:Error}};
+const syntheticCredentials={apiKey:'mock-credential'};
+const apiJson=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json'}});
 test('Zapier no automatic triggers or long-running continuation',()=>{const a=zapier();assert.deepEqual(Object.keys(a.triggers),[]);assert.equal(a.creates.continue_case,undefined);});
-test('Zapier authenticated call carries fixed host and no redirect',async()=>{let req;const a=zapier();const z={request:async r=>(req=r,{status:200,data:{organizationId:'test'}}),errors:{Error,ExpiredAuthError:Error,ThrottledError:Error}};await a.authentication.test(z,{authData:{apiKey:'mock-credential'}});assert.equal(req.url,'https://dwsoffshorepartners.com/api/v1/me');assert.equal(req.redirect,'error');assert.equal(req.headers.Authorization,'Bearer mock-credential');});
-test('Zapier hostile case id rejected before request',async()=>{const a=zapier();await assert.rejects(a.creates.get_case.operation.perform({request:()=>{throw Error('network should not run')}},{authData:{apiKey:'mock-credential'},inputData:{caseId:'../me'}}),/identifier/i);});
-test('Zapier 401 redacts provider body',async()=>{const a=zapier();await assert.rejects(a.authentication.test({request:async()=>({status:401,data:{secret:'sensitive-xyz'}}),errors:{ExpiredAuthError:Error,Error}},{authData:{apiKey:'mock-credential'}}),e=>!e.message.includes('sensitive-xyz'));});
-test('Zapier create link explicit body and fields',async()=>{let req;const a=zapier();const z={request:async r=>(req=r,{status:201,data:{url:'https://dwsoffshorepartners.com/api/integrations/ultiwrite/upload?t=fake',singleUse:true}}),errors:{Error}};const out=await a.creates.create_upload_link.operation.perform(z,{authData:{apiKey:'mock-credential'},inputData:{documentForensics:false}});assert.equal(req.method,'POST');assert.equal(req.body.documentForensics,false);assert.equal(out.singleUse,true);});
+test('Zapier authenticated call carries fixed host and no redirect',async()=>{
+  let req;
+  const a=zapier(async(url,options)=>{req={url,...options};return apiJson({organizationId:'test'});});
+  await a.authentication.test(zapierHost,{authData:syntheticCredentials});
+  assert.equal(req.url,'https://dwsoffshorepartners.com/api/v1/me');
+  assert.equal(req.redirect,'error');
+  assert.equal(req.headers.Authorization,'Bearer mock-credential');
+});
+test('Zapier hostile case id rejected before request',async()=>{
+  let calls=0;
+  const a=zapier(async()=>{calls++;return apiJson({});});
+  await assert.rejects(a.creates.get_case.operation.perform(zapierHost,{authData:syntheticCredentials,inputData:{caseId:'../me'}}),/identifier/i);
+  assert.equal(calls,0);
+});
+test('Zapier 401 redacts provider body',async()=>{
+  const a=zapier(async()=>apiJson({secret:'sensitive-xyz'},401));
+  await assert.rejects(a.authentication.test(zapierHost,{authData:syntheticCredentials}),e=>/reconnect/i.test(e.message)&&!e.message.includes('sensitive-xyz'));
+});
+test('Zapier create link explicit body and fields',async()=>{
+  let req;
+  const a=zapier(async(url,options)=>{req={url,...options};return apiJson({singleUse:true},201);});
+  const out=await a.creates.create_upload_link.operation.perform(zapierHost,{authData:syntheticCredentials,inputData:{documentForensics:false}});
+  assert.equal(req.method,'POST');
+  assert.deepEqual(JSON.parse(req.body),{documentForensics:false});
+  assert.equal(out.singleUse,true);
+});
 test('Chrome no background collection or broad permissions',()=>{const m=JSON.parse(fs.readFileSync(path.join(root,'adapters/chrome/manifest.json')));assert.equal(m.manifest_version,3);assert.deepEqual(m.permissions,['activeTab','scripting']);assert.equal(m.host_permissions,undefined);assert.equal(m.background,undefined);});
 test('Chrome capture source has no fetch or remote code',()=>{const s=fs.readFileSync(path.join(root,'adapters/chrome/popup.js'),'utf8');assert.ok(!/\bfetch\s*\(|XMLHttpRequest|eval\s*\(/.test(s));});
 test('Workspace manifest no broad Drive file scope',()=>{const m=JSON.parse(fs.readFileSync(path.join(root,'adapters/google-workspace/appsscript.json')));assert.ok(!m.oauthScopes.includes('https://www.googleapis.com/auth/drive'));assert.ok(!m.oauthScopes.includes('https://www.googleapis.com/auth/drive.readonly'));});

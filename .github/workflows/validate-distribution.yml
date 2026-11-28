@@ -49,7 +49,17 @@ jobs:
         run: |
           npm run lint
           npm run build
-          npm pack --dry-run
+          npm pack --json > pack-receipt.json
+          node ../../../scripts/verify-n8n-package.mjs .
+      - name: Upload validated n8n install archive
+        if: matrix.package == 'n8n'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ultiwrite-n8n-installable
+          path: |
+            dist/distribution/n8n/n8n-nodes-ultiwrite-*.tgz
+            dist/distribution/n8n/pack-receipt.json
+          if-no-files-found: error
       - name: Native Zapier structural validation and package build
         if: matrix.package == 'zapier'
         working-directory: dist/distribution/zapier

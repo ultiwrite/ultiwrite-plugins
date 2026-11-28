@@ -390,11 +390,11 @@
     },
     {
       "path": "cli/README.md",
-      "sha256": "999760f1bee1c6e9c24c0be5f45437886e1d57f391ee4b2bd60bc0d5dc337d22"
+      "sha256": "0d2253c42660fffeacafb3ee947cb7507eb8a84f37536b9ae6a09bf31ac58f6c"
     },
     {
       "path": "cli/bin/ultiwrite.mjs",
-      "sha256": "8b12cde7738c98536636e0c614e9620ce6e3f8a68462de8dd419cc0458b838c9"
+      "sha256": "6058a3511537130a85e3929a17d017130303fda995b51d93659aa29f5a5adf3c"
     },
     {
       "path": "cli/lib/codex.mjs",
@@ -402,11 +402,11 @@
     },
     {
       "path": "cli/lib/config.mjs",
-      "sha256": "c5bc7379f09a22dc8de31f801d19f023fca34a1abe7640d31be4283e4bbecb0f"
+      "sha256": "d4a2fc34cd450ef6490f795448dcaa9adac791181d0b870df509a147dbb96a3d"
     },
     {
       "path": "cli/test/cli.test.mjs",
-      "sha256": "9bcc965728bdb77d4b2f558959d39dfbf1a1befd25c8165d6f5393e0aefcc9bb"
+      "sha256": "b75681fe359ca1ba1b96067be49e56e356f70bd6e78348c6c9c770f16763aff7"
     },
     {
       "path": "cli/test/codex.test.mjs",
@@ -414,7 +414,7 @@
     },
     {
       "path": "cli/test/config.test.mjs",
-      "sha256": "1845a57003996517d870ad04404991435db6648e69bec89473234da2cc988c43"
+      "sha256": "388682bc8dbcd9ac284239ec4cbecd2859b4befbe8cb7766a4cd5e1a184ce0f3"
     },
     {
       "path": "cli/test/package.test.mjs",
@@ -1242,11 +1242,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "556ce4bbe33429cdcfdfef201cdfa1eca64365f20170530903115245e9059497"
+      "sha256": "57ca6a72162c8139554e9f86e379670cb3bbcc7046d756e7f9296ff26f00ac6d"
     },
     {
       "path": "package.json",
-      "sha256": "30f01bfe3f764704dd7235a1b0978c55eb5138e360b05dfe7a84f91b3a6ca84e"
+      "sha256": "a9a4f79bc429b2a30d4c69223ac9febe7ac4d8367aace5e7b35d4b4eab54498e"
     },
     {
       "path": "partner-api/authentication.mdx",
@@ -1626,7 +1626,7 @@
     },
     {
       "path": "scripts/verify-npm-package.mjs",
-      "sha256": "30cd3f16ff7e737f588dfa21f6342e80dcfa831ed45782e640f68b5f395bf631"
+      "sha256": "c94a7ee1c058665c26f414a734af0a82d55241fc29949022087a1ea47355786c"
     },
     {
       "path": "server.draft.json",

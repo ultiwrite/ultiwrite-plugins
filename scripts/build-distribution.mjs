@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { FINDINGS_COLLECTIONS } from '../distribution/lib/partner-client.cjs';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>readFile(join(ROOT,p),'utf8');
 const AUTOMATION_PACKAGE_VERSION = '0.1.1';
@@ -15,7 +16,7 @@ const SKILL=`---\nname: ultiwrite\ndescription: Use Ultiwrite for asymmetric dil
 const profiles={
  'n8n':'Eight native node operations: account, usage, one case-list page, case status, Decision Brief, delivery options, signed upload link and explicit continuation. No automatic file ingestion or completion trigger.',
  'zapier':'Seven explicit actions: list investigations, read case status, read a Decision Brief or findings page, read report-delivery options, read usage, and create a signed upload link.',
- 'make':'Five action-module component sets plus an API-key connection. These are Make Developer editor components, not a claimed one-click app import or published app.',
+ 'make':'Make Developer components for account usage, secure evidence handoff, case status, a saved Decision Brief, report delivery and explicit findings pages.',
  'google-workspace':'Drive-homepage sidebar add-on using a per-user API key. Create a secure uploader link and read a saved case brief/usage. Does not read Drive files or send attachments automatically.',
  'wordpress':'Admin-only connector using a server-configured key. Account and case reads, a saved brief and secure upload handoff. It does not expose public intake forms or send CMS content.',
  'chrome':'Manifest V3 evidence handoff. Explicitly capture selected text, review/edit it, download an evidence note and open Ultiwrite. No API key, background collection or direct automatic upload.',
@@ -88,10 +89,48 @@ export async function buildDistribution(out=join(ROOT,'dist','distribution')) {
  await json('make/connection/communication.json',{url:'/me',method:'GET',followRedirect:false,followAllRedirect:false,response:{metadata:{type:'text',value:'Ultiwrite API account'}}});
  const makeMods=[['createUploadLink','/upload-links','POST',[{name:'documentForensics',type:'boolean',label:'Request Document Forensics',required:true,default:false}]],['getCase','/cases/{{encodeURL(parameters.caseId)}}','GET',[{name:'caseId',type:'text',label:'Case ID',required:true,validate:{pattern:'^[A-Za-z0-9_-]{1,80}$'}}]],['getBrief','/cases/{{encodeURL(parameters.caseId)}}/brief','GET',[{name:'caseId',type:'text',label:'Case ID',required:true,validate:{pattern:'^[A-Za-z0-9_-]{1,80}$'}}]],['getExport','/reports/{{encodeURL(parameters.reportId)}}/export','GET',[{name:'reportId',type:'text',label:'Report ID',required:true,validate:{pattern:'^[A-Za-z0-9_-]{1,80}$'}}]],['getUsage','/usage','GET',[]]];
  for(const [name,url,method,parameters] of makeMods){await json(`make/modules/${name}/parameters.json`,parameters);await json(`make/modules/${name}/communication.json`,{url,method,followRedirect:false,followAllRedirect:false,response:{output:'{{body}}'},...(method==='POST'?{type:'json',body:{documentForensics:'{{parameters.documentForensics}}'},log:{sanitize:['request.headers.authorization','response.body.url']}}:{})});}
- await put('make/IMPORT.md','# Make developer-editor import\n\nCreate or open the Ultiwrite custom app in the owner account. Put base.json in Base; add an API-key connection with the two connection component files, and bind it to each action module. For each module copy parameters.json to Mappable Parameters and communication.json to Communication. These are component files, not a claim that Make supports a one-click import of this directory.\n\nRun each action, inspect and generate response-interface fields from real authorized test results, and verify URL validation, redirect behavior and log redaction in the Make host. Module output is the API response, not an independently generated result. Never publish signed links in public scenario logs.\n\nNo long continuation module is included: the API can require a longer execution budget than Make allows. Resume the saved workflow on the Ultiwrite website. Marketplace listing requires the current partner process and native approval.\n');
+ const textField=(name,label)=>({name,label,type:'text'});
+ const caseId=makeMods.find(([name])=>name==='getCase')[3][0];
+ const limit={...textField('limit','Page Size'),required:true,default:'12',validate:{pattern:'^(?:[1-9]|1[0-2])$'}};
+ const cursorFields=FINDINGS_COLLECTIONS.map(([name])=>({...textField(name,name),required:true,validate:{pattern:'^[0-9]{1,9}$'}}));
+ const pageToken={...textField('pageToken','Page Token'),required:true,validate:{pattern:'^[A-Za-z0-9_-]{8,2000}\\.[A-Za-z0-9_-]{20,200}$'}};
+ const snapshot={...textField('snapshot','Report Snapshot'),required:true,validate:{pattern:'^[a-f0-9]{64}$'}};
+ await json('make/modules/getCase/interface.json',[
+   textField('caseId','Case ID'),textField('workflowStatus','Workflow Status'),textField('linkedReportId','Linked Report ID'),
+ ]);
+ const findingsInterface=[
+   textField('state','State'),textField('pageToken','Page Token'),
+   {name:'report',label:'Report',type:'collection',spec:[
+     textField('snapshot','Report Snapshot'),
+     {name:'findings',label:'Findings',type:'array',spec:[
+       textField('id','Finding ID'),textField('title','Title'),textField('summary','Summary'),
+       textField('severity','Severity'),textField('confidence','Confidence'),textField('scope','Scope'),
+       {name:'evidenceIds',label:'Evidence IDs',type:'array',spec:{type:'text'}},
+     ]},
+     ...FINDINGS_COLLECTIONS.map(([,name])=>textField(name,name)),
+     {name:'pageBinding',label:'Current Offsets',type:'collection',spec:FINDINGS_COLLECTIONS.map(([,,name])=>({name,label:name,type:'number'}))},
+   ]},
+ ];
+ for(const [name,parameters] of [
+   ['getFindingsPage',[caseId,limit]],
+   ['getNextFindingsPage',[caseId,limit,snapshot,pageToken,...cursorFields]],
+ ]) {
+   const qs=Object.fromEntries(parameters.slice(1).map(({name})=>[name,`{{parameters.${name}}}`]));
+   await json(`make/modules/${name}/parameters.json`,parameters);
+   await json(`make/modules/${name}/interface.json`,findingsInterface);
+   await json(`make/modules/${name}/communication.json`,{
+     url:'/cases/{{encodeURL(parameters.caseId)}}/findings',method:'GET',qs,followRedirect:false,followAllRedirect:false,
+     response:{output:'{{body}}'},log:{sanitize:['request.headers.authorization','request.url','request.qs.pageToken','response.body']},
+   });
+ }
+ await source('distribution/adapters/make/READ_SAVED_FINDINGS.md','make/READ_SAVED_FINDINGS.md');
+ await put('make/IMPORT.md','# Make developer-editor import\n\nOpen the Ultiwrite custom app in the owner account. Put base.json in Base. Add the API-key connection using its two component files and bind it to each action module. For each module paste parameters.json into Mappable Parameters, communication.json into Communication, and interface.json into Interface when supplied. The supplied files are individual Make Developer components.\n\nFollow [Read saved findings in Make](READ_SAVED_FINDINGS.md) for case status and bounded report pages. Run the actions in the Make host with a real authorized account, then verify URL validation, redirect behavior, and log sanitation. Module output is the saved API response. Share signed upload links only with their intended recipients.\n\nResume long-running analysis steps on the Ultiwrite website. Marketplace listing requires the current partner process and native approval.\n');
  // CMS, browser and Workspace adapters.
- await source('distribution/adapters/wordpress/ultiwrite.php','wordpress/ultiwrite/ultiwrite.php');
- await put('wordpress/ultiwrite/readme.txt',`=== Ultiwrite Investigative Intelligence ===\nContributors: dennis430\nTags: due diligence, business intelligence, verification\nRequires at least: 6.4\nRequires PHP: 8.1\nStable tag: ${C.version}\nLicense: GPLv2 or later\nLicense URI: https://www.gnu.org/licenses/gpl-2.0.html\n\n${B.short}\n\n== Description ==\n${B.summary}\n\nThis plugin is an administrator-only connector to the external Ultiwrite service. It provides account/case reads and a secure upload-link handoff. It does not analyze documents locally, collect CMS content, or implement a public visitor form. A site-level API-approved Ultiwrite account is required; all authorized WordPress administrators use that site's configured account.\n\nExternal service: ${B.website}\nTerms: ${B.terms}\nPrivacy: ${B.privacy}\nOnly explicit administrator actions call the API, sending the credential and requested case/report identifiers; optional forensics preference is sent when creating an upload link. Evidence is submitted separately by the authorized person on Ultiwrite.\n\n== Installation ==\n1. Install the ultiwrite folder under wp-content/plugins.\n2. Configure ULTIWRITE_API_KEY in protected server configuration, not in the browser or public repository.\n3. Activate and open the Ultiwrite administrator menu.\n4. Validate the account before creating a signed upload link.\n\n== Frequently Asked Questions ==\n= Does signup grant API approval? =\nNo. Request API access through the Ultiwrite dashboard.\n= Are PDF downloads public? =\nNo. Website downloads require the appropriate signed-in account.\n= Does this submit my pages or media? =\nNo. Nothing is automatically transmitted.\n\n== Changelog ==\n= ${C.version} =\nInitial admin-only connector candidate. Native WordPress acceptance and Plugin Check have not yet run.\n`);
+ const wordpressPlugin = await read('distribution/adapters/wordpress/ultiwrite.php');
+ const wordpressVersion = wordpressPlugin.match(/^\s*\*\s+Version:\s+(\d+\.\d+\.\d+)$/m)?.[1];
+ if (!wordpressVersion) throw new Error('WordPress plugin header has no stable version.');
+ await put('wordpress/ultiwrite/ultiwrite.php', wordpressPlugin);
+ await put('wordpress/ultiwrite/readme.txt',`=== Ultiwrite Investigative Intelligence ===\nContributors: dennis430\nTags: due diligence, business intelligence, verification\nRequires at least: 6.4\nRequires PHP: 8.1\nStable tag: ${wordpressVersion}\nLicense: GPLv2 or later\nLicense URI: https://www.gnu.org/licenses/gpl-2.0.html\n\n${B.short}\n\n== Description ==\n${B.summary}\n\nThis plugin is an administrator-only connector to the external Ultiwrite service. It provides account/case reads and a secure upload-link handoff. It does not analyze documents locally, collect CMS content, or implement a public visitor form. A site-level API-approved Ultiwrite account is required; all authorized WordPress administrators use that site's configured account.\n\nExternal service: ${B.website}\nTerms: ${B.terms}\nPrivacy: ${B.privacy}\nOnly explicit administrator actions call the API, sending the credential and requested case/report identifiers; optional forensics preference is sent when creating an upload link. Evidence is submitted separately by the authorized person on Ultiwrite.\n\n== Installation ==\n1. Install the ultiwrite folder under wp-content/plugins.\n2. Configure ULTIWRITE_API_KEY in protected server configuration, not in the browser or public repository.\n3. Activate and open the Ultiwrite administrator menu.\n4. Validate the account before creating a signed upload link.\n\n== Frequently Asked Questions ==\n= Does signup grant API approval? =\nNo. Request API access through the Ultiwrite dashboard.\n= Are PDF downloads public? =\nNo. Website downloads require the appropriate signed-in account.\n= Does this submit my pages or media? =\nNo. Nothing is automatically transmitted.\n\n== Changelog ==\n= ${wordpressVersion} =\nFollow case-list pages and open entitled website report downloads from the administrator page.\n\n= 0.1.0 =\nInitial admin-only connector candidate. Native WordPress acceptance and Plugin Check have not yet run.\n`);
  await put('wordpress/ultiwrite/LICENSE','SPDX-License-Identifier: GPL-2.0-or-later\n\nCopyright (c) 2026 DWS Offshore Fund\n\nThis WordPress connector is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. It is distributed without any warranty. The full license is available at https://www.gnu.org/licenses/gpl-2.0.txt . The external Ultiwrite service remains proprietary and is not licensed by this grant.\n');
  for(const f of ['Code.js','appsscript.json'])await source('distribution/adapters/google-workspace/'+f,'google-workspace/'+f);
  await put('google-workspace/DEPLOY.md','# Workspace deployment\n\nCreate an owner-controlled Apps Script project and copy Code.js and appsscript.json. Link the intended standard Cloud project, configure the consent screen, deploy a test Workspace add-on and install it in a test account. No project id is invented in this package.\n\nThe Drive sidebar does not read Drive content. Its API-key input is visibly entered (CardService does not mask this text input); enter only privately and use a dedicated revocable key. The key is stored in per-user script properties, not shared script properties. Script owners/editors must be trusted. Complete security review or replace this pilot credential-entry flow with approved Ultiwrite OAuth before broad public distribution if required by review.\n\nVerify card rendering, per-user separation, reconnect and revocation. Record actual install/consent/screenshots and complete OAuth/Marketplace review for the scopes requested. Never claim automatic Drive-file submission.\n');

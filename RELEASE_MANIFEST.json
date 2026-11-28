@@ -554,7 +554,7 @@
     },
     {
       "path": "distribution/README.md",
-      "sha256": "bb70776f6e6d99063af7fc24526ca885f34d97f6c4ff1477c51321c76a3416dd"
+      "sha256": "b5363b0c40e18e505bd33cd818a0ec7ad5abe91b9ea2cbbaaf1dee6eafb9f73e"
     },
     {
       "path": "distribution/VALIDATION.json",
@@ -593,6 +593,10 @@
       "sha256": "63790c63edc0adcf9bd2a16bc53f9ba2d21a0ce14408086881f9c1225b941ad8"
     },
     {
+      "path": "distribution/adapters/make/READ_SAVED_FINDINGS.md",
+      "sha256": "c48de3ed493189596cf76ed6ae0e127eeeb7c30abe7be2c88d6797318c815087"
+    },
+    {
       "path": "distribution/adapters/n8n/INSTALL.md",
       "sha256": "ea4451767aecd154266a74f88c88ceed618bffeadec826e858d5738ed6b90d48"
     },
@@ -606,7 +610,7 @@
     },
     {
       "path": "distribution/adapters/wordpress/ultiwrite.php",
-      "sha256": "3a682fbb75e74887a778ab5a8668632d485f9cb0e7ef8fa781ad483b3d1d5898"
+      "sha256": "2b48ab16fcf98b19b41d676db25dd3122527e8e8836305ff3ef6689a09c50303"
     },
     {
       "path": "distribution/adapters/zapier/INSTALL.md",
@@ -658,7 +662,7 @@
     },
     {
       "path": "distribution/catalog.json",
-      "sha256": "ec501da8d05f6e2584460e1a2145e8f7692f394a4481c4d61d8baf48225a68d6"
+      "sha256": "7d927d9b5829fea30a7903c58ea898267b40b4f05cb77e074aef5a1324d86a81"
     },
     {
       "path": "distribution/google/README.md",
@@ -809,12 +813,16 @@
       "sha256": "becf13654277101043612b8b160120af5794247496bd03c5ca21bb0b4e160ee2"
     },
     {
+      "path": "distribution/tests/make.test.mjs",
+      "sha256": "99523dda0616724aad697e96dda7320a113571dd38477bf0217ff774c5ceb54e"
+    },
+    {
       "path": "distribution/tests/n8n.test.mjs",
       "sha256": "3cd81509407ce45f8010a2de0d024ea86806c28ea39ac45a2f57289eea82a302"
     },
     {
       "path": "distribution/tests/wordpress.php",
-      "sha256": "eda0621325afe5b4ced58331de46519609ed75ed6c09631fdc4dea1773e0d215"
+      "sha256": "00101bb9b6c4a8af3e461ee62c84514a2f42775356b09c0c8e646bb1ca85600f"
     },
     {
       "path": "distribution/tests/workspace.test.cjs",
@@ -1453,6 +1461,18 @@
       "sha256": "bb0b54e0094a4a945760c3ef39ce4d55c10beb15a56c8ec1333d7b6da457679f"
     },
     {
+      "path": "release/automation/SHA256SUMS.txt",
+      "sha256": "1854bea8b61f47cb5e1947340d8a38ba2f745049deceb398342f28c3ef529636"
+    },
+    {
+      "path": "release/automation/n8n-nodes-ultiwrite-0.1.2.tgz",
+      "sha256": "855e3f5fc2c3dee2687cb24d5a90ae1f1ab7511c1a4b8894e3cdfd37fc21513f"
+    },
+    {
+      "path": "release/automation/ultiwrite-wordpress-0.1.1.zip",
+      "sha256": "651d2b8541d33253cbdbe887d8f93a04d94e23c4549872fce0fe4394e7a341d5"
+    },
+    {
       "path": "release/ultiwrite-chatgpt-plugin-0.10.0.zip",
       "sha256": "aa928684cdbb4383aea0e4cb09fe2bfd67c90181ff4b120237889826312b14b5"
     },
@@ -1590,7 +1610,7 @@
     },
     {
       "path": "scripts/build-distribution.mjs",
-      "sha256": "b970747ddf802fcea291451ced343cfc840caa8a6fff314d2dbbd18c5df06f88"
+      "sha256": "94d818396c9fe666f81bbd98e68745a670e776f181cb715ce79fda84f0c309a9"
     },
     {
       "path": "scripts/build-microsoft-distribution.mjs",
@@ -1610,7 +1630,7 @@
     },
     {
       "path": "scripts/pack-public-connectors.mjs",
-      "sha256": "f388cc5f8c295c7a92a8f7438adf09a7f1ace51330a2e4f9afa8c2567b832b7b"
+      "sha256": "9241bbf347af874d30591d4df9fca91edf0919bd7d68a5f4cfeecb8c6ed85509"
     },
     {
       "path": "scripts/prepare-distribution-assets.py",
@@ -1626,7 +1646,7 @@
     },
     {
       "path": "scripts/test/release.test.mjs",
-      "sha256": "620ef49686509e50ca2bd43ce754211b74dc79b7e0ae62a638ab84f3e48070e4"
+      "sha256": "852aa6e88ff912d8344f56ebf36380f41bb3853f8b0450a5d0025c2a14fb2542"
     },
     {
       "path": "scripts/validate-distribution.mjs",

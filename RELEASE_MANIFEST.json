@@ -1650,7 +1650,7 @@
     },
     {
       "path": "scripts/test/release.test.mjs",
-      "sha256": "620ef49686509e50ca2bd43ce754211b74dc79b7e0ae62a638ab84f3e48070e4"
+      "sha256": "852aa6e88ff912d8344f56ebf36380f41bb3853f8b0450a5d0025c2a14fb2542"
     },
     {
       "path": "scripts/validate-distribution.mjs",

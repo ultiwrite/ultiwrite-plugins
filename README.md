@@ -37,6 +37,16 @@ The first eligible complimentary investigation remains available once per accoun
 
 [Enterprise adoption and operations](hosts/enterprise/README.md) · [Directory submission packets](hosts/submissions/README.md) · [EmDash setup](hosts/emdash.md)
 
+## Request a transaction diligence brief
+
+Buying a business and deciding how much of the seller’s earnings to rely on? Request a written brief that compares the seller’s financial records with operating evidence and external sources. The brief identifies which claims the evidence supports, where records disagree and what to request before setting a price.
+
+For example, if the seller reports recurring revenue, ask which receipts can be tied to repeat customers and which depend on a one-time payment. Missing evidence stays visible in the brief.
+
+A contained file starts at **US$2,500**. A full deal file starts at **US$8,500**. We confirm scope and total price before payment. Half is due to start and the balance is due on delivery.
+
+[Request scope and pricing](https://dwsoffshorepartners.com/contact?brief=Additional+Analysis&utm_source=github&utm_medium=readme&utm_campaign=transaction_brief). Mention **Connector brief**, the decision you face, your deadline and the types of records available. Keep names of deal parties, account numbers and confidential documents out of the form.
+
 ## Downloads
 
 Download the versioned connector packages below. The host adapter bundle is `release/ultiwrite-host-adapters-0.13.0.zip`. The optional local adapter is `release/ultiwrite-mcp-0.8.0.tgz`.

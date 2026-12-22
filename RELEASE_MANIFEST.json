@@ -810,7 +810,7 @@
     },
     {
       "path": "distribution/shared/profile.json",
-      "sha256": "3830ab1ce9ce8f5c6b61155b68bbc6c762caa4faea53319728f4eb69cbde9ff4"
+      "sha256": "77b54f1a688b7eeb048828ead0cbe6208755f341e4e255941e43d35234403cf1"
     },
     {
       "path": "distribution/tests/adapters.test.cjs",
@@ -1754,7 +1754,7 @@
     },
     {
       "path": "scripts/validate-distribution.mjs",
-      "sha256": "0e20f1877c68143879bb8f5468486d61dd914bf4186970cf92fe88c297d749e4"
+      "sha256": "696fd79b01fc813fdc6e6e6fcd553460c4a81e8249084c433dd3c79cf227f5d1"
     },
     {
       "path": "scripts/validate-microsoft-distribution.mjs",

@@ -56,7 +56,7 @@ for (const [file, name] of [['registry/server.json', 'com.dwsoffshorepartners/ul
   assert.equal(server.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json')
   assert.ok(server.description.length > 0 && server.description.length <= 100, 'registry description limit')
   assert.match(server.version, /^\d+\.\d+\.\d+$/)
-  const url = file.startsWith('registry/') ? profile.mcp.compatibilityUrl : profile.mcp.url
+  const url = profile.mcp.url
   assert.deepEqual(server.remotes, [{ type: 'streamable-http', url }])
   assert.ok(!server.packages, 'remote-only manifest has no npm publishing dependency')
 }

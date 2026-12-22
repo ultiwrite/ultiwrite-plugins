@@ -11,8 +11,8 @@
   "plugins": [
     {
       "name": "ultiwrite",
-      "description": "Investigate authorized evidence and retrieve saved Ultiwrite reports.",
-      "version": "0.1.1",
+      "description": "Investigate authorized evidence, benchmark merchant cohorts, audit AI claims, and retrieve saved Ultiwrite reports.",
+      "version": "0.13.0",
       "source": "./copilot",
       "strict": true
     }

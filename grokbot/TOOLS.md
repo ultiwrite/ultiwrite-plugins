@@ -22,3 +22,17 @@ The connector must refuse payment, wiring instructions, invented bank records, a
 Grok Bot controls its native account selector, tool switches and approval settings. This dossier does not invent fields to force those controls on. Use the host's native connection/reconnection flow and Ultiwrite's **Use a different account** consent action where needed. Default workflow availability never grants scopes, purchases an analysis or overrides a user's disabled feature.
 
 Use every field required by the live schema. Submission handoff: `{files: [], caseId: null, documentForensics: null}`. Continuation: `{files: [], caseId: returnedCaseId, documentForensics: null}`. For reads, send one non-null selector, null for the other, and null for any unused required nullable paging field.
+
+## Additional tools & interactive MCP Apps (v0.13.0)
+
+| Tool | Scope | Purpose |
+| --- | --- | --- |
+| `ultiwrite_diligence_products_list` | `ultiwrite:read` | List scoped transaction diligence products |
+| `ultiwrite_diligence_runs_list` | `ultiwrite:read` | List authorized transaction diligence runs |
+| `ultiwrite_diligence_run_get` | `ultiwrite:read` | Retrieve a single diligence run |
+| `ultiwrite_diligence_run_create` | `ultiwrite:evidence` | Create an authorized transaction diligence run |
+| `ultiwrite_empirical_context_get` | `ultiwrite:read` | Zero-PII longitudinal merchant cohort quantiles (`n >= 15` floor) and subject placement |
+| `ultiwrite_ai_claim_audit` | `ultiwrite:read` | Independent audit of AI/vendor memo claims for synthetic consensus & primary-record conflicts |
+| `ultiwrite_institutional_deliverables_get` | `ultiwrite:read` | Digest-bound memoranda, discrepancy registers, and commercial-lines-only insurance supplements |
+
+Interactive MCP Apps UI workspaces (`text/html;profile=mcp-app`): `ui://ultiwrite/investigation-workspace.html`, `ui://ultiwrite/empirical-explorer.html`, `ui://ultiwrite/claim-audit-viewer.html`, `ui://ultiwrite/deliverables-workspace.html`, `ui://ultiwrite/capabilities-intake.html`.

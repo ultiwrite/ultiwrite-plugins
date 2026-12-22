@@ -2,11 +2,11 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.dennis430/ultiwrite",
   "title": "Ultiwrite",
-  "description": "Asymmetric diligence over authorized commercial evidence.",
-  "version": "0.10.0",
+  "description": "Proprietary merchant corpus, PDF forensics, contradiction & AI-claim audit MCP with interactive UI.",
+  "version": "0.13.0",
   "websiteUrl": "https://dwsoffshorepartners.com",
   "repository": {
-    "url": "https://github.com/dennis430/ultiwrite-plugins",
+    "url": "https://github.com/ultiwrite/ultiwrite-plugins",
     "source": "github"
   },
   "remotes": [

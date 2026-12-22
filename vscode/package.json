@@ -1,18 +1,18 @@
 {
   "name": "ultiwrite",
   "displayName": "Ultiwrite — Asymmetric Diligence",
-  "description": "Investigate authorized business evidence with Ultiwrite. Connect Copilot to your account, upload selected files, and retrieve saved diligence reports.",
-  "version": "0.1.1",
+  "description": "Beyond chat-window summaries. Connect Copilot to Ultiwrite for 16 OAuth 2.1 tools, PDF forensics, empirical benchmarks, AI-claim auditing, and saved reports.",
+  "version": "0.13.0",
   "publisher": "ultiwrite",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dennis430/ultiwrite-plugins.git",
+    "url": "https://github.com/ultiwrite/ultiwrite-plugins.git",
     "directory": "vscode"
   },
   "homepage": "https://dwsoffshorepartners.com",
   "bugs": {
-    "url": "https://github.com/dennis430/ultiwrite-plugins/issues"
+    "url": "https://github.com/ultiwrite/ultiwrite-plugins/issues"
   },
   "icon": "assets/logo.png",
   "categories": [

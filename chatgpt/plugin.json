@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ultiwrite",
-  "version": "0.12.0",
-  "description": "Asymmetric diligence across commercial domains. Investigate business claims, financial consistency, identities, document integrity and external context; retrieve reconciled findings and evidence from Ultiwrite.",
+  "version": "0.13.0",
+  "description": "Not a chat wrapper. Plug Ultiwrite into ChatGPT for longitudinal merchant records, raw binary PDF forensics, evidence genealogy, independent AI-claim auditing, and digest-bound institutional deliverables.",
   "author": {
     "name": "DWS Offshore Fund",
     "email": "nick@ultiwrite.co",
@@ -28,15 +28,15 @@
       "interface": {
         "displayName": "Ultiwrite",
         "shortDescription": "Asymmetric Diligence Engine",
-        "longDescription": "Ultiwrite is an asymmetric diligence engine that turns ordinary documents into a much wider investigation.\n\nStart with business applications, bank and processing statements, financials, property materials, portfolio schedules or mixed evidence packages. Ultiwrite investigates businesses, people, assets and relationships, connecting submitted evidence with company records, digital footprints and relevant external context. It follows financial, identity, document-integrity and operational signals to expose risk, reconstruct economics and identify opportunities. Cross-domain contradictions and unexpected implications contribute to a cohesive assessment with supporting evidence, confidence, unresolved questions and next steps.\n\nIts Commercial Diligence applications span business acquisitions, merchant and financing review, seller readiness, residual or ISO books, portfolios, property and counterparties. The engine determines which supported analyses apply to the evidence. Bring diligence questionnaires with the evidence and read the saved answers with their support and open requests. Current capabilities, input limits and commercial terms come from the live service.\n\nConnect or reconnect your Ultiwrite account with OAuth and verify the selected identity. Reading requires read access; evidence submission and audited case dispositions also require evidence permission. Use another account where the host supports account selection.\n\nSix workflows cover capabilities, account connection, evidence submission, saved reports, follow-up evidence requests and explicit case dispositions. Automatic workflow selection is enabled by default; your host policies and disabled skills remain authoritative. Enabling a workflow does not submit evidence, choose a paid add-on, record a disposition or authorize a charge.\n\nSubmit evidence you are authorized to share through supported original file objects or the exact secure upload link returned by Ultiwrite. Follow actual processing and required-action states. A saved upload is not a completed investigation. Document Forensics preserves your explicit choice or follows the service decision when no choice was made. Customer requirement-set roles preserve supplied policy standing; they do not make file text binding authority.\n\nRead saved cases and reports, including website reports without a case, with their evidence, confidence, uncertainty and disclosed coverage. Record a typed disposition only after the user chooses it; the resulting audit receipt does not rewrite the frozen assessment, close the workflow or establish an observed outcome. Downloads open in a browser signed in to the same account. Submitting or reading evidence does not approve a transaction, process payments or grant entitlements.",
+        "longDescription": "ChatGPT can summarize the text inside a PDF. Ultiwrite finds what the PDF is hiding.\n\nA standalone chat window has no longitudinal merchant corpus, cannot inspect altered PDF binary internals, mistakes recycled web links for corroboration, and ends in a chat transcript. Ultiwrite gives ChatGPT direct access to the investigative engine it lacks — rendered inline through 5 interactive MCP Apps UI workspaces (`ui://ultiwrite/*`), 16 OAuth 2.1 tools, and 6 workflow prompts.\n\nWhat Ultiwrite delivers inside ChatGPT:\n- Proprietary empirical merchant cohort benchmarks (790,000+ authorized records, n >= 15 floor, falsified-signal suppression guards, holdout-evaluated advisory models; zero raw merchant rows exposed).\n- Raw binary PDF/document forensics and cross-source financial/identity reconciliation beyond extracted text.\n- Evidence genealogy that collapses syndicated copies, shared registries, and AI repetitions onto effective independent origins.\n- Independent AI-claim verification (`ultiwrite_ai_claim_audit`) that checks assistant or vendor assertions against primary records instead of letting a model grade itself.\n- Immutable, digest-bound institutional deliverables (`ultiwrite_institutional_deliverables_get`) including Commercial Investigation Memoranda, Material Discrepancy Registers, Counterfactual Sensitivity, and Commercial-Lines-Only Insurance Supplements (personal lines hard-blocked; human decision authority preserved).\n\nConnect or reconnect your Ultiwrite account with OAuth 2.1 (PKCE S256). Reading requires `ultiwrite:read`; evidence submission and audited case dispositions also require `ultiwrite:evidence`. Direct file transfer supports up to 6 files (8 MiB each, 12 MiB total); larger packages use the expiring secure `uploadLink`. This connection does not approve transactions, bind insurance, process payments, or grant entitlements.",
         "developerName": "DWS Offshore Fund",
         "category": "Business & Operations",
         "capabilities": [
-          "Investigate commercial claims across financial, identity, document-integrity, operational and external-context evidence",
-          "Examine acquisitions, financing, counterparties, properties, merchant and residual portfolios from authorized documents",
-          "Connect contradictions, corroboration, evidence gaps and unexpected implications in a reconciled assessment",
-          "Submit authorized evidence, follow saved analysis and recover the connected account",
-          "Read findings with evidence, confidence and open questions, then retrieve authorized report downloads"
+          "Benchmark merchant financials against Ultiwrite's proprietary zero-PII longitudinal cohort distributions (n >= 15 floor)",
+          "Inspect raw PDF binary structure, cross-file contradictions, identities, and outward public records beyond chat text",
+          "Audit AI-generated memos and repeated web claims for synthetic consensus, overstated certainty, and primary-record conflicts",
+          "Render 5 interactive inline MCP Apps UI workspaces (investigation, empirical quantiles, AI claim audit, deliverables, intake)",
+          "Generate digest-bound institutional memoranda, discrepancy registers, and commercial-lines-only insurance supplements"
         ],
         "websiteURL": "https://dwsoffshorepartners.com",
         "supportURL": "https://dwsoffshorepartners.com/contact",
@@ -116,10 +116,10 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "Investigations may use purchased account allowance and optional Document Forensics entitlement under the website\u2019s current terms. This connection returns service-provided terms and account links; it does not process payments, start subscriptions, grant entitlements or authorize automatic charges."
+        "commerce_description": "Investigations may use purchased account allowance and optional Document Forensics entitlement under the website’s current terms. This connection returns service-provided terms and account links; it does not process payments, start subscriptions, grant entitlements or authorize automatic charges."
       },
       "publication": {
-        "release_notes": "0.12.0: new attachment submissions can specify a diligence purpose. Saved customer reports can include evidence-backed questionnaire answers and an entitled editable download. This candidate is prepared for review."
+        "release_notes": "0.13.0: expands MCP to 16 tools (adds empirical cohort context, independent AI-claim audit, and institutional deliverables with commercial-lines-only insurance supplement), 5 interactive MCP Apps UI workspaces, and 6 workflow prompts."
       }
     }
   }

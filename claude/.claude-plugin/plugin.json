@@ -1,8 +1,8 @@
 {
   "name": "ultiwrite",
   "displayName": "Ultiwrite",
-  "version": "0.12.0",
-  "description": "Ultiwrite turns ordinary documents into a wider commercial investigation. Connect financial, identity, document-integrity, operational and external-context evidence across acquisitions, financing, counterparties, property and portfolios, then read the reconciled findings, confidence and open questions.",
+  "version": "0.13.0",
+  "description": "Claude summarizes the PDF. Ultiwrite finds what it is hiding. Plug 16 OAuth 2.1 tools, 5 interactive inline MCP Apps UI workspaces, 6 prompts, 790k+ longitudinal merchant records, binary PDF forensics, anti-synthetic-consensus evidence genealogy, and independent AI-claim auditing directly into Claude.",
   "author": {
     "name": "DWS Offshore Fund",
     "url": "https://dwsoffshorepartners.com"
@@ -22,7 +22,11 @@
     "document-forensics",
     "underwriting",
     "property-diligence",
-    "evidence-reconciliation"
+    "evidence-reconciliation",
+    "mcp-apps",
+    "empirical-benchmarks",
+    "ai-verification",
+    "commercial-insurance"
   ],
   "icon": "./assets/logo.png",
   "documentationUrl": "https://dwsoffshorepartners.com/docs/mcp",

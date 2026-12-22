@@ -1,19 +1,34 @@
 {
   "schemaVersion": 1,
   "name": "ultiwrite",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "displayName": "Ultiwrite",
-  "description": "Ultiwrite asymmetric diligence and investigative intelligence with account connection and five workflows.",
+  "description": "Longitudinal merchant corpus, PDF forensics, contradiction discovery, and independent AI-claim auditing over OAuth 2.1 MCP.",
   "compat": {
     "manifestDir": ".muse-plugin"
   },
   "capabilities": {
     "skills": [
-      { "id": "ultiwrite", "path": "skills/ultiwrite/SKILL.md" },
-      { "id": "connect-account", "path": "skills/connect-account/SKILL.md" },
-      { "id": "submit-evidence", "path": "skills/submit-evidence/SKILL.md" },
-      { "id": "read-report", "path": "skills/read-report/SKILL.md" },
-      { "id": "follow-up", "path": "skills/follow-up/SKILL.md" }
+      {
+        "id": "ultiwrite",
+        "path": "skills/ultiwrite/SKILL.md"
+      },
+      {
+        "id": "connect-account",
+        "path": "skills/connect-account/SKILL.md"
+      },
+      {
+        "id": "submit-evidence",
+        "path": "skills/submit-evidence/SKILL.md"
+      },
+      {
+        "id": "read-report",
+        "path": "skills/read-report/SKILL.md"
+      },
+      {
+        "id": "follow-up",
+        "path": "skills/follow-up/SKILL.md"
+      }
     ],
     "mcpServers": [
       {

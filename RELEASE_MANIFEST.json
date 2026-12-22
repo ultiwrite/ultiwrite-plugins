@@ -1,7 +1,7 @@
 {
   "product": "Ultiwrite",
   "distribution": "plugin-only",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "publisher": "DWS Offshore Fund",
   "source_repository": "dennis430/merchant-risk-app",
   "source_base_commit": "15fe3468546c392efe9dcc0c66c2d191c3debeaf",
@@ -19,26 +19,26 @@
   "compatibility_mcp_url": "https://dwsoffshorepartners.com/api/integrations/ultiwrite/mcp",
   "packages": {
     "hosts": {
-      "version": "0.13.0",
-      "zip": "release/ultiwrite-host-adapters-0.13.0.zip",
+      "version": "0.14.0",
+      "zip": "release/ultiwrite-host-adapters-0.14.0.zip",
       "status": "prepared; native host acceptance not run"
     },
     "chatgpt": {
-      "version": "0.13.0",
-      "zip": "release/ultiwrite-chatgpt-plugin-0.13.0.zip",
+      "version": "0.14.0",
+      "zip": "release/ultiwrite-chatgpt-plugin-0.14.0.zip",
       "mcp_url": "https://mcp.dwsoffshorepartners.com/mcp"
     },
     "cursor": {
-      "version": "0.13.0",
-      "zip": "release/ultiwrite-cursor-plugin-0.13.0.zip"
+      "version": "0.14.0",
+      "zip": "release/ultiwrite-cursor-plugin-0.14.0.zip"
     },
     "claude": {
-      "version": "0.13.0",
-      "zip": "release/Ultiwrite_Claude_Plugin_v0.13.0.zip",
+      "version": "0.14.0",
+      "zip": "release/Ultiwrite_Claude_Plugin_v0.14.0.zip",
       "mcp_url": "https://mcp.dwsoffshorepartners.com/mcp"
     },
     "grokbot": {
-      "version": "0.13.0",
+      "version": "0.14.0",
       "status": "submission dossier; host test not run"
     },
     "client": {
@@ -50,7 +50,7 @@
   "files": [
     {
       "path": ".antigravity-plugin/plugin.json",
-      "sha256": "ab2b779c5314c7d71a18eb5461c706fa55a6287ff1b26a819a02d973a1f2e961"
+      "sha256": "0b81efebabe4b1e70d43b8b288bcab877f5a762831b80e90d5da99e2bbc1f6a1"
     },
     {
       "path": ".claude-plugin/marketplace.json",
@@ -66,7 +66,7 @@
     },
     {
       "path": ".github/plugin/marketplace.json",
-      "sha256": "eb14affcba3941e021c1d68b4e2dd54c71dd387b460db5d9d60e8d55d99c46aa"
+      "sha256": "640aaaf583bcd28c0c57a07bf55dae7587146559e078d772dffe32d343601a26"
     },
     {
       "path": ".github/workflows/publish-cli.yml",
@@ -130,7 +130,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "83e01029f630945623334960a92fec95e04517689b0c44d441c9acad688dc68b"
+      "sha256": "4cdd60e08f83d71407a2704daaf03a16264de39cc9fe68072f8eca8450e05ced"
     },
     {
       "path": "VERIFY.cmd",
@@ -146,11 +146,11 @@
     },
     {
       "path": "antigravity/README.md",
-      "sha256": "ede60a7a700c798d18420539ba6902e34937e1952eedc4ec2936894ebca54a25"
+      "sha256": "fe88b0fe8cc055fd5920fd9599a0b8eae134aba21f6c2d95b2d928be76b8c87b"
     },
     {
       "path": "antigravity/SUBMISSION_PACKET.md",
-      "sha256": "6edd2fe471917727263fea4355f6d6cf724d83c646e10f4e75a2aed69cc91af7"
+      "sha256": "890d5a450aeb7cdc50267dba4b28c763bdb5fc123b58f2697a61a67c65b19311"
     },
     {
       "path": "antigravity/assets/logo.png",
@@ -162,7 +162,7 @@
     },
     {
       "path": "antigravity/plugin.json",
-      "sha256": "6c07070bdedfd3e22c993a64cb4c47802df5da593ebfb4286e1fdb4ac1f8e59c"
+      "sha256": "5cdeb03cc57ec7a73aed4ca4875dd3b0d111579a5595e4aa2253830c5abb9d33"
     },
     {
       "path": "antigravity/rules/ultiwrite-diligence.md",
@@ -170,7 +170,7 @@
     },
     {
       "path": "antigravity/skills/ultiwrite/SKILL.md",
-      "sha256": "c42ff7e3791bff6d927a30a54547e8d1031e1d44fa9a4d8104b9b82c615f08e9"
+      "sha256": "0147a95c9a0c81d90e4e7366fa6655cff84853df0d38f1685f3d6e566ae449bb"
     },
     {
       "path": "api-contract.mdx",
@@ -278,7 +278,7 @@
     },
     {
       "path": "chatgpt/plugin.json",
-      "sha256": "423ac8587ba5a05ead05956bfff27b3fea1d2d97ef42c6b4dd800089887e0ae1"
+      "sha256": "23895b33bad364b188d2804ef8d15c5e558901911012b5792b0ec5620b006d90"
     },
     {
       "path": "chatgpt/skills/case-disposition/SKILL.md",
@@ -322,7 +322,7 @@
     },
     {
       "path": "chatgpt/skills/ultiwrite-read/SKILL.md",
-      "sha256": "914b054480cbe73e7422f03fd0f50e92d9ad897c1d255b421a1537c492ddd29d"
+      "sha256": "7aed53259deb68f9742aceb379840123aac0740416610baad4b12fead28fc2e6"
     },
     {
       "path": "chatgpt/skills/ultiwrite-read/agents/openai.yaml",
@@ -330,7 +330,7 @@
     },
     {
       "path": "claude/.claude-plugin/plugin.json",
-      "sha256": "c17be6565781789eef1f57d092ef78c16a8f17f5a1edcf257e87a2d8a5d0c846"
+      "sha256": "1ad337400fbe75ebe8ee20bbd6a9e8458c78bea9be8c274d00f1eda988f3ec84"
     },
     {
       "path": "claude/.mcp.json",
@@ -338,7 +338,7 @@
     },
     {
       "path": "claude/.muse-plugin/plugin.json",
-      "sha256": "c1e760a733e0248502eeb68b714c82bb47b04eccb3af3f67fc967b10c3dd9aa3"
+      "sha256": "fbd6ce672866b245631cf4a1f7852f5e9f1d67eca472c74d4653c06480666039"
     },
     {
       "path": "claude/LICENSE",
@@ -394,7 +394,7 @@
     },
     {
       "path": "claude/skills/ultiwrite/SKILL.md",
-      "sha256": "4d39c54204f013b2abe944a6948d119aaed351319e125ca7713223df83b9f90c"
+      "sha256": "fc0d1c7ce230e9f5296ed559e6a3f429bee74d7ba75191514c2fdbaf5929eae3"
     },
     {
       "path": "claude/skills/ultiwrite/agents/openai.yaml",
@@ -490,11 +490,11 @@
     },
     {
       "path": "copilot/plugin.json",
-      "sha256": "72f51ac67d9523623393370da7b7015efbf49ee85c12dcd70bdbb15bfbf05dc7"
+      "sha256": "87bacf718dae498f5d9f1484f99d0b543fb14faecf0d0055f2696fecf84235be"
     },
     {
       "path": "cursor/.cursor-plugin/plugin.json",
-      "sha256": "3d9f9361316b8f760c3826016ebfd773a170fef2e6beaf5bb8f2ac5ab9c027ba"
+      "sha256": "2db4cd0d854b7a86b9435c4b31b65518a02d50f27d9fbdace2dda16d5dc85582"
     },
     {
       "path": "cursor/LICENSE",
@@ -554,7 +554,7 @@
     },
     {
       "path": "cursor/skills/ultiwrite/SKILL.md",
-      "sha256": "4d39c54204f013b2abe944a6948d119aaed351319e125ca7713223df83b9f90c"
+      "sha256": "fc0d1c7ce230e9f5296ed559e6a3f429bee74d7ba75191514c2fdbaf5929eae3"
     },
     {
       "path": "cursor/skills/ultiwrite/agents/openai.yaml",
@@ -642,11 +642,11 @@
     },
     {
       "path": "distribution/adapters/zapier/package-lock.json",
-      "sha256": "a3f26c8f0c11a6b9232e45f33c0edb4a753d21f33a1a07cfa6a3bc47d9141439"
+      "sha256": "2a477de6e2f0fb225d1669f993f1007438df300a0c60b965c9a8ba63c6e0d92b"
     },
     {
       "path": "distribution/adapters/zapier/package.json",
-      "sha256": "a4597bc4e79166179ad40553ca194eb291f0a10d9824c4dbc6c541c2c5bb9af2"
+      "sha256": "85a49b5eb0b048cd4d1324c28abe485500a60ffa61f4d4a85a80bdc1314f9b8d"
     },
     {
       "path": "distribution/assets/logo.png",
@@ -849,6 +849,10 @@
       "sha256": "056ff19d3fbb70b29a06c8899868f990a82dc750a6d6dfc7e2c7ffd1fdfe5fb3"
     },
     {
+      "path": "docs/SECURITY_DEPENDENCY_AUDIT_20261222.md",
+      "sha256": "3f912611ecbbce304d4010dc4d037891758a95749be8dfeaaf93c77c8c99f123"
+    },
+    {
       "path": "docs/handoffs/CODEX_PUBLIC_POSITIONING_2026-11-01.md",
       "sha256": "bd176e6b184209ebb68c881882af2b398064b66ae14893961304466c7561aab8"
     },
@@ -954,7 +958,7 @@
     },
     {
       "path": "gemini-extension.json",
-      "sha256": "628c376c959a5ee1b12761487c5b2e4c97ca22f73367ca8c8fd4be23232761bd"
+      "sha256": "05c56538b05f38a0748da38007dc98bd3447c7b18bcb6e2835fd05b13e6bf98e"
     },
     {
       "path": "glama.json",
@@ -962,7 +966,7 @@
     },
     {
       "path": "grokbot/FIELDS.json",
-      "sha256": "9818ea9eaf7c5df8018edb977d4de7107c99485ddc3a10702f37c34b95837e26"
+      "sha256": "f1bc57aea3a680b3a220e391b36feefc1f54d313ffd0cc0639cfb3fc68fc17c0"
     },
     {
       "path": "grokbot/INSTALL.md",
@@ -986,7 +990,7 @@
     },
     {
       "path": "grokbot/TOOLS.md",
-      "sha256": "77a9e0a46fdd35597e3c811c79eed8882e634f5a8c80c156c0cb8df430832a88"
+      "sha256": "db7e56b46bf99c88f3a1c8f0e5d24fada80c81ce5657642b8c3cac12ad23d22e"
     },
     {
       "path": "grokbot/assets/logo.png",
@@ -998,11 +1002,11 @@
     },
     {
       "path": "hosts/README.md",
-      "sha256": "55239e3bcda0af58a626c14f7426eef277a39d19e4bc101294deb3405e9aa007"
+      "sha256": "11629051b478810bc0e35ba125530aee2448becf58845cd9676160fb7410e7cf"
     },
     {
       "path": "hosts/catalog.json",
-      "sha256": "138e72337020845c60087e1b71a85fc6d5ddc475d692f120fbddd52d4dd8ed42"
+      "sha256": "d5a3e1c5f15de4e7768e343b3fe1f8489688e4076306ecaa938ed0a7137f6e7f"
     },
     {
       "path": "hosts/configs/antigravity.json",
@@ -1098,11 +1102,11 @@
     },
     {
       "path": "hosts/hosted-clients.md",
-      "sha256": "41051f8eaa370f4801b2f9ad336081c230657403d76a68165c1159607d6c6763"
+      "sha256": "6dd6834b668524034420705096b85430ed9617dbbc663e03d258fc59d702dced"
     },
     {
       "path": "hosts/matrix.json",
-      "sha256": "8a4be50150ee9f701ed6c9a27f4025633f66d7b809010a5d06e5be5ddb889152"
+      "sha256": "be8240142a3d3051a511b9b926a83b944e1735312d258e66c36bedcd1ccf6ee7"
     },
     {
       "path": "hosts/mistral.md",
@@ -1122,7 +1126,7 @@
     },
     {
       "path": "hosts/submissions/profiles.json",
-      "sha256": "1ba77a210704e56a244171b1b3a404979034b1bf10d908fc36a5611823754953"
+      "sha256": "4f7cbdfc79b0d9f35cf6a157b20f592dd0f1e03d230970a8b181264ab0cf86cd"
     },
     {
       "path": "hosts/submissions/reviewer-scenarios.md",
@@ -1170,7 +1174,7 @@
     },
     {
       "path": "microsoft365/appPackage/manifest.json",
-      "sha256": "10cd04eb90409678e9e49bd70e0e661fa6f9b0903a379271d4345cd4ff84f073"
+      "sha256": "0ba618ee02d5073fa113ce6a4bd0676fc6a7eff6f62e92051704b9028006c921"
     },
     {
       "path": "microsoft365/appPackage/outline.png",
@@ -1234,11 +1238,11 @@
     },
     {
       "path": "microsoft365/package-lock.json",
-      "sha256": "d791bcf179b99a15a543b55196ebc490fb76246cc3e294cb664682161181398a"
+      "sha256": "e996a4be3672571739981b4125c80f5e97de4c2d2263d79077c4e8baf733b6fe"
     },
     {
       "path": "microsoft365/package.json",
-      "sha256": "71841ed831f63e3436063ea69b30629ea3ee36d56bd71cfd86b1537c82b286c9"
+      "sha256": "a5acbba23ba8f8679962370d7695882fb097476c42d3e819f07bad72327ec929"
     },
     {
       "path": "microsoft365/scripts/build-source.mjs",
@@ -1358,7 +1362,7 @@
     },
     {
       "path": "registry/server.json",
-      "sha256": "ff3f4c7879ee7af7d86b98cecd4ab7c755561f461c2d67dd7c21ea9724b9d37a"
+      "sha256": "f367f4405134422b6a8f6d4700e6e248552a7e753526aff462310cbec8dba8d6"
     },
     {
       "path": "registry/validate.mjs",
@@ -1378,7 +1382,7 @@
     },
     {
       "path": "release/INVENTORY.json",
-      "sha256": "a5dcbcd60a4e8e2e30f6115f75c3c5e9cf43a50a24ba63025089c5f699d42d40"
+      "sha256": "b30bd1ea6b5d1504124a995c9cc9694fac92f3e63eeb91247a07820ab0eea2c1"
     },
     {
       "path": "release/MICROSOFT_SHA256SUMS.txt",
@@ -1393,6 +1397,10 @@
       "sha256": "2b34e8447b9116befdf5f56ad2b4c6a27c77117470df690554efc4ff40e796f3"
     },
     {
+      "path": "release/MICROSOFT_SHA256SUMS_0.14.0.txt",
+      "sha256": "3d3eb4414940d35c909210a2e722abdfb39cad9c3ea2bdac6adc2e407ea4246e"
+    },
+    {
       "path": "release/MICROSOFT_VERIFICATION.json",
       "sha256": "f7de1015fa6fa32f103da3682f89c6772e69644433ade5338b85d8b54e5efbd4"
     },
@@ -1403,6 +1411,10 @@
     {
       "path": "release/MICROSOFT_VERIFICATION_0.13.0.json",
       "sha256": "13a63201d1fad5cb20a6da0257aa89047e670da4a31139bafde4b2254f5821a1"
+    },
+    {
+      "path": "release/MICROSOFT_VERIFICATION_0.14.0.json",
+      "sha256": "bab508657e314dffa4c7b7099afef8e728e55e9ad5d4b4e91ba5d8a05465ea34"
     },
     {
       "path": "release/PLUGIN_0.9.1_LIVE_RECEIPT.json",
@@ -1434,7 +1446,7 @@
     },
     {
       "path": "release/SHA256SUMS.txt",
-      "sha256": "88115b39d336d5c4688c84fb3d0c75a4046e69e1d27f14b866f14ff54cb6df6a"
+      "sha256": "f1b73398e060fb644227b5b1ba513138072c7039d2c50b801604ba7280c3b8c0"
     },
     {
       "path": "release/Ultiwrite_Claude_Plugin_v0.10.0.zip",
@@ -1455,6 +1467,10 @@
     {
       "path": "release/Ultiwrite_Claude_Plugin_v0.13.0.zip",
       "sha256": "2cec8732266f1870e7b7f2b1ba6db0a9fdba51a92c27fb3d6b484b305470f4b6"
+    },
+    {
+      "path": "release/Ultiwrite_Claude_Plugin_v0.14.0.zip",
+      "sha256": "cbded4cbde55743b49aab0f07e27ab4453e5b03d5820d3803f6aec407d96807e"
     },
     {
       "path": "release/Ultiwrite_Claude_Plugin_v0.8.0.zip",
@@ -1497,6 +1513,10 @@
       "sha256": "c6912da9421247a3157ff410316d8dd4fdc4227b03db3552cd8a032c948cb52f"
     },
     {
+      "path": "release/Ultiwrite_Microsoft_Distribution_0.14.0.zip",
+      "sha256": "649f03751152d2d4364417d507cb822d0c6b71afa7330e00d4e182e588a0ccc9"
+    },
+    {
       "path": "release/automation/SHA256SUMS.txt",
       "sha256": "a9affde19b0fbf7ef389d6244eeefe3418747a39eef2ada22a16c7819da4510e"
     },
@@ -1527,6 +1547,10 @@
     {
       "path": "release/ultiwrite-chatgpt-plugin-0.13.0.zip",
       "sha256": "03fce812d5fa911e083b219980f0c650506d0e9751d07822da7ea652631c3e76"
+    },
+    {
+      "path": "release/ultiwrite-chatgpt-plugin-0.14.0.zip",
+      "sha256": "062b2b19e338cdb586692fc8b3ccde0d17c6da1de6d2872bf7de8a0ca9e85bfd"
     },
     {
       "path": "release/ultiwrite-chatgpt-plugin-0.7.1.zip",
@@ -1573,6 +1597,10 @@
       "sha256": "549281597bf4918a767163a3f0e8dd8c032bef13dba0c3a1d6bea1257cd8e93e"
     },
     {
+      "path": "release/ultiwrite-copilot-plugin-0.14.0.zip",
+      "sha256": "f67f95f6d4718830739be33387f948b95c1712e9cf361aacf83a2c428ea72cce"
+    },
+    {
       "path": "release/ultiwrite-cursor-plugin-0.10.0.zip",
       "sha256": "52e7b6b11346b07a05b8ccbe71467e9055a1db3274d15b770df99500f34f1dee"
     },
@@ -1587,6 +1615,10 @@
     {
       "path": "release/ultiwrite-cursor-plugin-0.13.0.zip",
       "sha256": "5942ca1b77c0d6ccffb5cf9f5a5fdd479134bc146812dd883cc849a1ecf8f76a"
+    },
+    {
+      "path": "release/ultiwrite-cursor-plugin-0.14.0.zip",
+      "sha256": "ba8aebb4b77ed6bb5b9e5f9069f0a05cdf6efd30dd8953b569f42c6203bf7214"
     },
     {
       "path": "release/ultiwrite-cursor-plugin-0.7.1.zip",
@@ -1641,6 +1673,10 @@
       "sha256": "6623572a7b8674bd78df7bc229d69ae471504ce4cfe0d2c5f5a6cb92a80c743a"
     },
     {
+      "path": "release/ultiwrite-host-adapters-0.14.0.zip",
+      "sha256": "466f5e6c3193254e0b7967135320a7ce35f3cbac029b7deae8665785988f29a6"
+    },
+    {
       "path": "release/ultiwrite-m365-source-0.1.0.zip",
       "sha256": "d908545dc1e8e8f8038f8ed95579218d2c09614584bf6a49da4c2d9fc12a301e"
     },
@@ -1651,6 +1687,10 @@
     {
       "path": "release/ultiwrite-m365-source-0.13.0.zip",
       "sha256": "ed72944488861852f178d3315553c3d9c92f6b13c45d955a0bf8bae34fce2f7f"
+    },
+    {
+      "path": "release/ultiwrite-m365-source-0.14.0.zip",
+      "sha256": "b9d05eb8287847947299b3f855b2bcb202221373f1640181c6d46ce847a85ab5"
     },
     {
       "path": "release/ultiwrite-marketplace-handoffs-1.0.3.zip",
@@ -1667,6 +1707,10 @@
     {
       "path": "release/ultiwrite-vscode-0.13.0.vsix",
       "sha256": "914a20b37d6b53751dc34caa7541eaaf4050c9de850425e5e19594f223e74474"
+    },
+    {
+      "path": "release/ultiwrite-vscode-0.14.0.vsix",
+      "sha256": "fdf7afbc45070aec9f8ea14f465f5176c5c2fcfde34c318c846204d6ad2d1189"
     },
     {
       "path": "scripts/build-distribution.mjs",
@@ -1706,7 +1750,7 @@
     },
     {
       "path": "scripts/test/release.test.mjs",
-      "sha256": "657d69477bfedf0fd14529797325671e64c0e6cec03657c3f77878bf6501de8e"
+      "sha256": "f3ce552b21d0e9818020fe5f1797c3d373a02feb26c4ba45e6781c30dbfba891"
     },
     {
       "path": "scripts/validate-distribution.mjs",
@@ -1718,7 +1762,7 @@
     },
     {
       "path": "scripts/validate-public-plugins.mjs",
-      "sha256": "9f68edecbbceca96ce2c425b3c3a4807af32da78cbf1795cf4399e15e682ee77"
+      "sha256": "5a72c37589e4bad0bd4b9c6697b67206431d82c4e87971145898012d52670f57"
     },
     {
       "path": "scripts/validate-public-source.mjs",
@@ -1742,7 +1786,7 @@
     },
     {
       "path": "server.json",
-      "sha256": "aa1bb796888d9955a15722d1624bce283b8ea5febab85676e1b6c17db23a17c8"
+      "sha256": "22456423f9ea2339bc21e24d9b2c829e82b1ec3470cc19f8018fe740c71dfb92"
     },
     {
       "path": "vscode/.gitignore",
@@ -1778,11 +1822,11 @@
     },
     {
       "path": "vscode/package-lock.json",
-      "sha256": "91b662cabb2036a10fd59581ba5720dc2cfc7b2264166377ad8387dfd6d6825b"
+      "sha256": "030405182706c052706f77802672bb542dfdffd1e3f6ddf84c7cba7859abcb0c"
     },
     {
       "path": "vscode/package.json",
-      "sha256": "3dbe3f6a6d662fef256206fe280c6391fa7996996050923d8e96f99d9d9c1f5a"
+      "sha256": "c20d16b025a64afd64092e9374e4682e17a0dc843c34e0e5d0b5e305e29985bd"
     },
     {
       "path": "vscode/scripts/package.cjs",
@@ -1798,7 +1842,7 @@
     },
     {
       "path": "vscode/src/service.ts",
-      "sha256": "e095cd5d815ac2a1f51f7dcb95f8191ca943313a00c5e95d425c69a24064eccb"
+      "sha256": "bf2161c79e4034d7ef4446b0ec7d8cd8cc3f8846170ab08f61d56501a0d74c14"
     },
     {
       "path": "vscode/test/auth.test.cjs",

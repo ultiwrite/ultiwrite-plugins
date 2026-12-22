@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "ultiwrite",
   "displayName": "Ultiwrite",
-  "description": "Longitudinal merchant corpus, raw binary PDF forensics, contradiction discovery, and independent AI-claim auditing over OAuth 2.1 MCP with 5 inline MCP Apps.",
-  "version": "0.13.0",
+  "description": "Longitudinal merchant corpus, raw binary PDF forensics, contradiction discovery, adversarial challenge, counterparty monitoring, and independent AI-claim auditing over OAuth 2.1 MCP with 6 inline MCP Apps.",
+  "version": "0.14.0",
   "logo": "antigravity/assets/logo.png",
   "skills": [
     "./antigravity/skills"

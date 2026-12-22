@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "ultiwrite",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "displayName": "Ultiwrite",
   "description": "Longitudinal merchant corpus, PDF forensics, contradiction discovery, and independent AI-claim auditing over OAuth 2.1 MCP.",
   "compat": {

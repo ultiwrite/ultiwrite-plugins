@@ -23,7 +23,7 @@ Grok Bot controls its native account selector, tool switches and approval settin
 
 Use every field required by the live schema. Submission handoff: `{files: [], caseId: null, documentForensics: null}`. Continuation: `{files: [], caseId: returnedCaseId, documentForensics: null}`. For reads, send one non-null selector, null for the other, and null for any unused required nullable paging field.
 
-## Additional tools & interactive MCP Apps (v0.13.0)
+## Additional tools & interactive MCP Apps (v0.14.0)
 
 | Tool | Scope | Purpose |
 | --- | --- | --- |
@@ -34,5 +34,7 @@ Use every field required by the live schema. Submission handoff: `{files: [], ca
 | `ultiwrite_empirical_context_get` | `ultiwrite:read` | Zero-PII longitudinal merchant cohort quantiles (`n >= 15` floor) and subject placement |
 | `ultiwrite_ai_claim_audit` | `ultiwrite:read` | Independent audit of AI/vendor memo claims for synthetic consensus & primary-record conflicts |
 | `ultiwrite_institutional_deliverables_get` | `ultiwrite:read` | Digest-bound memoranda, discrepancy registers, and commercial-lines-only insurance supplements |
+| `ultiwrite_investigation_challenge` | `ultiwrite:read` | Adversarial self-challenge, contradiction root clustering, competing narratives, counterfactual removal & recursive triggers |
+| `ultiwrite_counterparty_monitor_get` | `ultiwrite:read` | Tenant SourceMonitors, cross-report entity change detection, and monthly behavioral trajectory with explicit abstentions |
 
 Interactive MCP Apps UI workspaces (`text/html;profile=mcp-app`): `ui://ultiwrite/investigation-workspace.html`, `ui://ultiwrite/empirical-explorer.html`, `ui://ultiwrite/claim-audit-viewer.html`, `ui://ultiwrite/deliverables-workspace.html`, `ui://ultiwrite/capabilities-intake.html`.

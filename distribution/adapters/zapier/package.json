@@ -16,15 +16,19 @@
     "build:local": "npm run validate:local && node build-runtime.mjs"
   },
   "dependencies": {
-    "zapier-platform-core": "19.3.0"
+    "zapier-platform-core": "19.4.0"
   },
   "devDependencies": {
     "nock": "14.0.10",
-    "zapier-platform-cli": "19.3.0"
+    "zapier-platform-cli": "19.4.0"
   },
   "overrides": {
+    "cross-spawn": "8.0.0",
+    "diff": "9.0.0",
+    "minimatch": "11.0.21",
+    "semver": "7.8.6",
     "simple-git": "4.0.2",
-    "tar": "7.5.24"
+    "tar": "8.1.12"
   },
   "license": "MIT"
 }

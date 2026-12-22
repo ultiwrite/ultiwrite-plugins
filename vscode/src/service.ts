@@ -4,7 +4,7 @@ import { basename } from 'node:path';
 export const ORIGIN = 'https://dwsoffshorepartners.com';
 export const MCP_PATH = '/api/integrations/ultiwrite/mcp';
 export const MCP_URL = ORIGIN + MCP_PATH;
-export const EXTENSION_VERSION = '0.13.0';
+export const EXTENSION_VERSION = '0.14.0';
 export const SCOPES = ['ultiwrite:read', 'ultiwrite:evidence'] as const;
 export const TOOL_NAMES = ['ultiwrite_account_get', 'ultiwrite_capabilities_get', 'ultiwrite_cases_list', 'ultiwrite_case_status', 'ultiwrite_coherence_get', 'ultiwrite_findings_get', 'ultiwrite_report_export', 'ultiwrite_evidence_submit'] as const;
 export type ToolName = typeof TOOL_NAMES[number];

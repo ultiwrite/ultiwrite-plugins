@@ -1,17 +1,17 @@
 {
-  "version": "0.13.0",
+  "version": "0.14.0",
   "mcp_url": "https://mcp.dwsoffshorepartners.com/mcp",
   "compatibility_mcp_url": "https://dwsoffshorepartners.com/api/integrations/ultiwrite/mcp",
   "chatgpt": {
-    "version": "0.13.0",
+    "version": "0.14.0",
     "mcp_url": "https://mcp.dwsoffshorepartners.com/mcp"
   },
   "claude": {
-    "version": "0.13.0",
+    "version": "0.14.0",
     "mcp_url": "https://mcp.dwsoffshorepartners.com/mcp"
   },
   "cursor": {
-    "version": "0.13.0",
+    "version": "0.14.0",
     "mcp_url": "https://mcp.dwsoffshorepartners.com/mcp"
   },
   "tools": [
@@ -30,7 +30,9 @@
     "ultiwrite_diligence_run_create",
     "ultiwrite_empirical_context_get",
     "ultiwrite_ai_claim_audit",
-    "ultiwrite_institutional_deliverables_get"
+    "ultiwrite_institutional_deliverables_get",
+    "ultiwrite_investigation_challenge",
+    "ultiwrite_counterparty_monitor_get"
   ],
   "oauth": {
     "source": "expected canonical metadata; clients follow live service discovery",
@@ -48,20 +50,20 @@
   },
   "packages": [
     {
-      "file": "release/ultiwrite-host-adapters-0.13.0.zip",
-      "version": "0.13.0",
-      "sha256": "6623572a7b8674bd78df7bc229d69ae471504ce4cfe0d2c5f5a6cb92a80c743a",
-      "bytes": 139702,
+      "file": "release/ultiwrite-host-adapters-0.14.0.zip",
+      "version": "0.14.0",
+      "sha256": "466f5e6c3193254e0b7967135320a7ce35f3cbac029b7deae8665785988f29a6",
+      "bytes": 140862,
       "members": [
         {
           "name": "README.md",
-          "sha256": "55239e3bcda0af58a626c14f7426eef277a39d19e4bc101294deb3405e9aa007",
+          "sha256": "11629051b478810bc0e35ba125530aee2448becf58845cd9676160fb7410e7cf",
           "bytes": 10932
         },
         {
           "name": "catalog.json",
-          "sha256": "138e72337020845c60087e1b71a85fc6d5ddc475d692f120fbddd52d4dd8ed42",
-          "bytes": 156643
+          "sha256": "d5a3e1c5f15de4e7768e343b3fe1f8489688e4076306ecaa938ed0a7137f6e7f",
+          "bytes": 169805
         },
         {
           "name": "configs/antigravity.json",
@@ -180,12 +182,12 @@
         },
         {
           "name": "hosted-clients.md",
-          "sha256": "41051f8eaa370f4801b2f9ad336081c230657403d76a68165c1159607d6c6763",
+          "sha256": "6dd6834b668524034420705096b85430ed9617dbbc663e03d258fc59d702dced",
           "bytes": 7908
         },
         {
           "name": "matrix.json",
-          "sha256": "8a4be50150ee9f701ed6c9a27f4025633f66d7b809010a5d06e5be5ddb889152",
+          "sha256": "be8240142a3d3051a511b9b926a83b944e1735312d258e66c36bedcd1ccf6ee7",
           "bytes": 37382
         },
         {
@@ -210,7 +212,7 @@
         },
         {
           "name": "submissions/profiles.json",
-          "sha256": "1ba77a210704e56a244171b1b3a404979034b1bf10d908fc36a5611823754953",
+          "sha256": "4f7cbdfc79b0d9f35cf6a157b20f592dd0f1e03d230970a8b181264ab0cf86cd",
           "bytes": 12796
         },
         {
@@ -221,10 +223,10 @@
       ]
     },
     {
-      "file": "release/ultiwrite-chatgpt-plugin-0.13.0.zip",
-      "version": "0.13.0",
-      "sha256": "03fce812d5fa911e083b219980f0c650506d0e9751d07822da7ea652631c3e76",
-      "bytes": 44117,
+      "file": "release/ultiwrite-chatgpt-plugin-0.14.0.zip",
+      "version": "0.14.0",
+      "sha256": "062b2b19e338cdb586692fc8b3ccde0d17c6da1de6d2872bf7de8a0ca9e85bfd",
+      "bytes": 44263,
       "members": [
         {
           "name": "LICENSE",
@@ -248,7 +250,7 @@
         },
         {
           "name": "plugin.json",
-          "sha256": "423ac8587ba5a05ead05956bfff27b3fea1d2d97ef42c6b4dd800089887e0ae1",
+          "sha256": "23895b33bad364b188d2804ef8d15c5e558901911012b5792b0ec5620b006d90",
           "bytes": 11846
         },
         {
@@ -303,8 +305,8 @@
         },
         {
           "name": "skills/ultiwrite-read/SKILL.md",
-          "sha256": "914b054480cbe73e7422f03fd0f50e92d9ad897c1d255b421a1537c492ddd29d",
-          "bytes": 5532
+          "sha256": "7aed53259deb68f9742aceb379840123aac0740416610baad4b12fead28fc2e6",
+          "bytes": 5901
         },
         {
           "name": "skills/ultiwrite-read/agents/openai.yaml",
@@ -314,14 +316,14 @@
       ]
     },
     {
-      "file": "release/ultiwrite-cursor-plugin-0.13.0.zip",
-      "version": "0.13.0",
-      "sha256": "5942ca1b77c0d6ccffb5cf9f5a5fdd479134bc146812dd883cc849a1ecf8f76a",
-      "bytes": 37024,
+      "file": "release/ultiwrite-cursor-plugin-0.14.0.zip",
+      "version": "0.14.0",
+      "sha256": "ba8aebb4b77ed6bb5b9e5f9069f0a05cdf6efd30dd8953b569f42c6203bf7214",
+      "bytes": 37169,
       "members": [
         {
           "name": ".cursor-plugin/plugin.json",
-          "sha256": "3d9f9361316b8f760c3826016ebfd773a170fef2e6beaf5bb8f2ac5ab9c027ba",
+          "sha256": "2db4cd0d854b7a86b9435c4b31b65518a02d50f27d9fbdace2dda16d5dc85582",
           "bytes": 1070
         },
         {
@@ -396,8 +398,8 @@
         },
         {
           "name": "skills/ultiwrite/SKILL.md",
-          "sha256": "4d39c54204f013b2abe944a6948d119aaed351319e125ca7713223df83b9f90c",
-          "bytes": 5186
+          "sha256": "fc0d1c7ce230e9f5296ed559e6a3f429bee74d7ba75191514c2fdbaf5929eae3",
+          "bytes": 5555
         },
         {
           "name": "skills/ultiwrite/agents/openai.yaml",
@@ -407,16 +409,16 @@
       ]
     },
     {
-      "file": "release/Ultiwrite_Claude_Plugin_v0.13.0.zip",
-      "version": "0.13.0",
+      "file": "release/Ultiwrite_Claude_Plugin_v0.14.0.zip",
+      "version": "0.14.0",
       "mcp_url": "https://mcp.dwsoffshorepartners.com/mcp",
       "built_by": "scripts/pack-public-connectors.mjs: sorted entries, deflate level 9, fixed 2026-10-29 timestamps",
-      "sha256": "2cec8732266f1870e7b7f2b1ba6db0a9fdba51a92c27fb3d6b484b305470f4b6",
-      "bytes": 39600,
+      "sha256": "cbded4cbde55743b49aab0f07e27ab4453e5b03d5820d3803f6aec407d96807e",
+      "bytes": 39745,
       "members": [
         {
           "name": ".claude-plugin/plugin.json",
-          "sha256": "c17be6565781789eef1f57d092ef78c16a8f17f5a1edcf257e87a2d8a5d0c846",
+          "sha256": "1ad337400fbe75ebe8ee20bbd6a9e8458c78bea9be8c274d00f1eda988f3ec84",
           "bytes": 1386
         },
         {
@@ -426,7 +428,7 @@
         },
         {
           "name": ".muse-plugin/plugin.json",
-          "sha256": "c1e760a733e0248502eeb68b714c82bb47b04eccb3af3f67fc967b10c3dd9aa3",
+          "sha256": "fbd6ce672866b245631cf4a1f7852f5e9f1d67eca472c74d4653c06480666039",
           "bytes": 968
         },
         {
@@ -496,8 +498,8 @@
         },
         {
           "name": "skills/ultiwrite/SKILL.md",
-          "sha256": "4d39c54204f013b2abe944a6948d119aaed351319e125ca7713223df83b9f90c",
-          "bytes": 5186
+          "sha256": "fc0d1c7ce230e9f5296ed559e6a3f429bee74d7ba75191514c2fdbaf5929eae3",
+          "bytes": 5555
         },
         {
           "name": "skills/ultiwrite/agents/openai.yaml",
@@ -869,6 +871,105 @@
           "name": "skills/ultiwrite/SKILL.md",
           "sha256": "5297e01bbf464a18460884e81dcfe9508bc04a614fd2367be701c34cb6746aa4",
           "bytes": 3941
+        },
+        {
+          "name": "skills/ultiwrite/agents/openai.yaml",
+          "sha256": "ba1903fed0f7f9ee49a2bec8cba2527803ba0b0a69b70d9d0a73e2c2df05099c",
+          "bytes": 367
+        }
+      ]
+    },
+    {
+      "file": "release/Ultiwrite_Claude_Plugin_v0.13.0.zip",
+      "version": "0.13.0",
+      "status": "historical archive; kept so existing links keep working; not rebuilt",
+      "sha256": "2cec8732266f1870e7b7f2b1ba6db0a9fdba51a92c27fb3d6b484b305470f4b6",
+      "bytes": 39600,
+      "members": [
+        {
+          "name": ".claude-plugin/plugin.json",
+          "sha256": "c17be6565781789eef1f57d092ef78c16a8f17f5a1edcf257e87a2d8a5d0c846",
+          "bytes": 1386
+        },
+        {
+          "name": ".mcp.json",
+          "sha256": "402ec557cf938178c278cb98658f91a2acb1fae2c9ed29a5e51c5bc67725a486",
+          "bytes": 128
+        },
+        {
+          "name": ".muse-plugin/plugin.json",
+          "sha256": "c1e760a733e0248502eeb68b714c82bb47b04eccb3af3f67fc967b10c3dd9aa3",
+          "bytes": 968
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "0122d7b57a1ef1e40944c88e2e0261b334fcf5f779e9deb52d49463de20a977d",
+          "bytes": 1767
+        },
+        {
+          "name": "README.md",
+          "sha256": "9b69bc3537c3ef520a0680c1ad3d4308695d1dc47f5bb05fb6ef00d38250fcd8",
+          "bytes": 10220
+        },
+        {
+          "name": "assets/logo.png",
+          "sha256": "cc0a3c229347e47a154a00c9e6dfa774c0e1f07ee9fc063935af5bc4897f4b18",
+          "bytes": 21052
+        },
+        {
+          "name": "skills/case-disposition/SKILL.md",
+          "sha256": "acef44fe87337b6a8b45314b787e65b22ddb90bf2586fc8fd1b0c05af311c5a4",
+          "bytes": 3126
+        },
+        {
+          "name": "skills/case-disposition/agents/openai.yaml",
+          "sha256": "3bd9c4513e4af39b732567d889b5af6259a7947bbebd6726bb9859ad69779298",
+          "bytes": 378
+        },
+        {
+          "name": "skills/connect-account/SKILL.md",
+          "sha256": "827a1c3697671cb1c0e5a3ef5f64c76ce8eada8eb14d5089bf6708e4320cf27f",
+          "bytes": 4019
+        },
+        {
+          "name": "skills/connect-account/agents/openai.yaml",
+          "sha256": "bcd474af0d5f88eda50caee37aaebdc73c2b1d8ba85e8a1f05b32aae28e8c708",
+          "bytes": 364
+        },
+        {
+          "name": "skills/follow-up/SKILL.md",
+          "sha256": "0e4432ce868a582aa0b0978047612c460d45fe176119d21193ca03381ae93998",
+          "bytes": 2118
+        },
+        {
+          "name": "skills/follow-up/agents/openai.yaml",
+          "sha256": "0c2bb0d628bb2593bb081d1d92c0d30fdb19653be4d3186a1b58f573555c4db6",
+          "bytes": 357
+        },
+        {
+          "name": "skills/read-report/SKILL.md",
+          "sha256": "1d6713ba89978fa8b5ca81d5ce788b3104d3aa4e1d6d4d2375962632750f5c84",
+          "bytes": 3873
+        },
+        {
+          "name": "skills/read-report/agents/openai.yaml",
+          "sha256": "9519eb5384df6699d7332e02c74857134bb54bb651d5ae70cbbc84322feca3a0",
+          "bytes": 353
+        },
+        {
+          "name": "skills/submit-evidence/SKILL.md",
+          "sha256": "d19faad2b37413333164cc96b60d1d7c02051238d51508a54c2bfbcde9bda387",
+          "bytes": 5286
+        },
+        {
+          "name": "skills/submit-evidence/agents/openai.yaml",
+          "sha256": "5b280fbc50840e499eca0d5f8ec84b9979c5bfba9e67f0e25858b598e6eae3ad",
+          "bytes": 355
+        },
+        {
+          "name": "skills/ultiwrite/SKILL.md",
+          "sha256": "4d39c54204f013b2abe944a6948d119aaed351319e125ca7713223df83b9f90c",
+          "bytes": 5186
         },
         {
           "name": "skills/ultiwrite/agents/openai.yaml",
@@ -1500,6 +1601,54 @@
       ]
     },
     {
+      "file": "release/Ultiwrite_Microsoft_Distribution_0.14.0.zip",
+      "status": "historical archive; kept so existing links keep working; not rebuilt",
+      "sha256": "649f03751152d2d4364417d507cb822d0c6b71afa7330e00d4e182e588a0ccc9",
+      "bytes": 203596,
+      "members": [
+        {
+          "name": "DISTRIBUTION.md",
+          "sha256": "5f9c76814b025aebb69d187d3fa1e651eccd61d2536bc284aa35c1437589afea",
+          "bytes": 6886
+        },
+        {
+          "name": "MICROSOFT_VERIFICATION.json",
+          "sha256": "bab508657e314dffa4c7b7099afef8e728e55e9ad5d4b4e91ba5d8a05465ea34",
+          "bytes": 1458
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "sha256": "3d3eb4414940d35c909210a2e722abdfb39cad9c3ea2bdac6adc2e407ea4246e",
+          "bytes": 296
+        },
+        {
+          "name": "registry/README.md",
+          "sha256": "21ae201c1ad84b29e16e9a6aaf1e4522c71af96fc36d688599a0dd9de45d3c94",
+          "bytes": 4520
+        },
+        {
+          "name": "registry/server.json",
+          "sha256": "f367f4405134422b6a8f6d4700e6e248552a7e753526aff462310cbec8dba8d6",
+          "bytes": 515
+        },
+        {
+          "name": "ultiwrite-copilot-plugin-0.14.0.zip",
+          "sha256": "f67f95f6d4718830739be33387f948b95c1712e9cf361aacf83a2c428ea72cce",
+          "bytes": 3928
+        },
+        {
+          "name": "ultiwrite-m365-source-0.14.0.zip",
+          "sha256": "b9d05eb8287847947299b3f855b2bcb202221373f1640181c6d46ce847a85ab5",
+          "bytes": 134599
+        },
+        {
+          "name": "ultiwrite-vscode-0.14.0.vsix",
+          "sha256": "fdf7afbc45070aec9f8ea14f465f5176c5c2fcfde34c318c846204d6ad2d1189",
+          "bytes": 61293
+        }
+      ]
+    },
+    {
       "file": "release/ultiwrite-chatgpt-plugin-0.10.0.zip",
       "version": "0.10.0",
       "status": "historical archive; kept so existing links keep working; not rebuilt",
@@ -1763,6 +1912,100 @@
           "name": "skills/ultiwrite-read/SKILL.md",
           "sha256": "2f828f6ca0c70abe3bf8d9cb5da0b063cb1695952123e56a886eba33f8f59c41",
           "bytes": 4287
+        },
+        {
+          "name": "skills/ultiwrite-read/agents/openai.yaml",
+          "sha256": "c91401a5f952b021534baff62e64274822941abbf6d379c130a9e5634235895c",
+          "bytes": 372
+        }
+      ]
+    },
+    {
+      "file": "release/ultiwrite-chatgpt-plugin-0.13.0.zip",
+      "version": "0.13.0",
+      "status": "historical archive; kept so existing links keep working; not rebuilt",
+      "sha256": "03fce812d5fa911e083b219980f0c650506d0e9751d07822da7ea652631c3e76",
+      "bytes": 44117,
+      "members": [
+        {
+          "name": "LICENSE",
+          "sha256": "0122d7b57a1ef1e40944c88e2e0261b334fcf5f779e9deb52d49463de20a977d",
+          "bytes": 1767
+        },
+        {
+          "name": "README.md",
+          "sha256": "511cc4238fc786930e2622f1d49782f5f20adc6d7f6428193c1888f20a66a7c9",
+          "bytes": 8143
+        },
+        {
+          "name": "assets/logo.png",
+          "sha256": "cc0a3c229347e47a154a00c9e6dfa774c0e1f07ee9fc063935af5bc4897f4b18",
+          "bytes": 21052
+        },
+        {
+          "name": "mcp.json",
+          "sha256": "b58605b1536159e225e0c338a99fbadfb5395067191a651882b3e46791003dd1",
+          "bytes": 211
+        },
+        {
+          "name": "plugin.json",
+          "sha256": "423ac8587ba5a05ead05956bfff27b3fea1d2d97ef42c6b4dd800089887e0ae1",
+          "bytes": 11846
+        },
+        {
+          "name": "skills/case-disposition/SKILL.md",
+          "sha256": "acef44fe87337b6a8b45314b787e65b22ddb90bf2586fc8fd1b0c05af311c5a4",
+          "bytes": 3126
+        },
+        {
+          "name": "skills/case-disposition/agents/openai.yaml",
+          "sha256": "3bd9c4513e4af39b732567d889b5af6259a7947bbebd6726bb9859ad69779298",
+          "bytes": 378
+        },
+        {
+          "name": "skills/connect-account/SKILL.md",
+          "sha256": "827a1c3697671cb1c0e5a3ef5f64c76ce8eada8eb14d5089bf6708e4320cf27f",
+          "bytes": 4019
+        },
+        {
+          "name": "skills/connect-account/agents/openai.yaml",
+          "sha256": "bcd474af0d5f88eda50caee37aaebdc73c2b1d8ba85e8a1f05b32aae28e8c708",
+          "bytes": 364
+        },
+        {
+          "name": "skills/follow-up/SKILL.md",
+          "sha256": "0e4432ce868a582aa0b0978047612c460d45fe176119d21193ca03381ae93998",
+          "bytes": 2118
+        },
+        {
+          "name": "skills/follow-up/agents/openai.yaml",
+          "sha256": "0c2bb0d628bb2593bb081d1d92c0d30fdb19653be4d3186a1b58f573555c4db6",
+          "bytes": 357
+        },
+        {
+          "name": "skills/read-report/SKILL.md",
+          "sha256": "9dca7e213496eca0d44ca33a06c184e750b95c1e926d772851950053a5b22fe8",
+          "bytes": 7236
+        },
+        {
+          "name": "skills/read-report/agents/openai.yaml",
+          "sha256": "9519eb5384df6699d7332e02c74857134bb54bb651d5ae70cbbc84322feca3a0",
+          "bytes": 353
+        },
+        {
+          "name": "skills/submit-evidence/SKILL.md",
+          "sha256": "6d853ca2ab4a68c80048ba1442c2e386857c6b54e9abfe402250afaa1c500879",
+          "bytes": 7228
+        },
+        {
+          "name": "skills/submit-evidence/agents/openai.yaml",
+          "sha256": "5b280fbc50840e499eca0d5f8ec84b9979c5bfba9e67f0e25858b598e6eae3ad",
+          "bytes": 355
+        },
+        {
+          "name": "skills/ultiwrite-read/SKILL.md",
+          "sha256": "914b054480cbe73e7422f03fd0f50e92d9ad897c1d255b421a1537c492ddd29d",
+          "bytes": 5532
         },
         {
           "name": "skills/ultiwrite-read/agents/openai.yaml",
@@ -2396,6 +2639,35 @@
       ]
     },
     {
+      "file": "release/ultiwrite-copilot-plugin-0.14.0.zip",
+      "version": "0.14.0",
+      "status": "historical archive; kept so existing links keep working; not rebuilt",
+      "sha256": "f67f95f6d4718830739be33387f948b95c1712e9cf361aacf83a2c428ea72cce",
+      "bytes": 3928,
+      "members": [
+        {
+          "name": "LICENSE",
+          "sha256": "0122d7b57a1ef1e40944c88e2e0261b334fcf5f779e9deb52d49463de20a977d",
+          "bytes": 1767
+        },
+        {
+          "name": "README.md",
+          "sha256": "76be67c005c12353df41d2d1123ad0b1e57c2bf42fb245c20f1f89ce9896f78b",
+          "bytes": 4532
+        },
+        {
+          "name": "mcp.json",
+          "sha256": "b58605b1536159e225e0c338a99fbadfb5395067191a651882b3e46791003dd1",
+          "bytes": 211
+        },
+        {
+          "name": "plugin.json",
+          "sha256": "87bacf718dae498f5d9f1484f99d0b543fb14faecf0d0055f2696fecf84235be",
+          "bytes": 644
+        }
+      ]
+    },
+    {
       "file": "release/ultiwrite-cursor-plugin-0.10.0.zip",
       "version": "0.10.0",
       "status": "historical archive; kept so existing links keep working; not rebuilt",
@@ -2659,6 +2931,100 @@
           "name": "skills/ultiwrite/SKILL.md",
           "sha256": "5297e01bbf464a18460884e81dcfe9508bc04a614fd2367be701c34cb6746aa4",
           "bytes": 3941
+        },
+        {
+          "name": "skills/ultiwrite/agents/openai.yaml",
+          "sha256": "ba1903fed0f7f9ee49a2bec8cba2527803ba0b0a69b70d9d0a73e2c2df05099c",
+          "bytes": 367
+        }
+      ]
+    },
+    {
+      "file": "release/ultiwrite-cursor-plugin-0.13.0.zip",
+      "version": "0.13.0",
+      "status": "historical archive; kept so existing links keep working; not rebuilt",
+      "sha256": "5942ca1b77c0d6ccffb5cf9f5a5fdd479134bc146812dd883cc849a1ecf8f76a",
+      "bytes": 37024,
+      "members": [
+        {
+          "name": ".cursor-plugin/plugin.json",
+          "sha256": "3d9f9361316b8f760c3826016ebfd773a170fef2e6beaf5bb8f2ac5ab9c027ba",
+          "bytes": 1070
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "0122d7b57a1ef1e40944c88e2e0261b334fcf5f779e9deb52d49463de20a977d",
+          "bytes": 1767
+        },
+        {
+          "name": "README.md",
+          "sha256": "ac7a7e40e0e269bcdd204b9f87cf8bf998cff85f88027ef000ab66024698dcbd",
+          "bytes": 4550
+        },
+        {
+          "name": "assets/logo.png",
+          "sha256": "cc0a3c229347e47a154a00c9e6dfa774c0e1f07ee9fc063935af5bc4897f4b18",
+          "bytes": 21052
+        },
+        {
+          "name": "mcp.json",
+          "sha256": "b58605b1536159e225e0c338a99fbadfb5395067191a651882b3e46791003dd1",
+          "bytes": 211
+        },
+        {
+          "name": "skills/case-disposition/SKILL.md",
+          "sha256": "acef44fe87337b6a8b45314b787e65b22ddb90bf2586fc8fd1b0c05af311c5a4",
+          "bytes": 3126
+        },
+        {
+          "name": "skills/case-disposition/agents/openai.yaml",
+          "sha256": "3bd9c4513e4af39b732567d889b5af6259a7947bbebd6726bb9859ad69779298",
+          "bytes": 378
+        },
+        {
+          "name": "skills/connect-account/SKILL.md",
+          "sha256": "827a1c3697671cb1c0e5a3ef5f64c76ce8eada8eb14d5089bf6708e4320cf27f",
+          "bytes": 4019
+        },
+        {
+          "name": "skills/connect-account/agents/openai.yaml",
+          "sha256": "bcd474af0d5f88eda50caee37aaebdc73c2b1d8ba85e8a1f05b32aae28e8c708",
+          "bytes": 364
+        },
+        {
+          "name": "skills/follow-up/SKILL.md",
+          "sha256": "0e4432ce868a582aa0b0978047612c460d45fe176119d21193ca03381ae93998",
+          "bytes": 2118
+        },
+        {
+          "name": "skills/follow-up/agents/openai.yaml",
+          "sha256": "0c2bb0d628bb2593bb081d1d92c0d30fdb19653be4d3186a1b58f573555c4db6",
+          "bytes": 357
+        },
+        {
+          "name": "skills/read-report/SKILL.md",
+          "sha256": "1d6713ba89978fa8b5ca81d5ce788b3104d3aa4e1d6d4d2375962632750f5c84",
+          "bytes": 3873
+        },
+        {
+          "name": "skills/read-report/agents/openai.yaml",
+          "sha256": "9519eb5384df6699d7332e02c74857134bb54bb651d5ae70cbbc84322feca3a0",
+          "bytes": 353
+        },
+        {
+          "name": "skills/submit-evidence/SKILL.md",
+          "sha256": "d19faad2b37413333164cc96b60d1d7c02051238d51508a54c2bfbcde9bda387",
+          "bytes": 5286
+        },
+        {
+          "name": "skills/submit-evidence/agents/openai.yaml",
+          "sha256": "5b280fbc50840e499eca0d5f8ec84b9979c5bfba9e67f0e25858b598e6eae3ad",
+          "bytes": 355
+        },
+        {
+          "name": "skills/ultiwrite/SKILL.md",
+          "sha256": "4d39c54204f013b2abe944a6948d119aaed351319e125ca7713223df83b9f90c",
+          "bytes": 5186
         },
         {
           "name": "skills/ultiwrite/agents/openai.yaml",
@@ -3941,6 +4307,180 @@
       ]
     },
     {
+      "file": "release/ultiwrite-host-adapters-0.13.0.zip",
+      "version": "0.13.0",
+      "status": "historical archive; kept so existing links keep working; not rebuilt",
+      "sha256": "6623572a7b8674bd78df7bc229d69ae471504ce4cfe0d2c5f5a6cb92a80c743a",
+      "bytes": 139702,
+      "members": [
+        {
+          "name": "README.md",
+          "sha256": "55239e3bcda0af58a626c14f7426eef277a39d19e4bc101294deb3405e9aa007",
+          "bytes": 10932
+        },
+        {
+          "name": "catalog.json",
+          "sha256": "138e72337020845c60087e1b71a85fc6d5ddc475d692f120fbddd52d4dd8ed42",
+          "bytes": 156643
+        },
+        {
+          "name": "configs/antigravity.json",
+          "sha256": "fc6620c801698ba52b5ed9987515b334180f1e62ff3b9e26885d3800666383d7",
+          "bytes": 141
+        },
+        {
+          "name": "configs/claude.json",
+          "sha256": "402ec557cf938178c278cb98658f91a2acb1fae2c9ed29a5e51c5bc67725a486",
+          "bytes": 128
+        },
+        {
+          "name": "configs/codex.toml",
+          "sha256": "62fcbfdee4c591076bfd26037f08785e41d568511be9b62c70b485d0810e3648",
+          "bytes": 95
+        },
+        {
+          "name": "configs/copilot.json",
+          "sha256": "eefe7add54cfbfc7ee477270c6550fbb6b6ac5bb4cffe6ca5dae77cf92fbef47",
+          "bytes": 166
+        },
+        {
+          "name": "configs/cursor.json",
+          "sha256": "e37fa20377907668edc7a9747ea8029fb3a82425604835cd0477be8a0b8db675",
+          "bytes": 106
+        },
+        {
+          "name": "configs/gemini.json",
+          "sha256": "a2d0f9dab58ae3f77b40bc352e2c66b6118e1da8877b0af0799ff7bb41b9d559",
+          "bytes": 338
+        },
+        {
+          "name": "configs/generic-remote.json",
+          "sha256": "e37fa20377907668edc7a9747ea8029fb3a82425604835cd0477be8a0b8db675",
+          "bytes": 106
+        },
+        {
+          "name": "configs/grok-build.toml",
+          "sha256": "62fcbfdee4c591076bfd26037f08785e41d568511be9b62c70b485d0810e3648",
+          "bytes": 95
+        },
+        {
+          "name": "configs/kiro.json",
+          "sha256": "8088c3ff6def2ff5222da5904fecd413a5f639550539b7b0f48155f54d23f3cf",
+          "bytes": 283
+        },
+        {
+          "name": "configs/mistral-vibe.toml",
+          "sha256": "513c75f33057444bea0fa3603d315620c00f5e5dca733f073f042a579d96b272",
+          "bytes": 243
+        },
+        {
+          "name": "configs/opencode.json",
+          "sha256": "f0a1404d88d592b939a4d19bb4987d5208cd36e90d7feeddc8163c6c415769a4",
+          "bytes": 219
+        },
+        {
+          "name": "configs/replit.json",
+          "sha256": "aae59d756adf775bb9ea0dec9fbce852892b2836b3827db67adee7f5a8e28798",
+          "bytes": 106
+        },
+        {
+          "name": "configs/stdio.json",
+          "sha256": "3e282cb64267efb5fb8cd975ff72340637b2d15d841009498117851b29f18b39",
+          "bytes": 213
+        },
+        {
+          "name": "configs/vscode.json",
+          "sha256": "094325c97dc8cf407abc3ae57fb43f4960fb4affdd9cc4111137b24b2b7c0506",
+          "bytes": 125
+        },
+        {
+          "name": "configs/windsurf.json",
+          "sha256": "4382cbe1c2f936671fa281247caacd201b549d08d1d02d8f91cd5c57946b65d5",
+          "bytes": 112
+        },
+        {
+          "name": "configs/zed.json",
+          "sha256": "96014c6f8c3d998ecacda8dca8681ceac65029ead01a4f329b1294fba04faf1f",
+          "bytes": 111
+        },
+        {
+          "name": "copilot-studio.md",
+          "sha256": "e9dfd0fde3654abb731d6dab3a8b960aacfe4d06014094e389f260973cdcdd7c",
+          "bytes": 1770
+        },
+        {
+          "name": "emdash.md",
+          "sha256": "e6863cb6bbc2a61ea3ebf004bca4b4e6707b1120252bab507185360cb972c8d8",
+          "bytes": 3064
+        },
+        {
+          "name": "enterprise/README.md",
+          "sha256": "8deecd188c3a2446e92de44b911965705ab4f0339302c699b2d6f90bb26464d0",
+          "bytes": 6906
+        },
+        {
+          "name": "enterprise/acceptance.md",
+          "sha256": "d907f0367473fb021ab096ba8aebba093bf2c6950f23af2bf6d0cd2a0967314f",
+          "bytes": 4297
+        },
+        {
+          "name": "enterprise/operations.md",
+          "sha256": "7cb82c6bf4345abf3a0d5a34dc9c3f6137d7a125436e3dc35321134e25026f27",
+          "bytes": 5797
+        },
+        {
+          "name": "enterprise/security.md",
+          "sha256": "7c4535f3af364038defb2deea8a97f3a6e1b92090379e5f177f714107e96f495",
+          "bytes": 5873
+        },
+        {
+          "name": "examples/responses.mjs",
+          "sha256": "ee31b6fa2fe2a27c056d345130e85ca47fc9b85101fcbacb3f2835fd9d6624e3",
+          "bytes": 2354
+        },
+        {
+          "name": "hosted-clients.md",
+          "sha256": "41051f8eaa370f4801b2f9ad336081c230657403d76a68165c1159607d6c6763",
+          "bytes": 7908
+        },
+        {
+          "name": "matrix.json",
+          "sha256": "8a4be50150ee9f701ed6c9a27f4025633f66d7b809010a5d06e5be5ddb889152",
+          "bytes": 37382
+        },
+        {
+          "name": "mistral.md",
+          "sha256": "32ec93cfa294aa5806e9456cfda5acc138184cad833141130680fee9224c7cda",
+          "bytes": 1480
+        },
+        {
+          "name": "muse.md",
+          "sha256": "e2b69c8aafb63f0b6cea39b0211bccf82299ff2b4609936adada1ad59c639a2c",
+          "bytes": 12225
+        },
+        {
+          "name": "openapi.json",
+          "sha256": "197aa32b10a6aa78739f6e855e9e122d3b582e347d61c8b374bfbbf7c4c6a3a7",
+          "bytes": 945504
+        },
+        {
+          "name": "submissions/README.md",
+          "sha256": "7d4ddf803601744bf25ea68141e0c82d191c0efebe75a2b9b8cfa7181c7e28eb",
+          "bytes": 6957
+        },
+        {
+          "name": "submissions/profiles.json",
+          "sha256": "1ba77a210704e56a244171b1b3a404979034b1bf10d908fc36a5611823754953",
+          "bytes": 12796
+        },
+        {
+          "name": "submissions/reviewer-scenarios.md",
+          "sha256": "dd884de1726e2c9a89cf660f04ffaf364e7329d2005ad6c6fa8d4775f30f7b6a",
+          "bytes": 3063
+        }
+      ]
+    },
+    {
       "file": "release/ultiwrite-m365-source-0.1.0.zip",
       "version": "0.1.0",
       "status": "historical archive; kept so existing links keep working; not rebuilt",
@@ -4474,6 +5014,205 @@
           "name": "package.json",
           "sha256": "71841ed831f63e3436063ea69b30629ea3ee36d56bd71cfd86b1537c82b286c9",
           "bytes": 1034
+        },
+        {
+          "name": "scripts/build-source.mjs",
+          "sha256": "ac2b8d93ef25fd967ad42cbfdf4e6842ca52d20937742ce5514d5126e2f38e1b",
+          "bytes": 620
+        },
+        {
+          "name": "scripts/icons.mjs",
+          "sha256": "935c9d42d0f153eeaf742c2d488634345c50b733f9230533913a556827b12372",
+          "bytes": 2607
+        },
+        {
+          "name": "scripts/lib.mjs",
+          "sha256": "4a26de4cf3057551d4669526ec884bd1c91ec918832aaaacd7806f3fc27b2272",
+          "bytes": 11219
+        },
+        {
+          "name": "scripts/package.mjs",
+          "sha256": "54f3b708c0623ab6ff1797b8d54d1dc33a9aa67a5069c4a2faa7135f435a217f",
+          "bytes": 1166
+        },
+        {
+          "name": "scripts/preflight.mjs",
+          "sha256": "b1f3b9660eefd7287f276287bb1a502d6d8f7c996c1c1e25abce9b8e5c0b5e12",
+          "bytes": 295
+        },
+        {
+          "name": "scripts/provision-precheck.mjs",
+          "sha256": "4785b025e4d074eec6f28968a7ab5820117798030bc5df409275a33fd340a717",
+          "bytes": 428
+        },
+        {
+          "name": "scripts/provision.mjs",
+          "sha256": "999b745dd347fe06a82acd835979abedd77674c3a7e9e47387648981a04aea8e",
+          "bytes": 873
+        },
+        {
+          "name": "scripts/register-client.mjs",
+          "sha256": "4e0c6c1d9841bd568fbbd9093a3c7f604eb9cbbebb2430f6dcc08f85366549a6",
+          "bytes": 1286
+        },
+        {
+          "name": "scripts/setup.mjs",
+          "sha256": "b4ed05cbd829b03ca8e3e83d2d5a8de5497a5529ef81cd38d0260623095e438f",
+          "bytes": 633
+        },
+        {
+          "name": "scripts/validate.mjs",
+          "sha256": "5b947a0289867180765576a96ad40ff0c94add5f00633b14b39d4e850adb64aa",
+          "bytes": 500
+        },
+        {
+          "name": "scripts/validation.mjs",
+          "sha256": "71a380ef6b3f6b7f684c855b651b9ba6994470ea61d6c69a0cd6c7e1acecd579",
+          "bytes": 6975
+        },
+        {
+          "name": "tests/package.test.mjs",
+          "sha256": "339de45aee2e906394e4eea00a0aae5056cc73780d2a2b013e86c3fdd0b14b4a",
+          "bytes": 5863
+        }
+      ]
+    },
+    {
+      "file": "release/ultiwrite-m365-source-0.14.0.zip",
+      "version": "0.14.0",
+      "status": "historical archive; kept so existing links keep working; not rebuilt",
+      "sha256": "b9d05eb8287847947299b3f855b2bcb202221373f1640181c6d46ce847a85ab5",
+      "bytes": 134599,
+      "members": [
+        {
+          "name": ".gitignore",
+          "sha256": "6c73f21674bf09dd6c325f19cdd41eba54d0739057ceeeb2fc3d87be7c880e30",
+          "bytes": 64
+        },
+        {
+          "name": "LICENSE",
+          "sha256": "0122d7b57a1ef1e40944c88e2e0261b334fcf5f779e9deb52d49463de20a977d",
+          "bytes": 1767
+        },
+        {
+          "name": "NOTICE",
+          "sha256": "879c535465b6737c67c9bda2b302d3a447a3275e80f06899cb8a3608fbe3dad8",
+          "bytes": 867
+        },
+        {
+          "name": "README.md",
+          "sha256": "9a2c6857e3caffbbb5a5dedeec8af3f2515d1a9c1059ff5ce02c04dad925ece7",
+          "bytes": 9019
+        },
+        {
+          "name": "appPackage/ai-plugin.json",
+          "sha256": "6a651260303fff4c89d1debefb2370509f8c066aec200d52823e6ccd74b8215b",
+          "bytes": 622
+        },
+        {
+          "name": "appPackage/color.png",
+          "sha256": "eb96b672b49d6dc3c5e2517b2ff465d166e2c1ab40c8b776dd2e32ddcd231124",
+          "bytes": 6300
+        },
+        {
+          "name": "appPackage/declarativeAgent.json",
+          "sha256": "d21d239e43fcde467ed4652063fc8a198f0b5d9427fe85261b3e5073c4a30f56",
+          "bytes": 1261
+        },
+        {
+          "name": "appPackage/instructions.md",
+          "sha256": "8a4063daaff014ffa6b5f8784129e35b8b34bdafd34e8a67422aab77d8dbedd9",
+          "bytes": 6348
+        },
+        {
+          "name": "appPackage/manifest.json",
+          "sha256": "0ba618ee02d5073fa113ce6a4bd0676fc6a7eff6f62e92051704b9028006c921",
+          "bytes": 1682
+        },
+        {
+          "name": "appPackage/outline.png",
+          "sha256": "824a7ca517efb4b4e9ab5c8aebe5f8625fc85f51963f0fd686c3aaedb4707815",
+          "bytes": 627
+        },
+        {
+          "name": "assets/logo-source.png",
+          "sha256": "cc0a3c229347e47a154a00c9e6dfa774c0e1f07ee9fc063935af5bc4897f4b18",
+          "bytes": 21052
+        },
+        {
+          "name": "assets/provenance.json",
+          "sha256": "91c312972b3b6b81e00308198c89b223b4065d209e7911e13c845186133cc832",
+          "bytes": 958
+        },
+        {
+          "name": "certification/README.md",
+          "sha256": "556faa606b20c56f9530a32c450319b4f2c4ea1f39502c7b40fb0285105c92a3",
+          "bytes": 3661
+        },
+        {
+          "name": "certification/intro.md",
+          "sha256": "318e76da9c0122a76ce72c310f572e931e233dd75d2c6932b885366c38603e1f",
+          "bytes": 2145
+        },
+        {
+          "name": "certification/manifest.template.json",
+          "sha256": "6ec1bcc22051d4a7b4539d4e87435cc8a5b2e945a2ab30e5452b92580840ab6c",
+          "bytes": 1529
+        },
+        {
+          "name": "certification/tool-inventory.json",
+          "sha256": "7c63185ce47677aec77a6195d767f68b37e8406e9ad9a12183614702ebae8fef",
+          "bytes": 1064
+        },
+        {
+          "name": "docs/implementation-evidence.md",
+          "sha256": "295780740afb6ad343a52225d932db95e6f107aaa6d54bb5474cb3edfb3a07b4",
+          "bytes": 3724
+        },
+        {
+          "name": "docs/marketplace-listing.md",
+          "sha256": "83405202f501875d4be8cd5fae6a4875b621f2b42812afc63b6a37a4b1d3e889",
+          "bytes": 4258
+        },
+        {
+          "name": "docs/privacy-and-data-flow.md",
+          "sha256": "15b5164f94f8d3a32b6fb26438b7f5443e5dc876f2a3af0f85886dc9cadeae26",
+          "bytes": 3643
+        },
+        {
+          "name": "docs/release.md",
+          "sha256": "5ba4936d12a98740102a68de97ea3348109b7c728da46c50b5cbe3b4aa72c8ac",
+          "bytes": 5247
+        },
+        {
+          "name": "docs/reviewer-scenarios.md",
+          "sha256": "3376992019d1937b84f5b8f0bfa529e8df64af40a905506587a6c97253a9cc9b",
+          "bytes": 6784
+        },
+        {
+          "name": "docs/support.md",
+          "sha256": "94c1d35d19362140e9daeeaa38d2f4454e19a10ed25b6844fd198077645c9755",
+          "bytes": 3027
+        },
+        {
+          "name": "m365agents.local.yml",
+          "sha256": "b2c0333e249a76902cf0d9f2dd77708c0c1e2c100ad1af1498cf9423fce7bc37",
+          "bytes": 1903
+        },
+        {
+          "name": "m365agents.yml",
+          "sha256": "b2c0333e249a76902cf0d9f2dd77708c0c1e2c100ad1af1498cf9423fce7bc37",
+          "bytes": 1903
+        },
+        {
+          "name": "package-lock.json",
+          "sha256": "e996a4be3672571739981b4125c80f5e97de4c2d2263d79077c4e8baf733b6fe",
+          "bytes": 277558
+        },
+        {
+          "name": "package.json",
+          "sha256": "a5acbba23ba8f8679962370d7695882fb097476c42d3e819f07bad72327ec929",
+          "bytes": 1321
         },
         {
           "name": "scripts/build-source.mjs",

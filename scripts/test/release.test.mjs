@@ -12,7 +12,7 @@ const root = fileURLToPath(new URL('../..', import.meta.url))
 const execute = promisify(execFile)
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'))
 const digest = async path => createHash('sha256').update(await readFile(path)).digest('hex')
-const connectorVersion = '0.13.0'
+const connectorVersion = '0.14.0'
 const chatgptArchive = `ultiwrite-chatgpt-plugin-${connectorVersion}.zip`
 let scratch
 let fixture

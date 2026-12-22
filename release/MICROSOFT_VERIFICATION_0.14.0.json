@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "product": "Ultiwrite",
+  "distribution_version": "0.14.0",
+  "status": "REVIEW_CANDIDATE",
+  "observed_date": "2026-12-22",
+  "source_repository": "ultiwrite/ultiwrite-plugins",
+  "toolchain": {
+    "node": "22.23.5"
+  },
+  "checks": [
+    {
+      "id": "vscode-client-tests",
+      "result": "EXECUTED_BY_BUILD_SCRIPT",
+      "scope": "OAuth, transport, upload and saved-case continuation with synthetic HTTP servers"
+    },
+    {
+      "id": "vscode-vsix-build",
+      "result": "EXECUTED_BY_BUILD_SCRIPT"
+    },
+    {
+      "id": "microsoft365-source-tests",
+      "result": "EXECUTED_BY_BUILD_SCRIPT",
+      "scope": "Source validation against Microsoft schemas, exact PKCE registration, deterministic source archive"
+    },
+    {
+      "id": "portable-manifest-validation",
+      "result": "EXECUTED_BY_BUILD_SCRIPT",
+      "scope": "Official Agent Plugins and MCP Registry schemas"
+    },
+    {
+      "id": "dependency-security-audit",
+      "result": "EXECUTED_LOCALLY",
+      "scope": "See docs/SECURITY_DEPENDENCY_AUDIT_20261222.md; 0 runtime vulnerabilities (--omit=dev) across all 6 lockfiles"
+    }
+  ],
+  "pending": [
+    "Authenticated VS Code and Microsoft 365 host journeys",
+    "Visual Studio Marketplace publisher ID confirmation and VSIX upload",
+    "Microsoft Partner Center enrollment and tenant provisioning",
+    "GitHub curated MCP Registry PR (optional; Official MCP Registry updated separately)"
+  ]
+}

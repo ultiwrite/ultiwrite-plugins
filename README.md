@@ -21,7 +21,7 @@ Use `claude-code`, `vscode`, or `codex` in place of `cursor`. Add `--dry-run` to
 | `cursor/` | 0.12.0 | Existing Cursor identity and six discoverable workflows |
 | `grokbot/` | 0.9.0 | Separate Grok Bot submission dossier; distinct from Grok Build |
 | `client/` | 0.8.0 | Optional local OAuth/stdio adapter; npm publication outstanding |
-| `hosts/` | 0.13.0 | 55-surface compatibility matrix, 16 config examples, enterprise adoption/operations guides, directory review packets, hosted-client guide, API example and generated public tool catalog |
+| `hosts/` | 0.14.0 | 55-surface compatibility matrix, 16 config examples, enterprise adoption/operations guides, directory review packets, hosted-client guide, API example and generated public tool catalog |
 
 Release 0.12.0 adds guidance for selecting a diligence purpose on direct evidence submissions and retrieving saved questionnaire answers with an editable download when entitled. The packages use the existing production MCP service. Provider listings and authenticated host acceptance have separate review.
 
@@ -49,14 +49,14 @@ A contained file starts at **US$2,500**. A full deal file starts at **US$8,500**
 
 ## Downloads
 
-Download the versioned connector packages below. The host adapter bundle is `release/ultiwrite-host-adapters-0.13.0.zip`. The optional local adapter is `release/ultiwrite-mcp-0.8.0.tgz`.
+Download the versioned connector packages below. The host adapter bundle is `release/ultiwrite-host-adapters-0.14.0.zip`. The optional local adapter is `release/ultiwrite-mcp-0.8.0.tgz`.
 
 <!-- CURRENT_DOWNLOADS_START -->
 | Archive | SHA-256 |
 | --- | --- |
-| [`ultiwrite-chatgpt-plugin-0.13.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/ultiwrite-chatgpt-plugin-0.13.0.zip) | `03fce812d5fa911e083b219980f0c650506d0e9751d07822da7ea652631c3e76` |
-| [`ultiwrite-cursor-plugin-0.13.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/ultiwrite-cursor-plugin-0.13.0.zip) | `5942ca1b77c0d6ccffb5cf9f5a5fdd479134bc146812dd883cc849a1ecf8f76a` |
-| [`Ultiwrite_Claude_Plugin_v0.13.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/Ultiwrite_Claude_Plugin_v0.13.0.zip) | `2cec8732266f1870e7b7f2b1ba6db0a9fdba51a92c27fb3d6b484b305470f4b6` |
+| [`ultiwrite-chatgpt-plugin-0.14.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/ultiwrite-chatgpt-plugin-0.14.0.zip) | `062b2b19e338cdb586692fc8b3ccde0d17c6da1de6d2872bf7de8a0ca9e85bfd` |
+| [`ultiwrite-cursor-plugin-0.14.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/ultiwrite-cursor-plugin-0.14.0.zip) | `ba8aebb4b77ed6bb5b9e5f9069f0a05cdf6efd30dd8953b569f42c6203bf7214` |
+| [`Ultiwrite_Claude_Plugin_v0.14.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/Ultiwrite_Claude_Plugin_v0.14.0.zip) | `cbded4cbde55743b49aab0f07e27ab4453e5b03d5820d3803f6aec407d96807e` |
 <!-- CURRENT_DOWNLOADS_END -->
 
 `release/INVENTORY.json`, `release/SHA256SUMS.txt` and `RELEASE_MANIFEST.json` record the hashes for these public repository packages. Website packages have their own [checksum inventory](https://dwsoffshorepartners.com/downloads/ultiwrite-current-plugins.json).

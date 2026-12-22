@@ -2,7 +2,7 @@
 
 **A chat model can summarize the PDF. Ultiwrite finds what the PDF is hiding.**
 
-Official thin connector for **Ultiwrite** investigative intelligence and asymmetric diligence (publisher: **DWS Offshore Fund**). This plugin connects Google Antigravity (App, CLI, IDE, and Remote Agents) to Ultiwrite's hosted OAuth 2.1 Streamable HTTP MCP server, bundling 16 tools, 5 interactive inline MCP Apps UI workspaces (`ui://ultiwrite/*`), 6 workflow prompts, the `ultiwrite` skill, and a domain-routing rule.
+Official thin connector for **Ultiwrite** investigative intelligence and asymmetric diligence (publisher: **DWS Offshore Fund**). This plugin connects Google Antigravity (App, CLI, IDE, and Remote Agents) to Ultiwrite's hosted OAuth 2.1 Streamable HTTP MCP server, bundling 18 tools, 6 interactive inline MCP Apps UI workspaces (`ui://ultiwrite/*`), 8 workflow prompts, the `ultiwrite` skill, and a domain-routing rule.
 
 ## Why general-purpose AI alone falls short
 

@@ -1,4 +1,4 @@
-# Google Antigravity Marketplace Submission Packet — Ultiwrite v0.13.0
+# Google Antigravity Marketplace Submission Packet — Ultiwrite v0.14.0
 
 Partner intake form: https://forms.gle/2EX5RFYPoJe1UgxR9
 
@@ -11,7 +11,7 @@ Partner intake form: https://forms.gle/2EX5RFYPoJe1UgxR9
 | Primary Contact Name | `Nick` (confirm legal contact name before submitting) |
 | Primary Contact Email | `nick@ultiwrite.co` |
 | Public-facing support email or helpdesk URL | `https://dwsoffshorepartners.com/contact` (`nick@ultiwrite.co`) |
-| Plugin Description | `Ultiwrite connects Antigravity to an OAuth 2.1 investigative intelligence MCP server with 16 tools, 5 inline MCP Apps UI workspaces, 6 workflow prompts, zero-PII longitudinal merchant cohort benchmarks, raw binary PDF forensics, evidence genealogy, independent AI-claim auditing, and digest-bound institutional deliverables (commercial-lines-only insurance supplements; personal lines hard-blocked).` |
+| Plugin Description | `Ultiwrite connects Antigravity to an OAuth 2.1 investigative intelligence MCP server with 18 tools, 6 inline MCP Apps UI workspaces, 8 workflow prompts, zero-PII longitudinal merchant cohort benchmarks, raw binary PDF forensics, evidence genealogy, independent AI-claim auditing, and digest-bound institutional deliverables (commercial-lines-only insurance supplements; personal lines hard-blocked).` |
 | Documentation URL | `https://dwsoffshorepartners.com/docs/mcp` |
 | Plugin Commitments checkbox | **Must be checked and submitted by authorized founder/representative.** |
 

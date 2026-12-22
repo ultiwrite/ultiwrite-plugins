@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ultiwrite",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Longitudinal merchant corpus, raw binary PDF forensics, contradiction discovery, and independent AI-claim auditing over OAuth 2.1 MCP with 5 inline MCP Apps.",
   "author": {
     "name": "DWS Offshore Fund",

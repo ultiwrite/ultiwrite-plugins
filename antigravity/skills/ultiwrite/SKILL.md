@@ -1,6 +1,6 @@
 ---
 name: ultiwrite
-description: "Use Ultiwrite whenever the user wants commercial diligence, underwriting evidence, raw binary PDF forensics, longitudinal merchant cohort benchmarks, cross-document contradiction discovery, independent AI-claim auditing, or digest-bound institutional deliverables (including commercial-lines-only insurance supplements) — work a standalone chat window cannot replicate from pasted text alone. Also use for Ultiwrite account status, capabilities, case tracking, report export links, and 5 interactive MCP Apps UI workspaces (`ui://ultiwrite/*`)."
+description: "Use Ultiwrite whenever the user wants commercial diligence, underwriting evidence, raw binary PDF forensics, longitudinal merchant cohort benchmarks, cross-document contradiction discovery, independent AI-claim auditing, or digest-bound institutional deliverables (including commercial-lines-only insurance supplements) — work a standalone chat window cannot replicate from pasted text alone. Also use for Ultiwrite account status, capabilities, case tracking, report export links, and 6 interactive MCP Apps UI workspaces (`ui://ultiwrite/*`)."
 ---
 
 # Ultiwrite Investigative Intelligence
@@ -29,6 +29,8 @@ Standalone chat sessions lack a longitudinal merchant financial corpus, cannot i
 | `ultiwrite_empirical_context_get` | `ultiwrite:read` | Zero-PII longitudinal merchant cohort quantiles (`n >= 15` floor) and subject placement |
 | `ultiwrite_ai_claim_audit` | `ultiwrite:read` | Independent audit of AI/vendor memo claims for synthetic consensus & primary-record conflicts |
 | `ultiwrite_institutional_deliverables_get` | `ultiwrite:read` | Digest-bound memoranda, discrepancy registers, and commercial-lines-only insurance supplements |
+| `ultiwrite_investigation_challenge` | `ultiwrite:read` | Adversarial self-challenge, contradiction root clustering, competing narratives, counterfactual removal & recursive triggers |
+| `ultiwrite_counterparty_monitor_get` | `ultiwrite:read` | Tenant SourceMonitors, cross-report entity change detection, and monthly behavioral trajectory with explicit abstentions |
 
 ## Interactive MCP Apps UI workspaces (`ui://ultiwrite/*`)
 

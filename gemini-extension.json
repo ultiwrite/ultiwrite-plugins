@@ -1,7 +1,7 @@
 {
   "name": "ultiwrite",
-  "version": "0.13.0",
-  "description": "Beyond chat-window summaries: 16 OAuth 2.1 investigative intelligence tools, PDF forensics, empirical benchmarks, and AI-claim auditing.",
+  "version": "0.14.0",
+  "description": "Beyond chat-window summaries: 18 OAuth 2.1 investigative intelligence tools, PDF forensics, empirical benchmarks, and AI-claim auditing.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "ultiwrite": {

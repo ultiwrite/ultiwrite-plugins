@@ -1,0 +1,3 @@
+fdf7afbc45070aec9f8ea14f465f5176c5c2fcfde34c318c846204d6ad2d1189  ultiwrite-vscode-0.14.0.vsix
+b9d05eb8287847947299b3f855b2bcb202221373f1640181c6d46ce847a85ab5  ultiwrite-m365-source-0.14.0.zip
+f67f95f6d4718830739be33387f948b95c1712e9cf361aacf83a2c428ea72cce  ultiwrite-copilot-plugin-0.14.0.zip

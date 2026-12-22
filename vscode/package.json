@@ -1,8 +1,8 @@
 {
   "name": "ultiwrite",
   "displayName": "Ultiwrite — Asymmetric Diligence",
-  "description": "Beyond chat-window summaries. Connect Copilot to Ultiwrite for 16 OAuth 2.1 tools, PDF forensics, empirical benchmarks, AI-claim auditing, and saved reports.",
-  "version": "0.13.0",
+  "description": "Beyond chat-window summaries. Connect Copilot to Ultiwrite for 18 OAuth 2.1 tools, PDF forensics, empirical benchmarks, AI-claim auditing, and saved reports.",
+  "version": "0.14.0",
   "publisher": "ultiwrite",
   "license": "MIT",
   "repository": {
@@ -169,7 +169,12 @@
     "@types/node": "22.18.6",
     "@types/vscode": "1.102.0",
     "@vscode/test-electron": "3.1.0",
-    "@vscode/vsce": "4.1.0",
+    "@vscode/vsce": "4.1.1",
     "typescript": "5.9.3"
+  },
+  "overrides": {
+    "minimatch": "11.0.21",
+    "parse5": "8.1.1",
+    "semver": "7.8.6"
   }
 }

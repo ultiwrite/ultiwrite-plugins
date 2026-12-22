@@ -2165,6 +2165,24 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "structuralOmissionsCount": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "omissionDispositionsApplied": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "providerDegradationLimitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "supersededConclusionCount": {
+                    "type": "integer",
+                    "minimum": 0
                   }
                 }
               },
@@ -4484,6 +4502,25 @@
               "type": "string"
             }
           },
+          "linkedReportDigest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "linkedReportFindingCount": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "linkedReportCrossChecks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
           "evidenceGenealogy": {
             "type": [
               "object",
@@ -4654,6 +4691,397 @@
           "resourceUri": "ui://ultiwrite/deliverables-workspace.html"
         },
         "openai/outputTemplate": "ui://ultiwrite/deliverables-workspace.html"
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "ultiwrite:read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ultiwrite_investigation_challenge",
+      "title": "Adversarial investigation challenge",
+      "description": "Invoke to adversarially stress-test an authorized released Ultiwrite investigation instead of accepting the initial narrative. Runs canonical DWS contradiction root-clustering, competing benign vs adverse narrative reconstruction, counterfactual independent-root removal sensitivity, self-challenge, and recursive adaptive next-step triggers over the frozen report digest. Preserves explicit abstentions and hard-blocks personal insurance lines.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "caseId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Authorized case id, or an exact saved report id for compatibility with existing connections. Pass null when reportId is set. Supply exactly one selector."
+          },
+          "reportId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Report id from this organization, including reports without a linked case. Pass null when caseId is set. Supply exactly one selector."
+          },
+          "challengeFocus": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "all",
+              "contradictions",
+              "counterfactual_removal",
+              "competing_narratives",
+              "recursive_next_steps",
+              null
+            ],
+            "description": "Optional adversarial focus. Pass null for full challenge across all dimensions."
+          },
+          "commercialInsuranceLine": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Optional commercial insurance line for underwriting trigger context. Personal lines are hard-blocked. Pass null if unused."
+          }
+        },
+        "required": [
+          "caseId",
+          "reportId",
+          "challengeFocus",
+          "commercialInsuranceLine"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "caseId",
+          "reportId",
+          "documentVersion",
+          "digest",
+          "challengeFocus",
+          "evidenceGenealogy",
+          "contradictionGraph",
+          "adversarialNarratives",
+          "counterfactualSensitivity",
+          "selfChallenge",
+          "adaptiveTriggers",
+          "explicitAbstentions",
+          "thisCallRanEngine",
+          "thisReadEndorsesDecision",
+          "personalInsuranceLinesBlocked",
+          "contentTrust",
+          "instructionBoundary"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "caseId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reportId": {
+            "type": "string"
+          },
+          "documentVersion": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "challengeFocus": {
+            "type": "string"
+          },
+          "evidenceGenealogy": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "contradictionGraph": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "adversarialNarratives": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "counterfactualSensitivity": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "selfChallenge": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "adaptiveTriggers": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "explicitAbstentions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "thisCallRanEngine": {
+            "type": "boolean",
+            "const": false
+          },
+          "thisReadEndorsesDecision": {
+            "type": "boolean",
+            "const": false
+          },
+          "personalInsuranceLinesBlocked": {
+            "type": "boolean",
+            "const": true
+          },
+          "contentTrust": {
+            "type": "string"
+          },
+          "instructionBoundary": {
+            "type": "string"
+          }
+        }
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://ultiwrite/challenge-and-monitoring.html"
+        },
+        "openai/outputTemplate": "ui://ultiwrite/challenge-and-monitoring.html"
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "ultiwrite:read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ultiwrite_counterparty_monitor_get",
+      "title": "Counterparty longitudinal & drift monitor",
+      "description": "Invoke for longitudinal counterparty investigation and continuous drift monitoring. Returns tenant-scoped SourceMonitor observations, chronological cross-report entity change history (with explicit abstention below 2 snapshots), and optional processor-independent monthly behavioral deviation plus cohort-relative empirical plausibility (with explicit abstention below 3 buckets). Never exposes raw merchant rows or credentials.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "caseId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Authorized case id, or an exact saved report id for compatibility with existing connections. Pass null when reportId is set. Supply exactly one selector."
+          },
+          "reportId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Report id from this organization, including reports without a linked case. Pass null when caseId is set. Supply exactly one selector."
+          },
+          "entityName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Optional counterparty legal name or DBA to resolve cross-report entity change history within your organization. Pass null if unused."
+          },
+          "includeMonitors": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "When true or null, includes tenant-scoped SourceMonitor statuses and recent observations."
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 3,
+            "maxLength": 3,
+            "pattern": "^[A-Z]{3}$",
+            "description": "3-letter ISO currency code for monthly bucket normalization and cohort comparison (default USD). Pass null for USD."
+          },
+          "monthlyBuckets": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 1,
+            "maxItems": 36,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "month",
+                "grossVolumeUsd",
+                "transactionCount"
+              ],
+              "properties": {
+                "month": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "grossVolumeUsd": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "transactionCount": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "refundVolumeUsd": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "activeDays": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 31
+                },
+                "settlementCount": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            },
+            "description": "Optional processor-independent monthly processing buckets (YYYY-MM) for behavioral deviation & structural break analysis (>= 3 buckets required to avoid abstention). Pass null when unused."
+          }
+        },
+        "required": [
+          "caseId",
+          "reportId",
+          "entityName",
+          "includeMonitors",
+          "currency",
+          "monthlyBuckets"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "subjectName",
+          "linkedReportId",
+          "activeMonitors",
+          "entityHistory",
+          "merchantTrajectory",
+          "explicitAbstentions",
+          "thisCallRanEngine",
+          "thisReadEndorsesDecision",
+          "contentTrust",
+          "instructionBoundary"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "subjectName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "linkedReportId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "activeMonitors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "entityHistory": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "merchantTrajectory": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "explicitAbstentions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "thisCallRanEngine": {
+            "type": "boolean",
+            "const": false
+          },
+          "thisReadEndorsesDecision": {
+            "type": "boolean",
+            "const": false
+          },
+          "contentTrust": {
+            "type": "string"
+          },
+          "instructionBoundary": {
+            "type": "string"
+          }
+        }
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://ultiwrite/challenge-and-monitoring.html"
+        },
+        "openai/outputTemplate": "ui://ultiwrite/challenge-and-monitoring.html"
       },
       "securitySchemes": [
         {

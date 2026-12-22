@@ -3,7 +3,7 @@
   "name": "ultiwrite",
   "displayName": "Ultiwrite",
   "description": "Longitudinal merchant corpus, raw binary PDF forensics, contradiction discovery, and independent AI-claim auditing over OAuth 2.1 MCP with 5 inline MCP Apps.",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Show my connected Ultiwrite account, capabilities, and why a chat model alone cannot run this investigation.",

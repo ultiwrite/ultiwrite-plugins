@@ -14,7 +14,7 @@ Version 0.9.0. This folder prepares a Grok Bot connector submission. It is not a
 | Terms | https://dwsoffshorepartners.com/terms |
 | Support | https://dwsoffshorepartners.com/contact |
 | Docs | https://dwsoffshorepartners.com/docs/mcp |
-| Repository | https://github.com/dennis430/ultiwrite-plugins |
+| Repository | https://github.com/ultiwrite/ultiwrite-plugins |
 
 Companion notes:
 
@@ -26,7 +26,7 @@ Companion notes:
 
 Consumer Grok is a different product surface and was marked coming soon on the earlier form. Grok Build is the app-building environment, not this connector host. Do not describe either as a completed Ultiwrite plugin test.
 
-Repository status: the public thin source is https://github.com/dennis430/ultiwrite-plugins. It was not submitted to a plugin marketplace or directory. Cursor, Claude, ChatGPT, and Grok Bot host installation is not claimed from this package alone. The production MCP endpoint is independent of marketplace review.
+Repository status: the public thin source is https://github.com/ultiwrite/ultiwrite-plugins. It was not submitted to a plugin marketplace or directory. Cursor, Claude, ChatGPT, and Grok Bot host installation is not claimed from this package alone. The production MCP endpoint is independent of marketplace review.
 
 ## Accounts, permissions and feature controls
 

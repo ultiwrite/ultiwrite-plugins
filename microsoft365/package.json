@@ -1,6 +1,6 @@
 {
   "name": "ultiwrite-microsoft365-agent-source",
-  "version": "0.1.1",
+  "version": "0.13.0",
   "private": true,
   "type": "module",
   "description": "Source and tenant provisioning for the Ultiwrite Microsoft 365 Copilot declarative agent",

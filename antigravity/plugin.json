@@ -2,24 +2,32 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "ultiwrite",
   "displayName": "Ultiwrite",
-  "description": "Ultiwrite asymmetric diligence and investigative intelligence with account connection and five workflows.",
-  "version": "0.10.0",
-  "license": "MIT",
+  "description": "Longitudinal merchant corpus, raw binary PDF forensics, contradiction discovery, and independent AI-claim auditing over OAuth 2.1 MCP with 5 inline MCP Apps.",
+  "version": "0.13.0",
   "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Show my connected Ultiwrite account, capabilities, and why a chat model alone cannot run this investigation.",
+    "Benchmark a merchant's monthly volume and refund rate against Ultiwrite's empirical cohort (n >= 15 floor).",
+    "Audit the claims in this AI-generated diligence memo for synthetic consensus and primary-record conflicts."
+  ],
   "author": {
     "name": "DWS Offshore Fund",
     "email": "nick@ultiwrite.co",
     "url": "https://dwsoffshorepartners.com"
   },
-  "homepage": "https://dwsoffshorepartners.com",
-  "repository": "https://github.com/dennis430/ultiwrite-plugins",
+  "homepage": "https://dwsoffshorepartners.com/docs/mcp",
+  "repository": "https://github.com/ultiwrite/ultiwrite-plugins",
+  "license": "MIT",
   "keywords": [
     "asymmetric-diligence",
     "commercial-evidence",
     "due-diligence",
-    "mcp"
-  ],
-  "skills": [
-    "skills/ultiwrite"
+    "document-forensics",
+    "underwriting",
+    "empirical-benchmarks",
+    "ai-verification",
+    "commercial-insurance",
+    "mcp",
+    "mcp-apps"
   ]
 }

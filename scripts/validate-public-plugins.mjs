@@ -10,7 +10,7 @@ const errors = []
 const fail = message => errors.push(message)
 const MCP_URL = 'https://mcp.dwsoffshorepartners.com/mcp'
 const CHATGPT_MCP_URL = 'https://mcp.dwsoffshorepartners.com/mcp'
-const CONNECTOR_VERSION = '0.12.0'
+const CONNECTOR_VERSION = '0.13.0'
 const CONNECTOR_CONTACT = 'nick@ultiwrite.co'
 const CONNECTOR_REPOSITORY = 'https://github.com/ultiwrite/ultiwrite-plugins'
 // Claude uses the same server through its clean host, matching its directory connector listing.
@@ -43,7 +43,7 @@ const allowedTop = new Set([
   'distribution', 'docs', 'GEMINI.md', 'gemini-extension.json', 'glama.json', 'VERIFY.cmd', 'VERIFY.sh',
   '.cursor-plugin', '.claude-plugin', 'README.md', 'LICENSE', 'NOTICE',
   'INSTALL.md', 'server.draft.json', '.gitignore', 'RELEASE_MANIFEST.json',
-  'release', 'AGENTS.md', 'POSITIONING.md', 'evals', 'hosts', 'antigravity', 'server.json', '.gitattributes',
+  'release', 'AGENTS.md', 'POSITIONING.md', 'evals', 'hosts', 'antigravity', '.antigravity-plugin', 'mcp_config.json', 'server.json', '.gitattributes',
   // The public distribution also hosts the existing customer API documentation.
   '.mintignore', 'docs.json', 'reference.css', 'index.mdx', 'quickstart.mdx', 'api-contract.mdx', 'api-keys.mdx', 'api-reference', 'partner-api',
 ])
@@ -207,8 +207,7 @@ if (!claudeFiles.includes('claude/LICENSE')) fail('claude plugin LICENSE missing
 const claudeReadme = readFileSync(join(root, 'claude/README.md'), 'utf8').replace(/```[\s\S]*?```/g, ' ')
 if (claudeReadme.split(/\s+/).filter(Boolean).length < 40) fail('claude README must have at least 40 words outside code blocks')
 if (!/^## Privacy/m.test(claudeReadme)) fail('claude README must disclose data handling under ## Privacy')
-const TOOL_NAMES = ['ultiwrite_account_get', 'ultiwrite_capabilities_get', 'ultiwrite_cases_list', 'ultiwrite_case_status', 'ultiwrite_case_disposition_set',
-  'ultiwrite_coherence_get', 'ultiwrite_findings_get', 'ultiwrite_report_export', 'ultiwrite_evidence_submit']
+const TOOL_NAMES = ["ultiwrite_account_get","ultiwrite_capabilities_get","ultiwrite_cases_list","ultiwrite_case_status","ultiwrite_case_disposition_set","ultiwrite_coherence_get","ultiwrite_findings_get","ultiwrite_report_export","ultiwrite_evidence_submit","ultiwrite_diligence_products_list","ultiwrite_diligence_runs_list","ultiwrite_diligence_run_get","ultiwrite_diligence_run_create","ultiwrite_empirical_context_get","ultiwrite_ai_claim_audit","ultiwrite_institutional_deliverables_get"]
 const EXPECTED_SKILLS = {
   chatgpt: ['ultiwrite-read', 'connect-account', 'submit-evidence', 'read-report', 'follow-up', 'case-disposition'],
   claude: ['ultiwrite', 'connect-account', 'submit-evidence', 'read-report', 'follow-up', 'case-disposition'],
@@ -295,7 +294,7 @@ const agy = readJson('antigravity/plugin.json')
 if (agy) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(agy.name ?? '')) fail('antigravity name must be kebab-case')
   for (const field of ['displayName', 'description', 'version', 'logo']) if (!agy[field]) fail(`antigravity ${field} required for Marketplace`)
-  if (agy.version !== '0.10.0' || agy.logo !== 'assets/logo.png') fail('antigravity identity')
+  if (agy.version !== '0.13.0' || agy.logo !== 'assets/logo.png') fail('antigravity identity')
   if (agy.author?.name !== 'DWS Offshore Fund') fail('antigravity author')
 }
 const agyMcp = readJson('antigravity/mcp_config.json')
@@ -311,9 +310,9 @@ if (registry) {
   if (registry.name !== 'io.github.dennis430/ultiwrite') fail('registry name')
   if (typeof registry.description !== 'string' || registry.description.length < 1 || registry.description.length > 100) fail('registry description must be 1-100 chars')
   if (registry.description.includes('NOT PUBLISHED')) fail('registry description must not contain draft marker')
-  if (registry.version !== '0.10.0') fail('registry version')
+  if (registry.version !== '0.13.0') fail('registry version')
   if (registry.remotes?.[0]?.type !== 'streamable-http' || registry.remotes?.[0]?.url !== MCP_URL) fail('registry remote')
-  if (registry.repository?.url !== 'https://github.com/dennis430/ultiwrite-plugins' || registry.repository?.source !== 'github') fail('registry repository')
+  if (registry.repository?.url !== 'https://github.com/ultiwrite/ultiwrite-plugins' || registry.repository?.source !== 'github') fail('registry repository')
 }
 
 // The submission inventory describes prepared source, not provider acceptance.

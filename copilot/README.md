@@ -18,7 +18,7 @@ For VS Code's agent-plugin interface, use **Agent Customizations → Plugins →
 After an authorized merge to the public default branch, install through the repository's Copilot marketplace:
 
 ```bash
-copilot plugin marketplace add dennis430/ultiwrite-plugins
+copilot plugin marketplace add ultiwrite/ultiwrite-plugins
 copilot plugin install ultiwrite@ultiwrite-copilot
 ```
 

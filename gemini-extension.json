@@ -1,11 +1,11 @@
 {
   "name": "ultiwrite",
-  "version": "0.1.0",
-  "description": "Asymmetric diligence and investigative intelligence beyond the supplied evidence.",
+  "version": "0.13.0",
+  "description": "Beyond chat-window summaries: 16 OAuth 2.1 investigative intelligence tools, PDF forensics, empirical benchmarks, and AI-claim auditing.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "ultiwrite": {
-      "httpUrl": "https://dwsoffshorepartners.com/api/integrations/ultiwrite/mcp"
+      "httpUrl": "https://mcp.dwsoffshorepartners.com/mcp"
     }
   }
 }

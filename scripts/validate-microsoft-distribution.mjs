@@ -6,7 +6,7 @@ import { resolve } from 'node:path'
 
 const root = resolve(process.argv[2] ?? '.')
 const read = file => JSON.parse(readFileSync(resolve(root, file), 'utf8'))
-const endpoint = 'https://dwsoffshorepartners.com/api/integrations/ultiwrite/mcp'
+const endpoint = 'https://mcp.dwsoffshorepartners.com/mcp'
 const plugin = read('copilot/plugin.json')
 const mcp = read('copilot/mcp.json')
 const market = read('.github/plugin/marketplace.json')

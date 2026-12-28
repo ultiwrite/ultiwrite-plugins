@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "isolated-defensive-regression",
+  "network": "loopback-or-offline-only",
+  "customerData": "forbidden",
+  "liveCredentials": "forbidden",
+  "productionEndpointsRequired": false,
+  "allowedOrigins": [
+    "http://127.0.0.1",
+    "http://localhost"
+  ],
+  "canonicalPublicMcp": "https://mcp.dwsoffshorepartners.com/mcp",
+  "notes": "This file is test configuration only. It does not authorize live host acceptance, production calls, or credential use."
+}

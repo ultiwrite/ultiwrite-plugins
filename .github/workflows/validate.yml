@@ -18,6 +18,8 @@ jobs:
           package-manager-cache: false
       - name: Structural and secret checks
         run: node scripts/validate-public-plugins.mjs
+      - name: Defensive security regression checks
+        run: node --test scripts/test/aegis-defensive.test.mjs scripts/test/registry-domain.test.mjs
       - name: Release packaging regression checks
         run: node --test scripts/test/release.test.mjs
       - name: Release archive and source parity

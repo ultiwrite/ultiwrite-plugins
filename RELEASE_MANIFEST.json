@@ -82,7 +82,7 @@
     },
     {
       "path": ".github/workflows/validate.yml",
-      "sha256": "656115bd3aef4517977ef5adfde12555b306719a1c5a4a9d30202e225468e2fb"
+      "sha256": "d0e5477a058c0f1041a9177d91ff72270ad2cd595996d9b9f8cc31212ce628db"
     },
     {
       "path": ".gitignore",
@@ -826,7 +826,7 @@
     },
     {
       "path": "distribution/tests/generation.test.mjs",
-      "sha256": "d394581875ebb001be923862715e2f39d706fe8e45721365a94084501860dfb1"
+      "sha256": "b589a7cb6cff133f42663967cfa9df8fdf5e0f36063ca29fddd3a3940da5df3e"
     },
     {
       "path": "distribution/tests/make.test.mjs",
@@ -851,6 +851,34 @@
     {
       "path": "docs/SECURITY_DEPENDENCY_AUDIT_20261222.md",
       "sha256": "3f912611ecbbce304d4010dc4d037891758a95749be8dfeaaf93c77c8c99f123"
+    },
+    {
+      "path": "docs/aegis/CONTROL_INVENTORY.md",
+      "sha256": "7086670ac24e15517a77badf42943bdbb9217477f1ab617410a30c518b1c33d3"
+    },
+    {
+      "path": "docs/aegis/INCIDENT_RESPONSE.md",
+      "sha256": "210c5da18ecda6b89c069c306caf07347956d3173d20487758de3d1efea047e3"
+    },
+    {
+      "path": "docs/aegis/README.md",
+      "sha256": "33e1f23bba948c9108c8e64228764fdbf2e16f58c83df62fc0eb35a73558ec05"
+    },
+    {
+      "path": "docs/aegis/SBOM.json",
+      "sha256": "f6ea30dc9798aa6c86273b6bfcb775f2ced705cb0551649550d48acae854aea8"
+    },
+    {
+      "path": "docs/aegis/VERIFICATION.md",
+      "sha256": "f4157f88efdf2268eaa223ab7b035d02b6909edc2d08d0f4d8a09c1f6131cc29"
+    },
+    {
+      "path": "docs/aegis/YELLOW_PROPOSALS.md",
+      "sha256": "a169b992201d17e98f0a45f3b0112b9ed14bfd962770cbd426d5727ae32fc670"
+    },
+    {
+      "path": "docs/aegis/security-event-schema.json",
+      "sha256": "ff82acafaff20146730832cdec41db713851ee0274ec2a116c4639856592ed53"
     },
     {
       "path": "docs/handoffs/CODEX_PUBLIC_POSITIONING_2026-11-01.md",
@@ -947,6 +975,14 @@
     {
       "path": "evals/reviewer-fixtures/README.md",
       "sha256": "a4679b1e50efe8993e8f65be9235af1eb87eb2d26feb4c15a5dfa46c4e580384"
+    },
+    {
+      "path": "evals/reviewer-fixtures/aegis-synthetic-orgs.json",
+      "sha256": "f4c001da8ec81eedcfbffb2aa5031c0f480186e43e87812fd03b305b7d3976bc"
+    },
+    {
+      "path": "evals/reviewer-fixtures/aegis-untrusted-evidence.txt",
+      "sha256": "469bc9b06292a1ce7aa9e1b6802e786c0d0da73153fc93d939b3fd1a1160bec6"
     },
     {
       "path": "evals/reviewer-fixtures/operating-ledger.csv",
@@ -1298,7 +1334,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "a9a4f79bc429b2a30d4c69223ac9febe7ac4d8367aace5e7b35d4b4eab54498e"
+      "sha256": "286c0da945dbeae1e83ae74349647cd68f57f1a5e4e88e02ba3277d46a5e24ab"
     },
     {
       "path": "partner-api/authentication.mdx",
@@ -1729,6 +1765,10 @@
       "sha256": "707d10a0c06739febc9936c64db261c15698dc4b2813c44a4a91e7457d77b493"
     },
     {
+      "path": "scripts/generate-internal-sbom.mjs",
+      "sha256": "91f1db24d5dc602d7675bfb386bce084594d9439058f46a4f89aa42f5071effb"
+    },
+    {
       "path": "scripts/pack-distribution.py",
       "sha256": "ff9e66fe36a9f90fc0ec960fe3ee84996a7b6b5dd08d743570838b559db16d55"
     },
@@ -1743,6 +1783,14 @@
     {
       "path": "scripts/publish-cli.mjs",
       "sha256": "bb779eeaf6a8633a7febdb7e09cdf5f9fd9055ac2a2e4d90cae8b32d7ae4b6bc"
+    },
+    {
+      "path": "scripts/test/aegis-defensive.test.mjs",
+      "sha256": "0fb0f483ccbfc97706896642d55c581528690edc778d28de87638007826a6f54"
+    },
+    {
+      "path": "scripts/test/aegis-isolated-config.json",
+      "sha256": "458363676c5fd0907ade61c29ae229b63af9b4e0c54c04922394f19452961c3d"
     },
     {
       "path": "scripts/test/registry-domain.test.mjs",

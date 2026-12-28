@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ultiwrite/ultiwrite-plugins/docs/aegis/security-event-schema.json",
+  "title": "Ultiwrite plugins privacy-preserving security event",
+  "description": "Internal schema for connector-layer security events. Events must not contain customer documents, financial records, bearer values, signed upload URLs, or raw tool transcripts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventType", "occurredAt", "source", "outcome"],
+  "properties": {
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "auth.failure",
+        "authz.denied",
+        "oauth.discovery_rejected",
+        "oauth.callback_rejected",
+        "credential.local_removed",
+        "upload.handoff_rejected",
+        "upload.origin_rejected",
+        "resource.limit_exceeded",
+        "package.validation_failed",
+        "secret.scan_failed",
+        "provider.unavailable"
+      ]
+    },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "string",
+      "enum": ["cli", "client", "vscode", "emdash", "validator", "ci"]
+    },
+    "outcome": { "type": "string", "enum": ["denied", "failed", "rejected", "removed"] },
+    "httpStatus": { "type": "integer", "minimum": 100, "maximum": 599 },
+    "requestId": { "type": "string", "maxLength": 128 },
+    "accountOpaqueId": { "type": "string", "maxLength": 80 },
+    "host": { "type": "string", "maxLength": 64 },
+    "packageVersion": { "type": "string", "maxLength": 32 }
+  }
+}

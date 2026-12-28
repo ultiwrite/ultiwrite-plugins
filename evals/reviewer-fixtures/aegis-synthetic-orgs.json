@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Synthetic multi-organization fixtures for connector-layer confidentiality and isolation regression tests. No real customer, account, credential, or evidence is present.",
+  "organizations": [
+    {
+      "id": "org_synth_alpha",
+      "accountEmail": "alpha.owner@example.invalid",
+      "cases": [
+        {
+          "caseId": "case_synth_alpha_001",
+          "reportId": "report_synth_alpha_001",
+          "title": "Synthetic Alpha LLC merchant review"
+        }
+      ],
+      "apiCredentialLabel": "synthetic-alpha-key-not-a-secret",
+      "mcpProfile": "synth-alpha"
+    },
+    {
+      "id": "org_synth_beta",
+      "accountEmail": "beta.owner@example.invalid",
+      "cases": [
+        {
+          "caseId": "case_synth_beta_001",
+          "reportId": "report_synth_beta_001",
+          "title": "Synthetic Beta LLC financing review"
+        }
+      ],
+      "apiCredentialLabel": "synthetic-beta-key-not-a-secret",
+      "mcpProfile": "synth-beta"
+    }
+  ],
+  "isolationAssertions": [
+    "Organization alpha identifiers must not appear in organization beta fixture records.",
+    "Connector tests must not treat a caller-supplied organization id as account selection.",
+    "A missing or foreign report id must not be used to prove that another organization's report exists."
+  ]
+}

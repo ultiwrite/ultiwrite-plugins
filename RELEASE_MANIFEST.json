@@ -814,7 +814,7 @@
     },
     {
       "path": "distribution/tests/adapters.test.cjs",
-      "sha256": "201592ab4eacce42663f2b9746f59f2c95c1963d2b97f82073cf232388333c1a"
+      "sha256": "e2d5667f367f2ad32b7d7cdf42c5c7d05b7f46bfab7da7f44027b87b764e8a6e"
     },
     {
       "path": "distribution/tests/certification.test.mjs",
@@ -826,7 +826,7 @@
     },
     {
       "path": "distribution/tests/generation.test.mjs",
-      "sha256": "ba5e9093d6f250f439c381420838ff251396c26102a93c954875479d4f8ccc1b"
+      "sha256": "bbc9852311e4ab85df2ac3eee821faca92103d49c1ce73d0b0aa6257f9c54d2d"
     },
     {
       "path": "distribution/tests/make.test.mjs",

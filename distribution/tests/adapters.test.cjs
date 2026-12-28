@@ -3,7 +3,7 @@ const root=path.join(__dirname,'..');
 function zapier(fetch) {
   const mod={exports:{}};
   const modules={
-    'zapier-platform-core':{version:'19.3.0'},
+    'zapier-platform-core':{version:'19.4.0'},
     './package.json':require('../adapters/zapier/package.json'),
     './partner-client.cjs':require('../lib/partner-client.cjs'),
   };

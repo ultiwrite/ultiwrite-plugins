@@ -28,7 +28,7 @@ test('Zapier action bundle includes the pinned native toolchain, shared contract
   assert.equal(p.main,'index.js');
   assert.equal(p.version,'0.1.3');
   assert.match(await text('zapier/index.js'), /module\.exports/);
-  assert.equal(p.dependencies['zapier-platform-core'],'19.3.0');
+  assert.equal(p.dependencies['zapier-platform-core'],'19.4.0');
   assert.equal(p.devDependencies['zapier-platform-cli'],p.dependencies['zapier-platform-core']);
   const lock=await json('zapier/package-lock.json');
   assert.equal(lock.version,p.version);

@@ -9,7 +9,7 @@ A general-purpose LLM can summarize the text inside a PDF. **Ultiwrite finds wha
 
 Standalone chat sessions lack a longitudinal merchant financial corpus, cannot inspect raw binary PDF object/revision internals beyond extracted text, collapse recycled web links poorly into fake consensus, stop at what the user remembered to paste, and leave an ephemeral transcript instead of a digest-bound institutional record. Ultiwrite is the analytical engine; Antigravity is its interface.
 
-## Available tools (16)
+## Available tools (19)
 
 | Tool | Scope | Purpose |
 | --- | --- | --- |
@@ -31,6 +31,9 @@ Standalone chat sessions lack a longitudinal merchant financial corpus, cannot i
 | `ultiwrite_institutional_deliverables_get` | `ultiwrite:read` | Digest-bound memoranda, discrepancy registers, and commercial-lines-only insurance supplements |
 | `ultiwrite_investigation_challenge` | `ultiwrite:read` | Adversarial self-challenge, contradiction root clustering, competing narratives, counterfactual removal & recursive triggers |
 | `ultiwrite_counterparty_monitor_get` | `ultiwrite:read` | Tenant SourceMonitors, cross-report entity change detection, and monthly behavioral trajectory with explicit abstentions |
+| `ultiwrite_investigation_plan` | `ultiwrite:read` | Scope, price (| `ultiwrite_counterparty_monitor_get` | `ultiwrite:read` | Tenant SourceMonitors, cross-report entity change detection, and monthly behavioral trajectory with explicit abstentions |
+99/$399/$699 + | `ultiwrite_counterparty_monitor_get` | `ultiwrite:read` | Tenant SourceMonitors, cross-report entity change detection, and monthly behavioral trajectory with explicit abstentions |
+49 Forensics), and verify feasibility for any investigation objective before spend |
 
 ## Interactive MCP Apps UI workspaces (`ui://ultiwrite/*`)
 
@@ -39,6 +42,7 @@ Standalone chat sessions lack a longitudinal merchant financial corpus, cannot i
 - `ui://ultiwrite/claim-audit-viewer.html` — independent AI-claim verdict breakdown & evidence genealogy
 - `ui://ultiwrite/deliverables-workspace.html` — institutional deliverables and commercial-lines insurance supplements
 - `ui://ultiwrite/capabilities-intake.html` — intake router, limits, and authenticated commercial paths
+- `ui://ultiwrite/challenge-and-monitoring.html` — adversarial challenge, contradiction clusters, and longitudinal drift monitor
 
 ## Boundaries
 

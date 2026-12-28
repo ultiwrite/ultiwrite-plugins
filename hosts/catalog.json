@@ -23,7 +23,7 @@
     "2025-03-26",
     "2024-11-05"
   ],
-  "toolsSha256": "f62eda16f032c6f483ee70db95555d341277d81d3dd5a844ece7da3344332649",
+  "toolsSha256": "050c81586da1a4ec0593985353493d620fc1b0e422d8356e477e15790524e297",
   "tools": [
     {
       "name": "ultiwrite_account_get",
@@ -72,7 +72,7 @@
     {
       "name": "ultiwrite_capabilities_get",
       "title": "Explore Ultiwrite investigations",
-      "description": "Use when the user asks what Ultiwrite can do that a standalone chat window (Claude/ChatGPT) cannot: 790,000+ longitudinal merchant financial records, binary PDF forensics, cross-source evidence genealogy, independent AI-claim auditing, outward registry acquisition, and immutable institutional deliverables. Returns supported inputs, interactive MCP Apps UI surfaces, prompts, current accountStatus (scopes, usage, paid credits and complimentary availability), and the saved-analysis/report workflow. This read does not submit evidence, create an account or start an analysis.",
+      "description": "Use when the user asks what Ultiwrite can investigate, whether their documents fit, how to start or how to retrieve results. Ultiwrite is an asymmetric diligence engine: ordinary evidence can open a wider investigation across financial and operating patterns, business identity, document integrity, companies, people, assets, relationships and relevant external context. Commercial Diligence applications include operating companies, acquisitions, financings, property or asset transactions, counterparties and portfolios, including residual or ISO books. Returns supported inputs, interactive MCP Apps UI surfaces, prompts, current accountStatus (scopes, usage, paid credits and complimentary availability), and the saved-analysis/report workflow. This read does not submit evidence, create an account or start an analysis. A general definition of diligence alone does not require this tool.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3371,6 +3371,22 @@
             ],
             "description": "Optional decision perspective for new attachments. Pass null for continuation or inference. The same evidence package resumes its saved purpose."
           },
+          "decisionQuestion": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000,
+            "description": "Optional customer decision question or objective to answer on Page 1 of the report (for example, whether to approve requested volume and reserve terms). Pass null if unused or on continuation."
+          },
+          "merchantName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "description": "Optional business or subject name when known. Pass null to infer from submitted documents."
+          },
           "documentForensics": {
             "type": [
               "boolean",
@@ -3397,6 +3413,8 @@
         "required": [
           "files",
           "diligencePurpose",
+          "decisionQuestion",
+          "merchantName",
           "documentForensics",
           "caseId",
           "handoffId"
@@ -4267,7 +4285,7 @@
     {
       "name": "ultiwrite_ai_claim_audit",
       "title": "Independent AI claim verification",
-      "description": "Invoke this instead of asking a model to grade its own answer. Independently audits AI-generated memos (Claude, ChatGPT, Gemini), vendor narratives, or repeated web assertions against upstream evidence genealogy (collapsing syndicated copies, shared registries, and AI repetitions) and stated-confidence discipline. Returns structured verdicts (corroborated_independent, single_origin_or_synthetic_consensus, contradicted_by_primary_record, unsupported_no_primary_lineage, overstated_certainty) and highest-VOI verification actions.",
+      "description": "Invoke this instead of asking a model to grade its own answer. Independently audits AI-generated memos, vendor narratives, or repeated web assertions against upstream evidence genealogy (collapsing syndicated copies, shared registries, and AI repetitions) and stated-confidence discipline. Returns structured verdicts (corroborated_independent, single_origin_or_synthetic_consensus, contradicted_by_primary_record, unsupported_no_primary_lineage, overstated_certainty) and highest-VOI verification actions.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -5082,6 +5100,370 @@
           "resourceUri": "ui://ultiwrite/challenge-and-monitoring.html"
         },
         "openai/outputTemplate": "ui://ultiwrite/challenge-and-monitoring.html"
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "ultiwrite:read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ultiwrite_investigation_plan",
+      "title": "Plan investigation scope & price quote",
+      "description": "Invoke when the user wants to scope, price, or verify feasibility for an independent investigation before submitting evidence or authorizing spend. Translates any open-domain customer objective, entity identifier, AI claim, or file list into the appropriate Ultiwrite investigation mode (Targeted, Comprehensive, Document Forensics, Portfolio/Batch, Continuous, or Institutional) and inferred professional deliverable contract without boxing NOESIS into predefined templates, explains 5-state Document Forensics applicability, discloses material limitations and subject-ambiguity abstentions, and quotes exact authorized pricing ($199 P1, $399 P2, $699 P3, $149 Document Forensics add-on on P1/P2 or included in P3; new accounts receive 0 complimentary runs while retained prior complimentary or founder-issued credits remain honored). Read-only: never starts a job or charges the account.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "businessName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Optional business or counterparty name. Pass null if documents establish the subject."
+          },
+          "legalEntityName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Optional registered legal entity name. Pass null if unused."
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 240,
+            "description": "Optional website or email domain (e.g., acme.com). Pass null if unknown."
+          },
+          "ein": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "Optional business EIN (never SSN). Pass null if unknown."
+          },
+          "stateOrJurisdiction": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Optional operating state or country for entity disambiguation. Pass null if unknown."
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Optional operating city. Pass null if unknown."
+          },
+          "objectivePreset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "verify_business_identity",
+              "authenticate_documents",
+              "identify_financial_inconsistencies",
+              "verify_counterparty",
+              "reconstruct_financial_activity",
+              "investigate_discrepancy",
+              "evaluate_financing_decision",
+              "identify_undisclosed_relationships",
+              "verify_ai_narrative",
+              "investigate_changes_since_prior_review",
+              "comprehensive_investigation",
+              null
+            ],
+            "description": "Optional structured investigative objective. Pass null if using naturalLanguageObjective."
+          },
+          "naturalLanguageObjective": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Optional plain-language description of what needs to be established or investigated. Pass null if unused."
+          },
+          "requestedMode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "targeted",
+              "comprehensive",
+              "document_forensics",
+              "portfolio_batch",
+              "continuous_intelligence",
+              "institutional_access",
+              null
+            ],
+            "description": "Optional explicit investigation mode; leave null so Ultiwrite selects automatically."
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "commercial_financing",
+              "private_credit",
+              "insurance_underwriting",
+              "insurance_claims",
+              "merchant_acquiring",
+              "payment_processing",
+              "factoring",
+              "commercial_real_estate",
+              "equipment_financing",
+              "asset_based_lending",
+              "procurement",
+              "supplier_diligence",
+              "mergers_and_acquisitions",
+              "corporate_investigations",
+              "litigation_support",
+              "counterparty_intelligence",
+              "agentic_commerce",
+              "ai_output_verification",
+              null
+            ],
+            "description": "Optional loss-bearing industry context; does not restrict composable capabilities. Pass null if inferred."
+          },
+          "suppliedFileNames": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "description": "Optional names of documents the user plans to submit (metadata only, no file bytes). Pass null or [] if none."
+          },
+          "aiGeneratedClaimText": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "Optional AI-generated narrative or claim to verify against independent evidence. Pass null if unused."
+          },
+          "priorReportId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Optional prior Ultiwrite report ID for follow-up / delta investigation. Pass null if unused."
+          },
+          "batchSubjectCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Optional count of subjects for portfolio/batch investigation. Pass null for single subject."
+          },
+          "explicitDocumentForensics": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Optional explicit preference for binary document forensics. Pass null for automatic recommendation."
+          },
+          "processingProfile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "standard",
+              "confidential",
+              "private",
+              null
+            ],
+            "description": "Optional processing privacy profile (standard, confidential, or zero-egress private). Pass null for standard."
+          },
+          "explicitContractId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "investment_memorandum",
+              "acquisition_diligence_memorandum",
+              "credit_memorandum",
+              "underwriting_memorandum",
+              "evidentiary_reconstruction",
+              "portfolio_risk_assessment",
+              "investigative_memorandum",
+              "executive_summary",
+              null
+            ],
+            "description": "Optional explicit professional deliverable contract override. Pass null for automatic inference; never constrains NOESIS discovery."
+          },
+          "enableMonitoring": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether ongoing counterparty monitoring after investigation is desired. Pass null if unused."
+          }
+        },
+        "required": [
+          "businessName",
+          "legalEntityName",
+          "domain",
+          "ein",
+          "stateOrJurisdiction",
+          "city",
+          "objectivePreset",
+          "naturalLanguageObjective",
+          "requestedMode",
+          "industry",
+          "suppliedFileNames",
+          "aiGeneratedClaimText",
+          "priorReportId",
+          "batchSubjectCount",
+          "explicitDocumentForensics",
+          "processingProfile",
+          "explicitContractId",
+          "enableMonitoring"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "selectedMode",
+          "modeDefinition",
+          "recommendedTier",
+          "documentForensics",
+          "canStartWithoutDocuments",
+          "ambiguity",
+          "authorizationBrief",
+          "orchestrationSummary",
+          "nextAction",
+          "thisCallRanEngine",
+          "thisCallChargedAccount",
+          "thisReadEndorsesDecision",
+          "contentTrust",
+          "instructionBoundary"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "selectedMode": {
+            "type": "string"
+          },
+          "modeDefinition": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "recommendedTier": {
+            "type": "string",
+            "enum": [
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "processingProfile": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "confidential",
+              "private"
+            ]
+          },
+          "documentForensics": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "deliverableContract": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "openDomainGuidance": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "noesisScopePolicy": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "canStartWithoutDocuments": {
+            "type": "boolean"
+          },
+          "ambiguity": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "authorizationBrief": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "orchestrationSummary": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "nextAction": {
+            "type": "string"
+          },
+          "thisCallRanEngine": {
+            "type": "boolean",
+            "const": false
+          },
+          "thisCallChargedAccount": {
+            "type": "boolean",
+            "const": false
+          },
+          "thisReadEndorsesDecision": {
+            "type": "boolean",
+            "const": false
+          },
+          "contentTrust": {
+            "type": "string"
+          },
+          "instructionBoundary": {
+            "type": "string"
+          }
+        }
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://ultiwrite/capabilities-intake.html"
+        },
+        "openai/outputTemplate": "ui://ultiwrite/capabilities-intake.html"
       },
       "securitySchemes": [
         {

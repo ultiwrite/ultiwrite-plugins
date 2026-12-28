@@ -50,7 +50,7 @@ function walk(dir) {
   }
 }
 for (const directory of directories) walk(join(distribution, directory))
-for (const [file, name] of [['registry/server.json', 'com.dwsoffshorepartners/ultiwrite'], ['server.json', 'io.github.dennis430/ultiwrite']]) {
+for (const [file, name] of [['registry/server.json', 'com.dwsoffshorepartners/ultiwrite'], ['server.json', 'com.dwsoffshorepartners/ultiwrite']]) {
   const server = load(file)
   assert.equal(server.name, name)
   assert.equal(server.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json')

@@ -307,7 +307,7 @@ pngSquareOpaque('antigravity/assets/logo.png')
 const registry = readJson('server.json')
 if (registry) {
   if (registry.$schema !== 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json') fail('registry $schema')
-  if (registry.name !== 'io.github.dennis430/ultiwrite') fail('registry name')
+  if (registry.name !== 'com.dwsoffshorepartners/ultiwrite') fail('registry name')
   if (typeof registry.description !== 'string' || registry.description.length < 1 || registry.description.length > 100) fail('registry description must be 1-100 chars')
   if (registry.description.includes('NOT PUBLISHED')) fail('registry description must not contain draft marker')
   if (registry.version !== '0.15.0') fail('registry version')

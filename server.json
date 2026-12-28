@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.dennis430/ultiwrite",
+  "name": "com.dwsoffshorepartners/ultiwrite",
   "title": "Ultiwrite",
   "description": "Proprietary merchant corpus, PDF forensics, contradiction & AI-claim audit MCP with interactive UI.",
   "version": "0.15.0",

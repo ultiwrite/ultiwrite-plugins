@@ -54,9 +54,9 @@ Download the versioned connector packages below. The host adapter bundle is `rel
 <!-- CURRENT_DOWNLOADS_START -->
 | Archive | SHA-256 |
 | --- | --- |
-| [`ultiwrite-chatgpt-plugin-0.15.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/ultiwrite-chatgpt-plugin-0.15.0.zip) | `7565a7dce91ca714333733996dc6ba6ef0868ecf360d303515856fe11b2b7a53` |
-| [`ultiwrite-cursor-plugin-0.15.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/ultiwrite-cursor-plugin-0.15.0.zip) | `6b76ddc15958db33c54f2acb82fe7fdbfc63e6f73c1583fc3bfcd270e99bf86f` |
-| [`Ultiwrite_Claude_Plugin_v0.15.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/Ultiwrite_Claude_Plugin_v0.15.0.zip) | `bfe7149b4407c068161fb01e9855349fc75604f9ac734ca47f044d858aa5f2fd` |
+| [`ultiwrite-chatgpt-plugin-0.16.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/ultiwrite-chatgpt-plugin-0.16.0.zip) | `ae6d77a6f7cd78637d0b8b691d2bb2ce6a69dab61a48a1c524ef64ce431cb462` |
+| [`ultiwrite-cursor-plugin-0.16.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/ultiwrite-cursor-plugin-0.16.0.zip) | `3eae85b3169df435d66cc230f49f6a999e1d47a15af90c41c9587b4b8afe5d5b` |
+| [`Ultiwrite_Claude_Plugin_v0.16.0.zip`](https://raw.githubusercontent.com/ultiwrite/ultiwrite-plugins/main/release/Ultiwrite_Claude_Plugin_v0.16.0.zip) | `36949b6dd3f555becbeef253809b9a521f177563819f88f0e07c64730d027b57` |
 <!-- CURRENT_DOWNLOADS_END -->
 
 `release/INVENTORY.json`, `release/SHA256SUMS.txt` and `RELEASE_MANIFEST.json` record the hashes for these public repository packages. Website packages have their own [checksum inventory](https://dwsoffshorepartners.com/downloads/ultiwrite-current-plugins.json).

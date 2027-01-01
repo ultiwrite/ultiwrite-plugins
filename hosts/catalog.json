@@ -23,7 +23,7 @@
     "2025-03-26",
     "2024-11-05"
   ],
-  "toolsSha256": "050c81586da1a4ec0593985353493d620fc1b0e422d8356e477e15790524e297",
+  "toolsSha256": "ac98fe45b96b91143865c0aef1a1cc3d1d42df2db594184bd7bafe1fff4f44c6",
   "tools": [
     {
       "name": "ultiwrite_account_get",
@@ -166,6 +166,1066 @@
           "resourceUri": "ui://ultiwrite/capabilities-intake.html"
         },
         "openai/outputTemplate": "ui://ultiwrite/capabilities-intake.html"
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "ultiwrite:read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ultiwrite_investigate",
+      "title": "Investigate subject, question, or documents",
+      "description": "Preferred high-level starting tool for any commercial, financial, counterparty, acquisition, borrower, transaction, or document investigation. Accepts whatever the user already has — a company or person name, plain-language question, narrative/claims, multiple subjects ('Are these companies connected?'), attached documents (files), tabular records or CSV, or an existing caseId — without forcing internal templates, categories, or configuration fields. Automatically understands candidate subjects, representations, currencies, periods, and investigative intent using Ultiwrite's 100% AI-independent core; applies a minimum-input clarification policy (asks only when ambiguity is material and never holds work hostage to optional fields); computes exact consolidated pricing ($199 up to 5 files + $20 per additional file capped at $699 for 30-1,000 files; full depth and optional Document Forensics included; follow-up searches $0); and executes through the single canonical investigation engine and billing ledger. Pass estimateOnly: true to preview scope, clarification, and price with 0 charge. Pass requestUploadLink: true (with files: []) when the connected app cannot forward original file bytes and needs a secure signed browser upload link (retain the returned handoffId to resume). Pass processingProfile: 'private' for zero external egress. Retrying identical inputs is idempotent and never double-charges.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "files": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "download_url": {
+                  "type": "string"
+                },
+                "file_id": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                },
+                "file_name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "evidence",
+                    "customer_requirement_set"
+                  ],
+                  "description": "Optional intake role. Omit or use evidence for ordinary source material. Use customer_requirement_set only for customer-supplied requirements, policy criteria, contracts, or evidence standards; this preserves supplied standing and does not independently establish legal or factual authority."
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ]
+            },
+            "description": "Optional downloadable file objects supplied by your connected app for authorized documents, spreadsheets, images, or ZIP archives. Pass [] when investigating by subject name, question, narrative, records, CSV, existing caseId, handoffId, or when requesting a secure upload link. Never invent URLs or pass local paths."
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Optional primary subject name, person, domain, or business identifier (for example \"Apex Industrial Supply LLC\"). Pass null when supplied via subjects, question, narrative, or files."
+          },
+          "subjects": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "domain": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 240
+                },
+                "ein": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 32
+                },
+                "jurisdiction": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 80
+                },
+                "role": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 80
+                },
+                "identifier": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 120
+                }
+              }
+            },
+            "description": "Optional list of multiple subjects to investigate or test for connections. Pass null if unused."
+          },
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "Optional plain-language question or decision at stake (for example \"Should I acquire this business?\" or \"Are these companies connected?\"). Pass null if unused."
+          },
+          "narrative": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 40000,
+            "description": "Optional representations, seller claims, memo text, or context to test against independent evidence. Pass null if unused."
+          },
+          "records": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Optional structured rows or portfolio records to analyze. Pass null if unused."
+          },
+          "csv": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 500000,
+            "description": "Optional inline CSV table of transactions, financials, or portfolio rows. Pass null if unused."
+          },
+          "caseId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Optional existing authorized case or report id to continue, explain, or reassess. Pass null for a new investigation."
+          },
+          "priorInvestigationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Optional earlier investigation/report id to link for longitudinal delta tracking. Pass null if unused."
+          },
+          "handoffId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384,
+            "description": "Optional opaque upload handoff id returned with uploadLink. Pass with files: [] after browser upload completes. Pass null otherwise."
+          },
+          "diligencePurpose": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "acquisition",
+              "financing",
+              "seller_readiness",
+              "portfolio",
+              null
+            ],
+            "description": "Optional explicit decision perspective. Pass null so Ultiwrite infers it automatically."
+          },
+          "asOfUtc": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40,
+            "description": "Optional historical point-in-time cutoff (YYYY-MM-DD or UTC ISO timestamp). Pass null for live assessment."
+          },
+          "processingProfile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "standard",
+              "confidential",
+              "private",
+              null
+            ],
+            "description": "Optional privacy mode: standard, confidential, or private (zero external egress, AI-independent). Pass null for standard."
+          },
+          "documentForensics": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Optional explicit Document Forensics preference. Pass null so Ultiwrite decides from supported files automatically (included in consolidated pricing)."
+          },
+          "maxBudgetUsd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Optional explicit dollar budget ceiling; Ultiwrite refuses to exceed this quote. Pass null for standard account allowance."
+          },
+          "estimateOnly": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "When true, returns understood scope, clarification policy, and exact consolidated price quote with 0 credits charged. Pass null or false to execute."
+          },
+          "proceedWithPartialScope": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "When true, proceeds despite non-blocking identity ambiguity while explicitly documenting scope limitations. Pass null or false for default clarification policy."
+          },
+          "requestUploadLink": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "When true (with files: []), returns a signed browser upload URL and handoffId when the client cannot forward binary files directly. Pass null otherwise."
+          },
+          "idempotencyKey": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 8,
+            "maxLength": 160,
+            "description": "Optional stable key for safe retry without duplicate execution or billing. Pass null for automatic content-based deduplication."
+          }
+        },
+        "required": [
+          "files",
+          "subject",
+          "subjects",
+          "question",
+          "narrative",
+          "records",
+          "csv",
+          "caseId",
+          "priorInvestigationId",
+          "handoffId",
+          "diligencePurpose",
+          "asOfUtc",
+          "processingProfile",
+          "documentForensics",
+          "maxBudgetUsd",
+          "estimateOnly",
+          "proceedWithPartialScope",
+          "requestUploadLink",
+          "idempotencyKey"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "schemaVersion"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "admissionState": {
+            "type": "string"
+          },
+          "investigationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "caseId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uploadId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reportId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "handoffId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uploadLink": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "understood": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "clarification": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "quote": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "progress": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "investigation": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "portfolioPreview": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "usage": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "privacy": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "thisCallRanEngine": {
+            "type": "boolean"
+          },
+          "thisCallChargedAccount": {
+            "type": "boolean"
+          },
+          "thisReadEndorsesDecision": {
+            "type": "boolean",
+            "const": false
+          }
+        }
+      },
+      "_meta": {
+        "openai/fileParams": [
+          "files"
+        ],
+        "ui": {
+          "resourceUri": "ui://ultiwrite/investigation-workspace.html"
+        },
+        "openai/outputTemplate": "ui://ultiwrite/investigation-workspace.html"
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "ultiwrite:read",
+            "ultiwrite:evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ultiwrite_investigation_get",
+      "title": "Read investigation brief, findings, or explanation",
+      "description": "Read-only progressive-disclosure reader for any authorized Ultiwrite investigation, case, or released report (0 credits, never reruns the engine). Returns unified status, honest work-performed summary (never fabricated percentages), executive assessment, decision brief (competing benign vs adverse explanations, coverage limitations, highest-value next evidence), prioritized findings with traceable provenance, and drill-down references. Set detailLevel to summary, brief (default), findings, or full. Pass explainFinding (for example 'finding 3' or 'Why did you flag revenue?') to answer grounded follow-up questions directly from the released report with citations.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "investigationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Authorized investigation, case, or report id."
+          },
+          "detailLevel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "summary",
+              "brief",
+              "findings",
+              "full",
+              null
+            ],
+            "description": "Progressive disclosure level: summary, brief (default), findings, or full. Pass null for brief."
+          },
+          "explainFinding": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Optional targeted follow-up question or finding reference (for example \"finding 3\" or \"revenue discrepancy\") answered directly from the released report with citations (0 credits). Pass null for standard view."
+          }
+        },
+        "required": [
+          "investigationId",
+          "detailLevel",
+          "explainFinding"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "schemaVersion",
+          "investigationId",
+          "thisCallRanEngine",
+          "thisReadEndorsesDecision"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "investigationId": {
+            "type": "string"
+          },
+          "caseId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reportId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "progress": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "executiveAnswer": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "decisionBrief": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "matchedFindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "explanation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "drillDown": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "privacy": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "thisCallRanEngine": {
+            "type": "boolean",
+            "const": false
+          },
+          "thisReadEndorsesDecision": {
+            "type": "boolean",
+            "const": false
+          }
+        }
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://ultiwrite/investigation-workspace.html"
+        },
+        "openai/outputTemplate": "ui://ultiwrite/investigation-workspace.html"
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "ultiwrite:read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ultiwrite_investigation_continue",
+      "title": "Continue, explain, or compare an investigation",
+      "description": "Continue an existing Ultiwrite investigation across conversations, days, and access channels without restarting from zero. Automatically routes based on what is supplied: (1) follow-up question only -> grounded explanation from the released report (0 credits); (2) 'What changed since last time?' or action='delta' -> structured longitudinal delta comparing prior and current released reports (0 credits); (3) paused/in-progress case with no new evidence -> resumes saved processing without re-uploading files or charging another credit; (4) new files, narrative, records, CSV, or clarification answers -> launches a linked reassessment bound to the prior investigation so subsequent deltas explain what changed.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "investigationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Authorized existing investigation, case, or report id to continue."
+          },
+          "files": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "download_url": {
+                  "type": "string"
+                },
+                "file_id": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                },
+                "file_name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "evidence",
+                    "customer_requirement_set"
+                  ],
+                  "description": "Optional intake role. Omit or use evidence for ordinary source material. Use customer_requirement_set only for customer-supplied requirements, policy criteria, contracts, or evidence standards; this preserves supplied standing and does not independently establish legal or factual authority."
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ]
+            },
+            "description": "Optional new downloadable file objects to add as supplemental evidence. Pass [] when resuming, asking a follow-up question, comparing changes, or submitting text/clarification answers."
+          },
+          "action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "resume",
+              "explain",
+              "supplement",
+              "clarify",
+              "delta",
+              null
+            ],
+            "description": "Optional explicit continuation action. Pass null so Ultiwrite routes automatically from the supplied inputs."
+          },
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "Optional follow-up question (for example \"Explain finding 2\", \"What changed since last time?\", or \"Does this new statement change your conclusion?\"). Pass null if unused."
+          },
+          "narrative": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 40000,
+            "description": "Optional new text, explanation, or supplemental evidence to test. Pass null if unused."
+          },
+          "records": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Optional supplemental structured rows. Pass null if unused."
+          },
+          "csv": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 500000,
+            "description": "Optional supplemental CSV text. Pass null if unused."
+          },
+          "clarificationAnswers": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "question",
+                "answer"
+              ],
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                }
+              }
+            },
+            "description": "Optional answers to prior material clarification questions. Pass null if unused."
+          },
+          "priorReportId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Optional specific earlier released report id for delta comparison. Pass null to resolve automatically."
+          },
+          "processingProfile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "standard",
+              "confidential",
+              "private",
+              null
+            ],
+            "description": "Optional privacy mode override. Pass null for standard."
+          }
+        },
+        "required": [
+          "investigationId",
+          "files",
+          "action",
+          "question",
+          "narrative",
+          "records",
+          "csv",
+          "clarificationAnswers",
+          "priorReportId",
+          "processingProfile"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "schemaVersion"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "investigationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "caseId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reportId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priorReportId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currentReportId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hasMaterialChange": {
+            "type": "boolean"
+          },
+          "narrativeSummary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "explanation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "matchedFindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "investigation": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "thisCallRanEngine": {
+            "type": "boolean"
+          },
+          "thisReadEndorsesDecision": {
+            "type": "boolean",
+            "const": false
+          }
+        }
+      },
+      "_meta": {
+        "openai/fileParams": [
+          "files"
+        ],
+        "ui": {
+          "resourceUri": "ui://ultiwrite/investigation-workspace.html"
+        },
+        "openai/outputTemplate": "ui://ultiwrite/investigation-workspace.html"
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "ultiwrite:read",
+            "ultiwrite:evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ultiwrite_portfolio_investigate",
+      "title": "Investigate portfolio & cross-subject connections",
+      "description": "First-class portfolio and batch intelligence across multiple applications, merchants, borrowers, or counterparties supplied as JSON records or CSV text (0 credits, read-only, AI-independent). Automatically infers heterogeneous columns, computes null-is-not-zero exposure concentration, flags duplicate candidates without silently merging distinct entities, discovers cross-subject shared relationships and connected components (counterparties, owners, addresses, domains, EINs, phones), explicitly preserves legitimate shared service providers and registered agents as benign candidates, and returns prioritized subjects with ready-to-run drillDownRequest payloads for ultiwrite_investigate.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "objectiveText": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Optional portfolio question (for example \"Which of these 200 applications require attention?\"). Pass null if unused."
+          },
+          "records": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 1,
+            "maxItems": 2000,
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Optional array of portfolio/application objects with heterogeneous keys. Supply either records or csv. Pass null if using csv."
+          },
+          "csv": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000000,
+            "description": "Optional CSV text of portfolio or application rows. Supply either csv or records. Pass null if using records."
+          },
+          "asOfUtc": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40,
+            "description": "Optional historical point-in-time cutoff. Pass null for current."
+          },
+          "processingProfile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "standard",
+              "confidential",
+              "private",
+              null
+            ],
+            "description": "Optional privacy profile. Pass null for standard."
+          },
+          "maxSubjectsReturned": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Maximum prioritized subjects returned (default 50). Pass null for default."
+          }
+        },
+        "required": [
+          "objectiveText",
+          "records",
+          "csv",
+          "asOfUtc",
+          "processingProfile",
+          "maxSubjectsReturned"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "schemaVersion",
+          "totalRecords",
+          "uniqueSubjectCount",
+          "inferredColumns",
+          "executiveSummary",
+          "concentration",
+          "sharedRelationships",
+          "connectedComponents",
+          "duplicateCandidates",
+          "prioritizedSubjects",
+          "privacy",
+          "thisCallRanEngine",
+          "thisCallChargedAccount",
+          "thisReadEndorsesDecision"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "totalRecords": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uniqueSubjectCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "inferredColumns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "executiveSummary": {
+            "type": "string"
+          },
+          "concentration": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "sharedRelationships": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "connectedComponents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "duplicateCandidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "prioritizedSubjects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "privacy": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "thisCallRanEngine": {
+            "type": "boolean",
+            "const": true
+          },
+          "thisCallChargedAccount": {
+            "type": "boolean",
+            "const": false
+          },
+          "thisReadEndorsesDecision": {
+            "type": "boolean",
+            "const": false
+          }
+        }
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://ultiwrite/investigation-workspace.html"
+        },
+        "openai/outputTemplate": "ui://ultiwrite/investigation-workspace.html"
       },
       "securitySchemes": [
         {
@@ -3379,6 +4439,14 @@
             "maxLength": 2000,
             "description": "Optional customer decision question or objective to answer on Page 1 of the report (for example, whether to approve requested volume and reserve terms). Pass null if unused or on continuation."
           },
+          "asOfUtc": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40,
+            "description": "Optional historical point-in-time cutoff as ISO date (YYYY-MM-DD) or UTC timestamp. Pass null for live current assessment or on continuation."
+          },
           "merchantName": {
             "type": [
               "string",
@@ -3414,6 +4482,7 @@
           "files",
           "diligencePurpose",
           "decisionQuestion",
+          "asOfUtc",
           "merchantName",
           "documentForensics",
           "caseId",
@@ -5113,7 +6182,7 @@
     {
       "name": "ultiwrite_investigation_plan",
       "title": "Plan investigation scope & price quote",
-      "description": "Invoke when the user wants to scope, price, or verify feasibility for an independent investigation before submitting evidence or authorizing spend. Translates any open-domain customer objective, entity identifier, AI claim, or file list into the appropriate Ultiwrite investigation mode (Targeted, Comprehensive, Document Forensics, Portfolio/Batch, Continuous, or Institutional) and inferred professional deliverable contract without boxing NOESIS into predefined templates, explains 5-state Document Forensics applicability, discloses material limitations and subject-ambiguity abstentions, and quotes exact authorized pricing ($199 P1, $399 P2, $699 P3, $149 Document Forensics add-on on P1/P2 or included in P3; new accounts receive 0 complimentary runs while retained prior complimentary or founder-issued credits remain honored). Read-only: never starts a job or charges the account.",
+      "description": "Invoke when the user wants to scope, price, or verify feasibility for an independent investigation before submitting evidence or authorizing spend. Translates any open-domain customer objective, entity identifier, AI claim, or file list into the appropriate Ultiwrite investigation mode (Targeted, Comprehensive, Document Forensics, Portfolio/Batch, Continuous, or Institutional) and inferred professional deliverable contract without boxing NOESIS into predefined templates, explains 5-state Document Forensics applicability, discloses material limitations and subject-ambiguity abstentions, and quotes exact authorized consolidated pricing ($199 up to 5 files + $20 per additional file capped at $699 for 30-1,000 files; full depth and optional Document Forensics included; follow-up searches $0; new accounts receive 0 complimentary runs while retained prior complimentary or founder-issued credits remain honored). Read-only: never starts a job or charges the account.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -5476,22 +6545,185 @@
     }
   ],
   "capabilities": {
-    "tools": {
-      "listChanged": false
+    "contractVersion": "ultiwrite-mcp-evidence@7",
+    "mode": "read_and_evidence",
+    "product": {
+      "name": "Ultiwrite",
+      "descriptor": "Asymmetric Diligence Engine",
+      "category": "Commercial Diligence",
+      "purpose": "Turn ordinary commercial documents into a wider investigation across businesses, people, assets and relationships. Connect financial and operating evidence, company records, document integrity, digital footprints and relevant external context to expose risk, reconstruct economics, identify opportunities and pursue consequential questions beyond the supplied narrative. Bring the findings into one coherent assessment with supporting evidence, confidence, contradictions and unresolved questions. Applications include acquisitions, financings, counterparties, property or asset transactions, operating relationships and portfolios; the evidence and decision determine what applies."
     },
-    "resources": {
-      "subscribe": false,
-      "listChanged": false
+    "commercial": {
+      "offers": [
+        {
+          "title": "First Analysis",
+          "price": "$0.00",
+          "body": "$0.00 for your first analysis. Full report. No card required. One first completed analysis per account. A failed analysis does not use your first run. No automatic charge.",
+          "requestUrl": "https://dwsoffshorepartners.com/uploads/new"
+        },
+        {
+          "title": "Additional Analysis",
+          "price": "Contact us for pricing",
+          "body": "For further analyses, contact us for pricing. Your existing reports and purchased analysis entitlements remain available.",
+          "requestUrl": "https://dwsoffshorepartners.com/contact?brief=Additional%20Analysis#request"
+        }
+      ],
+      "pricingUrl": "https://dwsoffshorepartners.com/pricing",
+      "contactUrl": "https://dwsoffshorepartners.com/contact",
+      "fulfillment": "$0.00 for your first analysis. Full report. No card required. For further analyses, contact us for pricing. There is no automatic charge.",
+      "payment": {
+        "checkoutAvailable": false,
+        "instruction": "Your first Ultiwrite analysis includes the full applicable analysis and full report for $0.00 before public launch. Contact us for further-analysis pricing. No card required. No automatic charge. A failed analysis does not use the first run. Existing purchased analysis entitlements remain available. MCP clients cannot take payment. An inquiry, account allowance or evidence submission is not a payment receipt."
+      },
+      "evaluation": {
+        "requestUrl": "https://dwsoffshorepartners.com/request-access",
+        "terms": "Your first eligible analysis is free. An evaluation request does not grant account access or start analysis by itself."
+      },
+      "account": "Connect an existing Ultiwrite account and approve the connected client. Connecting or reconnecting grants no usage. Your first Ultiwrite analysis includes the full applicable analysis and full report for $0.00 before public launch. Contact us for further-analysis pricing. No card required. No automatic charge. Existing reports and purchased analysis entitlements remain available. Use accountStatus from capability discovery to check current allowance."
     },
-    "prompts": {
-      "listChanged": false
-    },
-    "extensions": {
-      "io.modelcontextprotocol/ui": {
-        "mimeTypes": [
-          "text/html;profile=mcp-app"
-        ]
+    "authentication": {
+      "method": "OAuth 2.1 sign-in to an existing Ultiwrite account, approved on a consent screen. The MCP host identity is separate from the customer identity.",
+      "scopes": {
+        "ultiwrite:read": "Read cases and released reports in your organization.",
+        "ultiwrite:evidence": "Submit authorized evidence for analysis and record audited case dispositions in your organization."
       }
+    },
+    "tools": [
+      {
+        "name": "ultiwrite_account_get",
+        "description": "Shows which Ultiwrite account is connected, including after sign-in, reconnection or account switching."
+      },
+      {
+        "name": "ultiwrite_capabilities_get",
+        "description": "Explains Ultiwrite's asymmetric diligence approach, supported investigative applications and evidence inputs, account requirements, and the path from an authorized package to a saved assessment."
+      },
+      {
+        "name": "ultiwrite_cases_list",
+        "description": "Finds your existing investigations and released website reports. Verified staff can also discover reports they manage across organizations."
+      },
+      {
+        "name": "ultiwrite_case_status",
+        "description": "Shows an existing investigation's progress, current saved disposition, and any saved-processing continuation needed to reach its report."
+      },
+      {
+        "name": "ultiwrite_case_disposition_set",
+        "description": "Records a typed customer disposition and immutable audit receipt without rewriting the saved assessment or implying workflow closure, acknowledgement, task completion, condition change, or an observed outcome. Requires investigator permission."
+      },
+      {
+        "name": "ultiwrite_coherence_get",
+        "description": "Reads the saved Decision Brief: connected observations, synthesis, contradictions, hypotheses, questions and coverage. Commercial filtering is labeled; older publications may lack structured synthesis."
+      },
+      {
+        "name": "ultiwrite_findings_get",
+        "description": "Reads a released assessment's findings, supporting evidence, economics, risks, opportunities and unresolved questions page by page, including saved portfolio comparisons."
+      },
+      {
+        "name": "ultiwrite_report_export",
+        "description": "Returns authenticated report and download links, plus entitled CSV text when available. Website downloads require the same account's sign-in."
+      },
+      {
+        "name": "ultiwrite_evidence_submit",
+        "description": "Starts an authorized asymmetric investigation through the shared Commercial Diligence workflow using one to six supported attachments or ZIP packages, or continues saved processing. An optional per-file role identifies a customer-supplied requirement set while preserving supplied standing; omitted role remains ordinary evidence. Clients unable to forward original files use the evidence-only uploadLink fallback. Requires evidence consent."
+      },
+      {
+        "name": "ultiwrite_diligence_products_list",
+        "description": "Lists the professional diligence product catalog (families, products, required evidence, report structure, configured pricing) available for this account's analyses."
+      },
+      {
+        "name": "ultiwrite_diligence_runs_list",
+        "description": "Lists the diligence product runs already generated for this organization, with status, applicability and version."
+      },
+      {
+        "name": "ultiwrite_diligence_run_get",
+        "description": "Reads one generated diligence product run and its full versioned report, including the standard diligence analysis and the Ultiwrite investigative enhancement layer, without rerunning the engine."
+      },
+      {
+        "name": "ultiwrite_diligence_run_create",
+        "description": "Generates diligence products from an existing completed analysis of the connected account (no engine re-run) with an idempotency key, through the same tenant-bound orchestration, entitlement and usage ledger as the REST API. Requires the evidence permission."
+      }
+    ],
+    "deferred": [
+      {
+        "name": "ultiwrite_case_create",
+        "state": "not_available",
+        "alternative": "Cases are created by submitting evidence or through the Ultiwrite website."
+      },
+      {
+        "name": "ultiwrite_evidence_add",
+        "state": "not_available",
+        "alternative": "Open the followUp URL from ultiwrite_case_status to add evidence in the authenticated case. Read the same case again after publication for the updated report and change summary."
+      },
+      {
+        "name": "ultiwrite_case_process",
+        "state": "not_available",
+        "alternative": "Submit evidence through ultiwrite_evidence_submit, then follow its saved processing state and any returned continuation."
+      },
+      {
+        "name": "ultiwrite_report_reevaluate",
+        "state": "not_available",
+        "alternative": "Re-evaluation of a released report is handled by Ultiwrite staff."
+      }
+    ],
+    "inputs": {
+      "accepted": [
+        "case ids and report ids from your organization",
+        "one to six downloadable file objects supplied by your connected app, each at most 8 MiB and 12 MiB together; optional role is evidence or customer_requirement_set",
+        "the exact signed Ultiwrite upload link returned when the client cannot forward original file contents (evidence-only; specialized roles require direct attachment transfer)",
+        "a previously returned caseId to continue retained evidence without resupplying attachments"
+      ],
+      "contract": "https://dwsoffshorepartners.com/docs/mcp#accepted-inputs",
+      "notAccepted": [
+        "arbitrary web addresses",
+        "unsafe or unsupported archive entries",
+        "another organization's records",
+        "local filesystem paths"
+      ],
+      "diligencePurpose": "For direct attachment submissions, send acquisition, financing, seller_readiness or portfolio to organize the published diligence. Use null for inference or when continuing an existing case.",
+      "questionnaire": "Add CSV or XLSX with a Diligence question column to the evidence files. Read saved responses in the customer document export or download the entitled questionnaire CSV by signing in.",
+      "formats": {
+        "implemented": [
+          "PDF",
+          "CSV",
+          "XLS/XLSX",
+          "DOCX",
+          "TXT",
+          "RTF",
+          "JSON",
+          "PNG",
+          "JPEG",
+          "ZIP"
+        ],
+        "backendDependencies": [
+          "Legacy binary DOC has no verified parser in this source.",
+          "RAR and 7z extraction are not implemented by the canonical ZIP ingestion path."
+        ],
+        "meaning": "A registered format does not guarantee readable contents. Account limits, validation, archive safety, extraction outcomes and coverage remain explicit. Do not relabel an archive or claim an unexecuted examination."
+      }
+    },
+    "transfers": {
+      "chatgptAttachment": {
+        "files": 6,
+        "maxFile": "8 MiB",
+        "maxTotal": "12 MiB",
+        "hosts": "Public HTTPS file URLs supplied by the connected app, including oaiusercontent.com and its valid subdomains. Local and private addresses are refused.",
+        "note": "This is the direct attachment transport. It is not the account upload ceiling. Clients without downloadable file objects use the signed upload handoff; do not construct a file URL."
+      },
+      "signedUpload": {
+        "when": "The client does not provide downloadable file contents. Call ultiwrite_evidence_submit with {} and present the exact uploadLink returned. Retain handoffId in the originating conversation; after upload call the same tool with only handoffId to resolve and continue the exact saved case without asking the user to copy identifiers.",
+        "stagedRoute": "/api/integrations/ultiwrite/upload/staging",
+        "finalizeRoute": "/api/integrations/ultiwrite/upload",
+        "accountLimit": "The stored account policy, otherwise the portal source ceiling of 100 files and 5 GB.",
+        "basicForm": "6 files, 3.9 MiB of files combined, 4 MiB encoded request body"
+      }
+    },
+    "release": "Saved customer reports publish automatically through the canonical workflow. Reads use the same release decision as the web app and respect explicit revocation and current account and grant access.",
+    "delivery": "After submission, follow processing.state, workflow.nextAction and continuation. A valid saved server continuation is identified by processing.automatic; queued or retrying work is not active execution. A paused investigation needs the returned continuation.arguments with files: [] and the same caseId, without uploading its original files again. ultiwrite_case_status only reads saved progress and never advances processing. Do not describe unscheduled legacy work as continuing in the background. Processing, action_required and failed states are not completed assessments. Read a released report with ultiwrite_findings_get, then use its reportId with ultiwrite_report_export. To compare saved investigations, open https://dwsoffshorepartners.com/portfolio/compare and select their released versions. Read the resulting portfolio report with the same findings and export tools. The export provides authenticated website report and sign-in links plus entitled download links. Sign in to the same account to download PDF, Excel or ZIP; the MCP bearer cannot fetch those files.",
+    "decisions": "Ultiwrite does not approve, decline, or board a merchant through this connection, and a read never changes a saved decision.",
+    "meaning": "Only state findings that a tool returned. Absence of a finding is not negative evidence. Read completeness.status on each result.",
+    "completeness": {
+      "status": "complete",
+      "scope": "tool_list",
+      "meaning": "This lists the tools on this connection. It does not read a case."
     }
   },
   "operationalStatus": "Source metadata only. Provider readiness, entitlements and per-investigation coverage remain runtime decisions."

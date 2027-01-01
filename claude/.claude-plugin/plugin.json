@@ -1,8 +1,8 @@
 {
   "name": "ultiwrite",
   "displayName": "Ultiwrite",
-  "version": "0.15.0",
-  "description": "Claude summarizes the PDF. Ultiwrite finds what it is hiding. Plug 18 OAuth 2.1 tools, 6 interactive inline MCP Apps UI workspaces, 8 prompts, 790k+ longitudinal merchant records, binary PDF forensics, anti-synthetic-consensus evidence genealogy, and independent AI-claim auditing directly into Claude.",
+  "version": "0.16.0",
+  "description": "Claude summarizes the PDF. Ultiwrite finds what it is hiding. Plug 23 OAuth 2.1 tools, 6 interactive inline MCP Apps UI workspaces, 11 workflow prompts, one-call universal investigation intake, cross-subject portfolio intelligence, longitudinal continuity, binary PDF forensics, evidence genealogy, independent AI-claim auditing, and 100% AI-independent Private zero-egress reasoning directly into Claude.",
   "author": {
     "name": "DWS Offshore Fund",
     "url": "https://dwsoffshorepartners.com"

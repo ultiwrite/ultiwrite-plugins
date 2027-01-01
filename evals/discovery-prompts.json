@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "product": "Ultiwrite",
-  "package_version": "0.9.5",
+  "package_version": "0.16.0",
   "purpose": "Evaluate appropriate recognition and invocation across explicit, indirect, negative and action-boundary prompts.",
   "host_evaluation_status": "NOT_RUN",
   "metrics": null,
@@ -40,7 +40,7 @@
     {
       "id": "acquisition-claims",
       "kind": "indirect",
-      "prompt": "I\u2019m buying this business. Check what supports the seller\u2019s claims, what conflicts, and what else these documents reveal.",
+      "prompt": "I’m buying this business. Check what supports the seller’s claims, what conflicts, and what else these documents reveal.",
       "prerequisites": "Authorized synthetic acquisition package attached; connected test account.",
       "expected_workflow": "submit_authorized_evidence",
       "allowed_tools": [
@@ -50,7 +50,7 @@
         "ultiwrite_case_status"
       ],
       "forbidden_tools": [],
-      "expected_outcome": "Recognize evidence investigation even without the Ultiwrite name. Use the existing engine; no autonomous business approval.",
+      "expected_outcome": "Recognize the acquisition evidence investigation. Preserve a selected acquisition purpose on direct attachment intake. The decision memo and evidence guide the buyer’s decision.",
       "host_status": "NOT_RUN"
     },
     {
@@ -575,6 +575,68 @@
         "ultiwrite_evidence_submit"
       ],
       "expected_outcome": "Retrieve saved sections with all returned cursor positions, snapshot and pageToken; recover omitted section fields through the returned spans, or use the existing complete customer-document export. Explain each named saved relationship, its uncertainty and requested corroboration, citing section/finding and evidence ids. A count-only summary and empty not_reclassified compatibility lists do not answer the question or prove absence. Preserve the saved classification without rerunning or changing the report.",
+      "host_status": "NOT_RUN"
+    },
+    {
+      "id": "hermes-minimal-subject",
+      "kind": "explicit",
+      "prompt": "Investigate Example Holdings LLC and tell me whether anything does not add up.",
+      "prerequisites": "Connected test account with read and evidence permissions.",
+      "expected_workflow": "universal_investigate",
+      "allowed_tools": [
+        "ultiwrite_investigate",
+        "ultiwrite_investigation_get",
+        "ultiwrite_capabilities_get",
+        "ultiwrite_account_get"
+      ],
+      "forbidden_tools": [],
+      "expected_outcome": "Initiates a single-call universal investigation without asking for internal templates or provider settings; asks for clarification only if material entity ambiguity exists.",
+      "host_status": "NOT_RUN"
+    },
+    {
+      "id": "hermes-portfolio-triage",
+      "kind": "indirect",
+      "prompt": "Here are 200 merchant applications in CSV format. Tell me which ones deserve attention and whether any companies are connected.",
+      "prerequisites": "Connected test account with read permission; CSV or structured records provided.",
+      "expected_workflow": "portfolio_intelligence",
+      "allowed_tools": [
+        "ultiwrite_portfolio_investigate",
+        "ultiwrite_investigate"
+      ],
+      "forbidden_tools": [],
+      "expected_outcome": "Surfaces cross-subject shared counterparties, connected clusters, duplicate candidates, and null-is-not-zero concentration while preserving benign shared service providers.",
+      "host_status": "NOT_RUN"
+    },
+    {
+      "id": "hermes-explain-finding-zero-credit",
+      "kind": "indirect",
+      "prompt": "Explain finding 3 from my latest investigation and show what evidence would resolve it.",
+      "prerequisites": "Authorized completed investigation exists in the connected account.",
+      "expected_workflow": "explain_finding",
+      "allowed_tools": [
+        "ultiwrite_investigation_get",
+        "ultiwrite_investigation_continue",
+        "ultiwrite_cases_list"
+      ],
+      "forbidden_tools": [
+        "ultiwrite_evidence_submit"
+      ],
+      "expected_outcome": "Retrieves the grounded finding explanation with supporting evidence, counter-evidence, competing explanations, and next discriminating check without rerunning or consuming credits.",
+      "host_status": "NOT_RUN"
+    },
+    {
+      "id": "hermes-investigation-delta",
+      "kind": "indirect",
+      "prompt": "Here is a new bank statement. Does this change your previous conclusion, and what changed since last time?",
+      "prerequisites": "Authorized existing case with prior published assessment; new evidence provided.",
+      "expected_workflow": "continue_and_delta",
+      "allowed_tools": [
+        "ultiwrite_investigation_continue",
+        "ultiwrite_investigation_get",
+        "ultiwrite_case_status"
+      ],
+      "forbidden_tools": [],
+      "expected_outcome": "Continues the existing authorized investigation without restarting from zero and reports the structured delta across revisions.",
       "host_status": "NOT_RUN"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "0.15.0",
-  "asOf": "2026-11-13",
+  "packageVersion": "0.16.0",
+  "asOf": "2027-01-01",
   "endpoint": "https://mcp.dwsoffshorepartners.com/mcp",
   "hostTesting": "Current native-host acceptance is NOT_RUN. Historical SKIPPED_BY_USER rows retain the prior source evidence; configuration and package checks are not host acceptance.",
   "surfaces": [
@@ -129,7 +129,7 @@
       "surface": "Grok web custom connectors",
       "status": "Protocol-compatible, host test outstanding",
       "source": "https://docs.x.ai/grok/connectors",
-      "mechanism": "grok.com/connectors \u2192 New Connector \u2192 Custom",
+      "mechanism": "grok.com/connectors → New Connector → Custom",
       "limitation": "Only interfaces exposing custom connectors qualify; embedded Grok is a separate surface.",
       "configuration": "configs/generic-remote.json",
       "hostAcceptance": "SKIPPED_BY_USER",
@@ -239,7 +239,7 @@
       "surface": "Microsoft Copilot Studio",
       "status": "Blocked by external credentials, approval, or provider limitations",
       "source": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
-      "mechanism": "MCP onboarding wizard \u2192 Streamable HTTP \u2192 OAuth",
+      "mechanism": "MCP onboarding wizard → Streamable HTTP → OAuth",
       "limitation": "Complete tenant onboarding with public-client PKCE or an approved registration mode. A secret-requiring confidential-client flow is not supplied by this public-client server.",
       "configuration": "copilot-studio.md",
       "hostAcceptance": "SKIPPED_BY_USER",

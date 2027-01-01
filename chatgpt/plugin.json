@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ultiwrite",
-  "version": "0.15.0",
-  "description": "Not a chat wrapper. Plug Ultiwrite into ChatGPT for longitudinal merchant records, raw binary PDF forensics, evidence genealogy, independent AI-claim auditing, and digest-bound institutional deliverables.",
+  "version": "0.16.0",
+  "description": "Not a chat wrapper. Plug Ultiwrite into ChatGPT for autonomous commercial investigations: one-call universal intake, 800k+ longitudinal merchant records, raw binary PDF forensics, cross-subject portfolio intelligence, anti-synthetic-consensus evidence genealogy, independent AI-claim auditing, and digest-bound institutional deliverables.",
   "author": {
     "name": "DWS Offshore Fund",
     "email": "nick@ultiwrite.co",
@@ -21,22 +21,25 @@
     "document-forensics",
     "underwriting",
     "property-diligence",
-    "evidence-reconciliation"
+    "evidence-reconciliation",
+    "empirical-benchmarks",
+    "ai-verification",
+    "commercial-insurance"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Ultiwrite",
         "shortDescription": "Asymmetric Diligence Engine",
-        "longDescription": "ChatGPT can summarize the text inside a PDF. Ultiwrite finds what the PDF is hiding.\n\nA standalone chat window has no longitudinal merchant corpus, cannot inspect altered PDF binary internals, mistakes recycled web links for corroboration, and ends in a chat transcript. Ultiwrite gives ChatGPT direct access to the investigative engine it lacks — rendered inline through 6 interactive MCP Apps UI workspaces (`ui://ultiwrite/*`), 18 OAuth 2.1 tools, and 8 workflow prompts.\n\nWhat Ultiwrite delivers inside ChatGPT:\n- Proprietary empirical merchant cohort benchmarks (790,000+ authorized records, n >= 15 floor, falsified-signal suppression guards, holdout-evaluated advisory models; zero raw merchant rows exposed).\n- Raw binary PDF/document forensics and cross-source financial/identity reconciliation beyond extracted text.\n- Evidence genealogy that collapses syndicated copies, shared registries, and AI repetitions onto effective independent origins.\n- Independent AI-claim verification (`ultiwrite_ai_claim_audit`) that checks assistant or vendor assertions against primary records instead of letting a model grade itself.\n- Immutable, digest-bound institutional deliverables (`ultiwrite_institutional_deliverables_get`) including Commercial Investigation Memoranda, Material Discrepancy Registers, Counterfactual Sensitivity, and Commercial-Lines-Only Insurance Supplements (personal lines hard-blocked; human decision authority preserved).\n\nConnect or reconnect your Ultiwrite account with OAuth 2.1 (PKCE S256). Reading requires `ultiwrite:read`; evidence submission and audited case dispositions also require `ultiwrite:evidence`. Direct file transfer supports up to 6 files (8 MiB each, 12 MiB total); larger packages use the expiring secure `uploadLink`. This connection does not approve transactions, bind insurance, process payments, or grant entitlements.",
+        "longDescription": "ChatGPT can summarize the text inside a PDF. Ultiwrite finds what the PDF is hiding.\n\nA standalone chat window has no longitudinal merchant corpus, cannot inspect altered PDF binary internals, mistakes recycled web links for corroboration, and ends in a chat transcript. Ultiwrite gives ChatGPT direct access to the 100% AI-independent investigative engine it lacks — rendered inline through 6 interactive MCP Apps UI workspaces (`ui://ultiwrite/*`), 23 OAuth 2.1 tools, and 11 workflow prompts.\n\nWhat Ultiwrite delivers inside ChatGPT:\n- Universal one-call investigation (`ultiwrite_investigate`): start from a company name, plain-language question, seller narrative, multiple subjects, tabular records/CSV, or attached documents without filling configuration fields.\n- Progressive decision-ready output & continuity (`ultiwrite_investigation_get`, `ultiwrite_investigation_continue`): get executive answers, competing benign vs adverse explanations, grounded finding explanations ('Explain finding 3'), and longitudinal change deltas ('What changed since last time?').\n- Portfolio & cross-subject intelligence (`ultiwrite_portfolio_investigate`): analyze hundreds of records for hidden shared counterparties, connected clusters, duplicate candidates, and null-is-not-zero concentration while preserving legitimate shared service providers.\n- Raw binary PDF/document forensics, cross-source financial/identity reconciliation, evidence genealogy, independent AI-claim auditing (`ultiwrite_ai_claim_audit`), adversarial challenge (`ultiwrite_investigation_challenge`), longitudinal monitoring (`ultiwrite_counterparty_monitor_get`), and digest-bound institutional deliverables (`ultiwrite_institutional_deliverables_get`).\n- Simple consolidated pricing ($199 up to 5 files + $20/file capped at $699 for 30-1,000 files; full depth and optional Document Forensics included; follow-up searches $0) and Private zero-egress processing.\n\nConnect or reconnect your Ultiwrite account with OAuth 2.1 (PKCE S256). Reading requires `ultiwrite:read`; evidence submission and audited case dispositions also require `ultiwrite:evidence`. Direct file transfer supports up to 6 files (8 MiB each, 12 MiB total); larger packages use the expiring secure `uploadLink`. This connection does not approve transactions, bind insurance, process payments, or grant entitlements.",
         "developerName": "DWS Offshore Fund",
         "category": "Business & Operations",
         "capabilities": [
-          "Benchmark merchant financials against Ultiwrite's proprietary zero-PII longitudinal cohort distributions (n >= 15 floor)",
-          "Inspect raw PDF binary structure, cross-file contradictions, identities, and outward public records beyond chat text",
-          "Audit AI-generated memos and repeated web claims for synthetic consensus, overstated certainty, and primary-record conflicts",
-          "Render 6 interactive inline MCP Apps UI workspaces (investigation, empirical quantiles, AI claim audit, deliverables, intake, challenge & monitoring)",
-          "Generate digest-bound institutional memoranda, discrepancy registers, and commercial-lines-only insurance supplements"
+          "Start a commercial, acquisition, borrower, or document investigation in one call from a subject name, plain-language question, narrative, records, or files",
+          "Inspect raw PDF binary structure, cross-file contradictions, identities, and outward public records with 100% AI-independent reasoning and Private zero-egress mode",
+          "Triage portfolios for hidden shared counterparties, connected clusters, concentration, and prioritized drill-down targets while preserving benign service providers",
+          "Explain findings on demand, track longitudinal investigation deltas across revisions, and audit AI-generated memos for synthetic consensus and primary-record conflicts",
+          "Render 6 interactive inline MCP Apps UI workspaces and generate digest-bound institutional memoranda, discrepancy registers, and commercial-lines-only insurance supplements"
         ],
         "websiteURL": "https://dwsoffshorepartners.com",
         "supportURL": "https://dwsoffshorepartners.com/contact",
@@ -66,25 +69,25 @@
             {
               "description": "Submit the synthetic diligence evidence package",
               "prompt": "Submit these files to Ultiwrite for Commercial Diligence.",
-              "tools_triggered": "ultiwrite_evidence_submit",
+              "tools_triggered": "ultiwrite_investigate, ultiwrite_evidence_submit",
               "expected_behavior": "With synthetic ChatGPT attachments, including supported ZIP evidence packages, returns the saved case and upload references with workflow status. Status may be processing or action_required; only an actual completed comprehensive execution can set comprehensiveExecution true. conclusion is null and thisSubmissionEndorsesDecision is false. Repeating identical files resumes the saved workflow instead of creating another case. No finding text is returned by submission."
             },
             {
               "description": "Track the new submission",
               "prompt": "What is the status of the Ultiwrite case you just stored?",
-              "tools_triggered": "ultiwrite_case_status",
+              "tools_triggered": "ultiwrite_investigation_get, ultiwrite_case_status",
               "expected_behavior": "Reads status only; never calls evidence submission, renews authority or reserves allowance. Distinguishes processing.state queued, active, retry, paused_awaiting_continuation, needs_action, failed and complete. processing.automatic establishes saved continuation, not current execution. A paused legacy case receives the specific original-owner resume action. Zero recorded durable slices does not establish no historical analysis. conclusion is null."
             },
             {
               "description": "Read the generated coherence record",
               "prompt": "For the Ultiwrite case I just submitted, separate the contradictions, unresolved claims, and evidence still required.",
-              "tools_triggered": "ultiwrite_case_status, ultiwrite_coherence_get, ultiwrite_findings_get",
+              "tools_triggered": "ultiwrite_investigation_get, ultiwrite_case_status, ultiwrite_coherence_get, ultiwrite_findings_get",
               "expected_behavior": "Once the workflow is complete, returns the frozen Decision Brief for that report with matching version, digest and explicit completeness, preserving saved observations, synthesis, hypotheses, requested evidence and coverage. Raw findings are not reclassified; compatibility lists are marked not_reclassified. thisReadEndorsesDecision is false. If still processing, says so and does not invent findings. Uses exactly one non-null caseId or reportId; the other selector and unused required nullable fields are null. For a paused case, explain that no processing is scheduled and provide the specific resume action without executing it or inventing findings. A request for contradictions is read-only. For a completed report, inspect saved section details, including How records relate, and retrieve omitted fields through the existing section spans. Name the saved unresolved claims and requested corroboration with section/finding and evidence ids rather than repeating summary counts. Empty not_reclassified compatibility lists do not establish absence. Preserve qualifications; do not call unresolved relationships proven contradictions."
             },
             {
               "description": "Saved report and export routes",
               "prompt": "Show the saved Ultiwrite findings for that case and which download routes my organization has.",
-              "tools_triggered": "ultiwrite_findings_get, ultiwrite_report_export",
+              "tools_triggered": "ultiwrite_investigation_get, ultiwrite_findings_get, ultiwrite_report_export",
               "expected_behavior": "Returns the saved customer document, then uses its reportId to get absolute account report, sign-in and entitled download links. Explains that website downloads require signing in as the same account and the MCP bearer does not fetch PDF, Excel or ZIP bytes. Reliance not_evaluated is neither denial nor approval. No public or presigned link is created."
             },
             {
@@ -116,10 +119,10 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "Investigations may use purchased account allowance and optional Document Forensics entitlement under the website’s current terms. This connection returns service-provided terms and account links; it does not process payments, start subscriptions, grant entitlements or authorize automatic charges."
+        "commerce_description": "Investigations may use purchased account allowance under consolidated pricing ($199 up to 5 files + $20 per additional file, capped at $699 for 30-1,000 files; full depth and optional Document Forensics included; follow-up searches $0). This connection returns service-provided terms and account links; it does not process payments, start subscriptions, grant entitlements or authorize automatic charges."
       },
       "publication": {
-        "release_notes": "0.15.0: expands MCP to 19 tools (adds ultiwrite_investigation_plan plus decisionQuestion and merchantName propagation on ultiwrite_evidence_submit), 6 interactive MCP Apps UI workspaces, 8 workflow prompts, Page 1 Executive Decision Memorandum, and bounded P2 external investigation."
+        "release_notes": "0.16.0: Project Hermes Universal Investigative Access — expands MCP to 23 tools (adds ultiwrite_investigate, ultiwrite_investigation_get, ultiwrite_investigation_continue, and ultiwrite_portfolio_investigate), 11 workflow prompts, 6 interactive MCP Apps UI workspaces, minimum-input clarification, progressive decision-ready outputs, cross-subject portfolio intelligence, consolidated pricing ($199-$699 cap with Document Forensics included), 100% AI-independent core, and Private zero-egress mode."
       }
     }
   }

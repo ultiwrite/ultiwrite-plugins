@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "name": "ultiwrite",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "displayName": "Ultiwrite",
-  "description": "Longitudinal merchant corpus, PDF forensics, contradiction discovery, and independent AI-claim auditing over OAuth 2.1 MCP.",
+  "description": "Universal one-call investigations, cross-subject portfolio intelligence, raw binary PDF forensics, contradiction discovery, and AI-independent reasoning over OAuth 2.1 MCP.",
   "compat": {
     "manifestDir": ".muse-plugin"
   },

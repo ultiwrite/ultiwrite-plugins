@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "ultiwrite",
   "displayName": "Ultiwrite",
-  "description": "Longitudinal merchant corpus, raw binary PDF forensics, contradiction discovery, and independent AI-claim auditing over OAuth 2.1 MCP with 5 inline MCP Apps.",
-  "version": "0.15.0",
+  "description": "Universal one-call investigations, cross-subject portfolio intelligence, raw binary PDF forensics, contradiction discovery, and AI-independent reasoning over OAuth 2.1 MCP with 6 inline MCP Apps.",
+  "version": "0.16.0",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
-    "Show my connected Ultiwrite account, capabilities, and why a chat model alone cannot run this investigation.",
-    "Benchmark a merchant's monthly volume and refund rate against Ultiwrite's empirical cohort (n >= 15 floor).",
-    "Audit the claims in this AI-generated diligence memo for synthetic consensus and primary-record conflicts."
+    "Investigate this company and tell me whether the seller representations add up.",
+    "Triage this portfolio CSV for hidden shared counterparties, connected clusters, and review priorities.",
+    "Explain finding 1 from my latest Ultiwrite investigation and show what changed since last time."
   ],
   "author": {
     "name": "DWS Offshore Fund",
